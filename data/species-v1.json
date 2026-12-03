@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0.0",
+  "game_target": "Minecraft Java 1.21.4",
+  "namespace": "aetherium",
+  "status": "design_only_not_implemented",
+  "shared_ui": {
+    "nameplate": true,
+    "show_name": true,
+    "show_level": true,
+    "show_health_bar": true,
+    "health_source": "server_authoritative",
+    "distance_fade_blocks": 32,
+    "line_of_sight": true,
+    "hide_behind_obstacles": true,
+    "elite_badge": true
+  },
+  "codex": {
+    "item_id": "aetherium:codex_worlds_collided",
+    "display_name": "Códice de las Especies Perdidas",
+    "per_player_progress": true,
+    "unlock_states": [
+      "rumor",
+      "avistada",
+      "estudiada",
+      "abatida",
+      "vinculada"
+    ],
+    "tabs": [
+      "Monturas",
+      "Hostiles",
+      "Neutrales",
+      "Mundos",
+      "Descubrimientos",
+      "Leyendas"
+    ],
+    "unlock_methods": [
+      "first_sighting",
+      "research_tool",
+      "sample_or_trace",
+      "defeat",
+      "bond_mount"
+    ],
+    "persist_on_server": true
+  },
+  "mounts": [
+    {
+      "id": "aetherium:solaryn",
+      "name": "Solaryn, Corcel del Alba",
+      "level": 12,
+      "health": 180,
+      "category": "mount",
+      "origin_world": "Elarion — Reino Celestial",
+      "habitat": [
+        "praderas altas",
+        "santuarios solares"
+      ],
+      "movement": {
+        "type": "ground",
+        "speed": 0.34,
+        "jump": 1.4,
+        "stamina": 120
+      },
+      "temperament": "noble; acepta jinetes pacientes que no ataquen primero",
+      "bonding": "ofrecer fruta solar durante el amanecer y completar una carrera sin golpearlo",
+      "ability": "Paso del Alba: breve aceleración que deja una estela luminosa sin causar daño",
+      "lore": "Los Solaryn nacieron en los establos de Elarion, donde los primeros guardianes cuidaban los caminos entre constelaciones. Cuando su reino chocó con el mundo mortal, sus crines comenzaron a arder al recordar un sol que ya no existe.",
+      "codex_clue": "Huellas doradas aparecen en praderas al amanecer."
+    },
+    {
+      "id": "aetherium:kirin_jade",
+      "name": "Kirin de Jade",
+      "level": 18,
+      "health": 240,
+      "category": "mount",
+      "origin_world": "Shenzhōu — Dinastía Esmeralda",
+      "habitat": [
+        "bosques de bambú",
+        "jardines imperiales"
+      ],
+      "movement": {
+        "type": "ground",
+        "speed": 0.31,
+        "jump": 2.1,
+        "stamina": 150
+      },
+      "temperament": "sereno; rechaza a quien profana árboles antiguos",
+      "bonding": "restaurar un pequeño santuario y entregarle una ofrenda de jade",
+      "ability": "Salto de Nube: salto elevado con caída amortiguada",
+      "lore": "Los cronistas de Shenzhōu escribieron que un Kirin solo se acercaba a un gobernante justo. Tras la colisión, algunos vagan sin corte ni emperador, buscando un jardín que fue arrancado de su cielo.",
+      "codex_clue": "Pétalos verdes y marcas de pezuñas cerca de ruinas cubiertas de musgo."
+    },
+    {
+      "id": "aetherium:umbrafang",
+      "name": "Umbrafang, Lobo de Eclipse",
+      "level": 22,
+      "health": 210,
+      "category": "mount",
+      "origin_world": "Nhal’Zur — Dominio Abisal",
+      "habitat": [
+        "bosques sombríos",
+        "valles de eclipse"
+      ],
+      "movement": {
+        "type": "ground",
+        "speed": 0.38,
+        "jump": 1.2,
+        "stamina": 135
+      },
+      "temperament": "reservado; protege a quien demuestra lealtad",
+      "bonding": "seguirlo durante una noche completa sin atacarlo y ofrecer carne de sombra",
+      "ability": "Carrera Umbría: aceleración nocturna con breve reducción de daño recibido",
+      "lore": "Los Umbrafang guiaban a los exiliados por las fronteras de Nhal’Zur. No obedecen órdenes: reconocen pactos. Se dice que cada uno recuerda el nombre de la persona que lo traicionó en su mundo natal.",
+      "codex_clue": "Aullidos dobles cuando no hay luna."
+    },
+    {
+      "id": "aetherium:skyray",
+      "name": "Skyray, Mantarraya Celeste",
+      "level": 26,
+      "health": 160,
+      "category": "mount",
+      "origin_world": "Aeralith — Islas Suspendidas",
+      "habitat": [
+        "islas flotantes",
+        "corrientes de altura"
+      ],
+      "movement": {
+        "type": "flying",
+        "speed": 0.29,
+        "vertical_speed": 0.18,
+        "stamina": 110
+      },
+      "temperament": "curiosa; sigue corrientes de viento y luces",
+      "bonding": "reparar tres campanas de viento y acercarse planeando desde arriba",
+      "ability": "Planeo de Corriente: vuelo eficiente al descender y giro amplio en el aire",
+      "lore": "En Aeralith las Skyray transportaban semillas entre islas. La colisión rompió sus rutas migratorias y ahora siguen cualquier corriente que huela a lluvia antigua.",
+      "codex_clue": "Sombras enormes que cruzan las nubes sin batir alas."
+    },
+    {
+      "id": "aetherium:drakeling_onyx",
+      "name": "Dracónido Ónice",
+      "level": 32,
+      "health": 280,
+      "category": "mount",
+      "origin_world": "Vhar-Khaz — Yermo Dracónico",
+      "habitat": [
+        "crestas volcánicas",
+        "cuevas de obsidiana"
+      ],
+      "movement": {
+        "type": "flying",
+        "speed": 0.27,
+        "vertical_speed": 0.16,
+        "stamina": 100
+      },
+      "temperament": "orgulloso; pone a prueba al jinete",
+      "bonding": "superar una prueba de resistencia y entregarle un núcleo volcánico apagado",
+      "ability": "Planeo Ígneo: impulso aéreo corto; no lanza fuego en modo montura",
+      "lore": "No son dragones adultos, sino descendientes de guardianes dracónicos que perdieron sus nidos durante la fractura de Vhar-Khaz. Su escama negra refleja recuerdos de volcanes que ahora flotan sobre otros mundos.",
+      "codex_clue": "Fragmentos de escama negra junto a respiraderos calientes."
+    },
+    {
+      "id": "aetherium:mossback",
+      "name": "Mossback, Coloso Musgoso",
+      "level": 15,
+      "health": 420,
+      "category": "mount",
+      "origin_world": "Thal’Mora — Bosque Primordial",
+      "habitat": [
+        "bosques ancestrales",
+        "pantanos verdes"
+      ],
+      "movement": {
+        "type": "ground",
+        "speed": 0.19,
+        "jump": 0.6,
+        "stamina": 220,
+        "carry_capacity": 36
+      },
+      "temperament": "apacible; se enfurece si se quema el bosque",
+      "bonding": "plantar árboles jóvenes en un claro herido y alimentarlo con bayas",
+      "ability": "Paso Raíz: reduce el retroceso y permite transportar carga adicional",
+      "lore": "Los Mossback son pequeños ecosistemas ambulantes. En Thal’Mora cargaban jardines enteros sobre sus lomos; aquí buscan las raíces de un árbol madre que quedó al otro lado de la colisión.",
+      "codex_clue": "Musgo que crece formando huellas anchas."
+    },
+    {
+      "id": "aetherium:mirrordeer",
+      "name": "Ciervo Espejo",
+      "level": 20,
+      "health": 190,
+      "category": "mount",
+      "origin_world": "Lunargenta — Bosque de los Reflejos",
+      "habitat": [
+        "bosques plateados",
+        "lagos quietos"
+      ],
+      "movement": {
+        "type": "ground",
+        "speed": 0.36,
+        "jump": 1.8,
+        "stamina": 125
+      },
+      "temperament": "asustadizo; huye de multitudes y ruidos fuertes",
+      "bonding": "acercarse agachado y devolverle un fragmento de espejo lunar",
+      "ability": "Destello Reflejado: esquiva breve que deja una imagen ilusoria",
+      "lore": "Sus astas reflejan recuerdos en lugar de luz. Los habitantes de Lunargenta los seguían para encontrar personas desaparecidas, aunque cada reflejo mostraba una versión distinta de la verdad.",
+      "codex_clue": "Astillas plateadas junto a lagos sin ondas."
+    },
+    {
+      "id": "aetherium:thunderstag",
+      "name": "Astado del Trueno",
+      "level": 29,
+      "health": 260,
+      "category": "mount",
+      "origin_world": "Khar-Dûn — Estepas de Tormenta",
+      "habitat": [
+        "mesetas abiertas",
+        "campos tormentosos"
+      ],
+      "movement": {
+        "type": "ground",
+        "speed": 0.33,
+        "jump": 1.5,
+        "stamina": 170,
+        "carry_capacity": 20
+      },
+      "temperament": "impetuoso; respeta a quien soporta su embestida ritual",
+      "bonding": "permanecer firme ante tres cargas de entrenamiento sin contraatacar",
+      "ability": "Carga de Tempestad: embestida de movilidad que aparta criaturas pequeñas",
+      "lore": "Los clanes de Khar-Dûn medían la llegada de las tormentas por el sonido de sus astas. Tras la colisión, los truenos los persiguen incluso bajo cielos despejados.",
+      "codex_clue": "Piedras vitrificadas y marcas de pezuñas quemadas."
+    },
+    {
+      "id": "aetherium:abyssal_seahorse",
+      "name": "Hipocampo Abisal",
+      "level": 24,
+      "health": 220,
+      "category": "mount",
+      "origin_world": "Nym’Raal — Océano Hundido",
+      "habitat": [
+        "arrecifes profundos",
+        "ruinas sumergidas"
+      ],
+      "movement": {
+        "type": "aquatic",
+        "speed": 0.4,
+        "stamina": 160,
+        "breath_underwater": true
+      },
+      "temperament": "juguetón; evita aguas contaminadas por grietas",
+      "bonding": "limpiar un manantial coralino y ofrecer algas luminiscentes",
+      "ability": "Burbuja de Presión: protege al jinete de corrientes fuertes por unos segundos",
+      "lore": "Los hipocampos de Nym’Raal guiaban caravanas por ciudades sumergidas. Sus crines brillan cuando oyen campanas de templos que ya no existen.",
+      "codex_clue": "Burbujas ascendentes en aguas profundas sin criaturas cercanas."
+    },
+    {
+      "id": "aetherium:clockwork_griffin",
+      "name": "Grifo de Bronce Astral",
+      "level": 35,
+      "health": 300,
+      "category": "mount",
+      "origin_world": "Ordelia — Ciudad de los Engranajes",
+      "habitat": [
+        "torres mecánicas",
+        "ruinas de observatorios"
+      ],
+      "movement": {
+        "type": "flying",
+        "speed": 0.32,
+        "vertical_speed": 0.2,
+        "stamina": 130
+      },
+      "temperament": "metódico; responde a patrones rítmicos",
+      "bonding": "reparar su mecanismo de cuerda y sincronizar tres campanadas",
+      "ability": "Ala de Engranaje: planeo estable y descenso controlado",
+      "lore": "Fueron construidos para custodiar relojes astrales, pero sus corazones mecánicos aprendieron a elegir a sus jinetes. Cada grifo conserva un tic distinto, como si marcara la hora de su mundo perdido.",
+      "codex_clue": "Plumas metálicas y engranajes que siguen girando sin fuente de energía."
+    }
+  ],
+  "hostiles": [
+    {
+      "id": "aetherium:the_hollow_choir",
+      "name": "El Coro Hueco",
+      "level": 18,
+      "health": 160,
+      "category": "hostile",
+      "origin_world": "Vesper — Mundo del Eco",
+      "habitat": [
+        "crip tas resonantes",
+        "valles de niebla"
+      ],
+      "combat_role": "control y desorientación",
+      "abilities": [
+        "Cántico Disonante: distorsiona brevemente la orientación",
+        "Eco Falso: crea una señal sonora señuelo"
+      ],
+      "lore": "El Coro fue una orden de monjes que intentó conservar las voces de su mundo cuando Vesper comenzó a apagarse. La colisión dejó sus cuerpos vacíos y sus cantos atrapados en gargantas que ya no recuerdan el silencio.",
+      "weakness_hint": "El sonido se interrumpe cuando se rompe el foco resonante cercano.",
+      "drops": [
+        "fragmento de eco",
+        "polvo de campana"
+      ],
+      "codex_clue": "Voces que repiten palabras del jugador desde túneles vacíos."
+    },
+    {
+      "id": "aetherium:veil_stalker",
+      "name": "Acechante del Velo",
+      "level": 24,
+      "health": 220,
+      "category": "hostile",
+      "origin_world": "Nhal’Zur — Dominio Abisal",
+      "habitat": [
+        "bosques oscuros",
+        "grietas sin luz"
+      ],
+      "combat_role": "emboscador",
+      "abilities": [
+        "Salto de Velo: aparece detrás de su presa",
+        "Garra Umbría: aplica herida breve"
+      ],
+      "lore": "En Nhal’Zur cazaban a quienes cruzaban fronteras prohibidas. No tienen rostro fijo: adoptan la silueta de aquello que la presa teme encontrar al volver la mirada.",
+      "weakness_hint": "La luz intensa revela su silueta antes del salto.",
+      "drops": [
+        "membrana del velo",
+        "colmillo nocturno"
+      ],
+      "codex_clue": "Huellas que empiezan y terminan en mitad del camino."
+    },
+    {
+      "id": "aetherium:starved_oracle",
+      "name": "Oráculo Hambriento",
+      "level": 31,
+      "health": 260,
+      "category": "hostile",
+      "origin_world": "Xal’Thuun — Mar de las Estrellas Muertas",
+      "habitat": [
+        "observatorios hundidos",
+        "mesetas astrales"
+      ],
+      "combat_role": "mago de distancia",
+      "abilities": [
+        "Presagio Roto: proyectil que persigue lentamente",
+        "Deuda de Estrellas: debilita temporalmente la regeneración"
+      ],
+      "lore": "Los oráculos de Xal’Thuun contemplaban estrellas que ya habían muerto. Este sobrevivió alimentándose de futuros posibles; ahora busca devorar decisiones para llenar el vacío que dejó su constelación.",
+      "weakness_hint": "Sus proyectiles pueden desviarse al destruir los focos astrales del área.",
+      "drops": [
+        "ojo astral opaco",
+        "tinta de presagio"
+      ],
+      "codex_clue": "Mapas celestes con estrellas tachadas y tinta todavía húmeda."
+    },
+    {
+      "id": "aetherium:riftmaw",
+      "name": "Fauces de la Grieta",
+      "level": 27,
+      "health": 340,
+      "category": "hostile",
+      "origin_world": "Khar’Voth — Fractura Intermundos",
+      "habitat": [
+        "cavernas fracturadas",
+        "minas profundas"
+      ],
+      "combat_role": "depredador de emboscada",
+      "abilities": [
+        "Mordida de Falla: daño elevado a corta distancia",
+        "Túnel Súbito: se entierra y emerge cerca"
+      ],
+      "lore": "No nació en un mundo completo. Es una criatura ensamblada por la propia fractura, formada por mandíbulas y huesos de especies que jamás compartieron cielo. Se guía por vibraciones en la roca.",
+      "weakness_hint": "Pierde precisión sobre piedra estable y superficies resonantes.",
+      "drops": [
+        "placa de fractura",
+        "diente intermundos"
+      ],
+      "codex_clue": "Túneles nuevos que no aparecen en mapas ni tienen salida."
+    },
+    {
+      "id": "aetherium:ashen_colossus",
+      "name": "Coloso de Ceniza",
+      "level": 38,
+      "health": 900,
+      "category": "hostile",
+      "elite": true,
+      "habitat": [
+        "calderas",
+        "campos de ceniza"
+      ],
+      "origin_world": "Pyrhoss — Mundo de Ceniza",
+      "combat_role": "jefe de zona",
+      "abilities": [
+        "Puño de Escoria: golpe de área",
+        "Lluvia de Brasas: zona de peligro anunciada",
+        "Corazón de Horno: fase de furia al bajar de 35% de vida"
+      ],
+      "lore": "Pyrhoss fue un mundo cubierto por volcanes conscientes. El Coloso era su guardián, hasta que la colisión apagó el fuego bajo su piel. Ahora busca una llama lo bastante grande para recordar quién era.",
+      "weakness_hint": "Las grietas brillantes de su torso se abren después de cada golpe pesado.",
+      "drops": [
+        "núcleo de ceniza",
+        "placa volcánica"
+      ],
+      "codex_clue": "Círculos de ceniza vitrificada alrededor de cráteres apagados."
+    },
+    {
+      "id": "aetherium:moonless_matron",
+      "name": "Matriarca Sin Luna",
+      "level": 29,
+      "health": 380,
+      "category": "hostile",
+      "origin_world": "Umbrael — Jardín Nocturno",
+      "habitat": [
+        "setos negros",
+        "jardines abandonados"
+      ],
+      "combat_role": "invocadora y control de área",
+      "abilities": [
+        "Semillas Umbrías: invoca crías débiles",
+        "Raíces Ciegas: inmoviliza brevemente",
+        "Pétalo Marchito: nube de veneno leve"
+      ],
+      "lore": "La Matriarca cuidaba un jardín donde las flores abrían solo bajo una luna que nunca salía. Cuando Umbrael se partió, sus raíces aprendieron a crecer en la oscuridad de otros mundos y a reclamar cualquier suelo como propio.",
+      "weakness_hint": "Las raíces pierden fuerza cerca de agua limpia y luz natural.",
+      "drops": [
+        "semilla nocturna",
+        "corola marchita"
+      ],
+      "codex_clue": "Flores negras que giran hacia una luna invisible."
+    },
+    {
+      "id": "aetherium:coral_wraith",
+      "name": "Espectro Coralino",
+      "level": 21,
+      "health": 190,
+      "category": "hostile",
+      "origin_world": "Nym’Raal — Océano Hundido",
+      "habitat": [
+        "arrecifes muertos",
+        "templos sumergidos"
+      ],
+      "combat_role": "hostigador acuático",
+      "abilities": [
+        "Aguja Coralina: proyectil de fragmentos",
+        "Marea Fantasma: desplazamiento rápido bajo el agua"
+      ],
+      "lore": "Son recuerdos de marineros que quedaron atrapados en coral durante el hundimiento de Nym’Raal. Conservan rutas hacia puertos desaparecidos y atacan a quien intenta seguirlas sin ofrecer tributo.",
+      "weakness_hint": "Fuera del agua pierden movilidad y resistencia.",
+      "drops": [
+        "astilla coralina espectral",
+        "perla velada"
+      ],
+      "codex_clue": "Siluetas humanas inmóviles dentro de arrecifes vacíos."
+    },
+    {
+      "id": "aetherium:iron_psalmist",
+      "name": "Salmista de Hierro",
+      "level": 33,
+      "health": 420,
+      "category": "hostile",
+      "origin_world": "Ordelia — Ciudad de los Engranajes",
+      "habitat": [
+        "fábricas clausuradas",
+        "catedrales mecánicas"
+      ],
+      "combat_role": "tanque guardián",
+      "abilities": [
+        "Salmo de Remaches: refuerza su armadura",
+        "Martillo de Campana: golpe frontal pesado"
+      ],
+      "lore": "Los Salmistas cantaban para sincronizar las máquinas de Ordelia. Cuando sus relojes se detuvieron, siguieron cantando hasta que sus cuerpos se fundieron con las armaduras que debían proteger.",
+      "weakness_hint": "El mecanismo dorsal queda expuesto después del Martillo de Campana.",
+      "drops": [
+        "corazón de remache",
+        "lámina de bronce astral"
+      ],
+      "codex_clue": "Ritmos metálicos regulares en fábricas sin energía."
+    },
+    {
+      "id": "aetherium:many_eyed_pilgrim",
+      "name": "Peregrino de los Mil Ojos",
+      "level": 42,
+      "health": 520,
+      "category": "hostile",
+      "elite": true,
+      "origin_world": "Xal’Thuun — Mar de las Estrellas Muertas",
+      "habitat": [
+        "bibliotecas imposibles",
+        " costas de meteoritos"
+      ],
+      "combat_role": "élite de horror cósmico",
+      "abilities": [
+        "Mirada Convergente: marca al objetivo visible",
+        "Paso Imposible: cambia de posición entre sombras",
+        "Juicio de la Constelación: descarga anunciada en línea recta"
+      ],
+      "lore": "El Peregrino recorrió Xal’Thuun buscando una estrella que pudiera responderle. Cada ojo pertenece a una ruta que tomó y a una realidad que abandonó. No comprende la muerte: solo sabe que cada mundo nuevo añade otro camino a su cuerpo.",
+      "weakness_hint": "No puede mantener todas sus miradas cuando se rompen los espejos astrales de la zona.",
+      "drops": [
+        "lente de mil rutas",
+        "fragmento de constelación"
+      ],
+      "codex_clue": "Ojos dibujados en páginas que el lector recuerda haber dejado en blanco."
+    },
+    {
+      "id": "aetherium:worldscar_titan",
+      "name": "Titán de la Cicatriz",
+      "level": 55,
+      "health": 2400,
+      "category": "hostile",
+      "boss": true,
+      "origin_world": "Khar’Voth — Fractura Intermundos",
+      "habitat": [
+        "epicentros de colisión",
+        "valles de grieta"
+      ],
+      "combat_role": "jefe mundial de varias fases",
+      "abilities": [
+        "Desgarro del Suelo: abre grietas telegrafiadas",
+        "Lluvia de Fragmentos: zona de impacto anunciada",
+        "Pulso Intermundos: altera temporalmente el terreno",
+        "Fase Núcleo: expone el corazón al 25% de vida"
+      ],
+      "lore": "El Titán no es un dios ni una bestia nacida: es la cicatriz que tomó forma cuando dos mundos se negaron a ocupar el mismo lugar. Cada paso suyo repite el instante de la colisión. Las leyendas dicen que derrotarlo no cerrará la herida, solo permitirá escuchar lo que hay al otro lado.",
+      "weakness_hint": "Sus placas se separan tras cada Pulso Intermundos; atacar el núcleo durante esa ventana es la única forma de dañarlo plenamente.",
+      "drops": [
+        "fragmento de la primera colisión",
+        "núcleo de cicatriz",
+        "sello del mundo roto"
+      ],
+      "codex_clue": "Un mapa donde varios continentes aparecen superpuestos en el mismo punto."
+    }
+  ]
+}
