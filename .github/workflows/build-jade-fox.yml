@@ -1,0 +1,34 @@
+name: Build Jade Whisperfox Paper Pilot
+on:
+  push:
+    branches: [main, "feature/**"]
+    paths:
+      - "runtime/paper/**"
+      - ".github/workflows/build-jade-fox.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "runtime/paper/**"
+      - ".github/workflows/build-jade-fox.yml"
+  workflow_dispatch:
+jobs:
+  paper-pilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Run tests and build plugin
+        working-directory: runtime/paper
+        run: gradle clean test build
+      - name: Upload Paper plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: AetheriumBestiary-Paper-0.1.0
+          path: runtime/paper/build/libs/*.jar
+          if-no-files-found: error
