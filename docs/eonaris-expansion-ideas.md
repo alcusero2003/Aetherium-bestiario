@@ -49,3 +49,14 @@ Los fragmentos pueden estar dañados, incompletos o contradecirse. EÓNARIS no p
 - No revelar coordenadas de nidos, refugios o criaturas raras.
 - Las recompensas son lore, ilustraciones, sellos y expediciones, no ventajas de combate.
 - El servidor valida cada evidencia y evita duplicados o farmeo repetitivo.
+
+
+## 17. El Pulso de la Vida
+Los mundos tienen rutinas ecológicas propias. Las familias migran ante tormentas, los polinizadores responden a floraciones, las crías buscan a sus madres, los depredadores siguen rastros que envejecen y las especies extraordinarias aparecen solo cuando coinciden condiciones ambientales explicables. Paper dirige población, necesidades, IA, clima, migración y persistencia; Fabric presenta modelos, animaciones, sonidos y señales. EÓNARIS registra los acontecimientos como un diario vivo del ecosistema.
+
+La simulación se limita a regiones activas y resúmenes persistentes para regiones descargadas. Se aplican topes de población, navegación por presupuesto, evaluación escalonada y eventos idempotentes. Las apariciones raras tienen requisitos verificables y pistas previas, no azar opaco ni coordenadas regaladas.
+
+## 18. Memorias únicas por linaje y Biblioteca de Linajes
+Algunas memorias heredadas son un legado global irrepetible: cada combinación de memoria y linaje puede reclamarse una sola vez en todo el servidor. Paper realiza una reclamación atómica y registra al descubridor original. El hallazgo global no desbloquea automáticamente el progreso privado de los demás jugadores.
+
+El descubridor conserva su relato y evidencias personales. Puede publicar voluntariamente una copia en la Biblioteca de Linajes; esa copia acredita el descubrimiento, respeta las opciones de privacidad y no revela notas ni ubicaciones sensibles. Las publicaciones son inmutables en su procedencia: las aportaciones posteriores se añaden como testimonios separados, no sobrescriben el relato original. La publicación es opcional y moderable.
