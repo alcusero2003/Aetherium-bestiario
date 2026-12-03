@@ -1,0 +1,189 @@
+package net.aetherium.bestiary;
+
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.entity.Fox;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Vector;
+
+import java.io.ByteArrayOutputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
+
+public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listener {
+    private static final String CHANNEL = "aetherium:codex_evidence";
+    private final Map<UUID, BukkitTask> routines = new ConcurrentHashMap<>();
+    private SpeciesPilot species;
+    private CodexDiscoveryStore discoveries;
+
+    @Override
+    public void onEnable() {
+        saveDefaultConfig();
+        species = new SpeciesPilot(this);
+        discoveries = new CodexDiscoveryStore(this);
+        Bukkit.getPluginManager().registerEvents(this, this);
+        Bukkit.getMessenger().registerOutgoingPluginChannel(this, CHANNEL);
+        getCommand("eonarisfox").setExecutor((sender, command, label, args) -> {
+            if (!sender.hasPermission("aetherium.bestiary.admin")) {
+                sender.sendMessage("§cNo tienes permiso para administrar el piloto de EÓNARIS.");
+                return true;
+            }
+            if (args.length == 0 || args[0].equalsIgnoreCase("info")) {
+                sender.sendMessage("§6EÓNARIS §8» §fZorrito Susurrante de Jade");
+                sender.sendMessage("§7ID: §faetherium:jade_whisperfox");
+                sender.sendMessage("§7Estado: §eprototipo Paper; renderer Fabric pendiente.");
+                sender.sendMessage("§7Spawn natural: §f" + getConfig().getBoolean("pilot.natural-spawn-enabled", false));
+                return true;
+            }
+            if (args[0].equalsIgnoreCase("reload")) {
+                reloadConfig();
+                sender.sendMessage("§aConfiguración del piloto recargada.");
+                return true;
+            }
+            if (args[0].equalsIgnoreCase("spawn")) {
+                Player target = sender instanceof Player player ? player : null;
+                if (args.length > 1) target = Bukkit.getPlayerExact(args[1]);
+                if (target == null) {
+                    sender.sendMessage("§cUso: /eonarisfox spawn <jugador> (desde consola) o /eonarisfox spawn.");
+                    return true;
+                }
+                Fox fox = spawnPilot(target.getLocation().add(target.getLocation().getDirection().normalize().multiply(2)));
+                if (fox == null) {
+                    sender.sendMessage("§cNo se pudo crear el zorrito en esa ubicación.");
+                    return true;
+                }
+                sender.sendMessage("§aZorrito Susurrante de Jade creado para pruebas. §7(UUID: " + fox.getUniqueId() + ")");
+                target.sendMessage("§aHas encontrado un Zorrito Susurrante de Jade.");
+                return true;
+            }
+            sender.sendMessage("§eUso: /eonarisfox <spawn|info|reload>");
+            return true;
+        });
+        getLogger().info("EONARIS Paper pilot enabled. Natural spawning is disabled by default.");
+    }
+
+    @Override
+    public void onDisable() {
+        routines.values().forEach(BukkitTask::cancel);
+        routines.clear();
+        Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, CHANNEL);
+    }
+
+    private Fox spawnPilot(Location requested) {
+        Location location = requested.getWorld().getHighestBlockAt(requested).getLocation().add(0.5, 1.0, 0.5);
+        Fox fox = location.getWorld().spawn(location, Fox.class, entity -> {
+            entity.setFoxType(Fox.Type.RED);
+            entity.setAdult();
+            entity.setPersistent(true);
+            entity.setRemoveWhenFarAway(false);
+            entity.setCustomName(getConfig().getString("pilot.display-name", SpeciesPilot.DISPLAY_NAME));
+            entity.setCustomNameVisible(true);
+            entity.setAware(true);
+            entity.setSitting(false);
+            entity.setSleeping(false);
+            entity.setCrouching(false);
+            entity.setInterested(false);
+            entity.setInvulnerable(false);
+            entity.getAttribute(Attribute.MAX_HEALTH).setBaseValue(getConfig().getDouble("pilot.max-health", SpeciesPilot.MAX_HEALTH));
+            entity.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(getConfig().getDouble("pilot.movement-speed", 0.30));
+            entity.setHealth(entity.getAttribute(Attribute.MAX_HEALTH).getValue());
+            species.mark(entity);
+        });
+        startRoutine(fox);
+        return fox;
+    }
+
+    private void startRoutine(Fox fox) {
+        long interval = Math.max(20L, getConfig().getLong("pilot.routine-interval-ticks", 40L));
+        BukkitTask task = Bukkit.getScheduler().runTaskTimer(this, () -> {
+            if (!fox.isValid() || fox.isDead()) {
+                BukkitTask old = routines.remove(fox.getUniqueId());
+                if (old != null) old.cancel();
+                return;
+            }
+            fox.setSitting(false);
+            fox.setSleeping(false);
+            double radius = getConfig().getDouble("pilot.flee-radius", 5.0);
+            Player nearest = fox.getWorld().getNearbyPlayers(fox.getLocation(), radius).stream()
+                    .min((a, b) -> Double.compare(a.getLocation().distanceSquared(fox.getLocation()),
+                            b.getLocation().distanceSquared(fox.getLocation())))
+                    .orElse(null);
+            if (nearest != null && nearest.getLocation().distanceSquared(fox.getLocation()) < 9.0) {
+                Vector escape = fox.getLocation().toVector().subtract(nearest.getLocation().toVector()).setY(0);
+                if (escape.lengthSquared() > 0.01) {
+                    fox.setVelocity(escape.normalize().multiply(getConfig().getDouble("pilot.flee-strength", 0.28))
+                            .setY(0.12));
+                }
+                fox.setCrouching(true);
+            } else {
+                fox.setCrouching(false);
+                if (ThreadLocalRandom.current().nextInt(5) == 0) {
+                    fox.setVelocity(new Vector(
+                            ThreadLocalRandom.current().nextDouble(-0.10, 0.10),
+                            0.02,
+                            ThreadLocalRandom.current().nextDouble(-0.10, 0.10)));
+                }
+            }
+            long soundInterval = Math.max(80L, getConfig().getLong("pilot.ambient-sound-interval-ticks", 240L));
+            if (ThreadLocalRandom.current().nextInt((int) Math.max(1L, soundInterval / interval)) == 0) {
+                fox.getWorld().playSound(fox.getLocation(), org.bukkit.Sound.ENTITY_FOX_AMBIENT, 0.35f, 1.25f);
+            }
+        }, interval, interval);
+        routines.put(fox.getUniqueId(), task);
+    }
+
+    @EventHandler
+    public void onTarget(EntityTargetLivingEntityEvent event) {
+        if (species.isPilot(event.getEntity())) event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onPlayerInteract(PlayerInteractEntityEvent event) {
+        if (!species.isPilot(event.getRightClicked())) return;
+        if (event.getHand() != org.bukkit.inventory.EquipmentSlot.HAND) return;
+        Player player = event.getPlayer();
+        if (player.getLocation().distanceSquared(event.getRightClicked().getLocation())
+                > Math.pow(getConfig().getDouble("codex.observe-radius", 4.0), 2)) return;
+        String speciesId = species.getSpeciesId(event.getRightClicked());
+        if (discoveries.recordFirstObservation(player.getUniqueId(), speciesId)) {
+            player.sendMessage("§aEÓNARIS §8» §fNueva observación: §aZorrito Susurrante de Jade");
+            sendEvidence(player, speciesId, getConfig().getString("codex.evidence-id", "jade_whisperfox_first_observation"));
+        } else {
+            player.sendMessage("§7EÓNARIS: ya registraste esta especie. Observa su conducta para futuras evidencias.");
+        }
+    }
+
+    @EventHandler
+    public void onDamaged(EntityDamageByEntityEvent event) {
+        if (!(event.getEntity() instanceof Fox fox) || !species.isPilot(fox)) return;
+        if (event.getDamager() instanceof Player player) {
+            Vector escape = fox.getLocation().toVector().subtract(player.getLocation().toVector()).setY(0);
+            if (escape.lengthSquared() > 0.01) fox.setVelocity(escape.normalize().multiply(0.42).setY(0.18));
+        }
+    }
+
+    private void sendEvidence(Player player, String speciesId, String evidenceId) {
+        try {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            try (DataOutputStream output = new DataOutputStream(bytes)) {
+                output.writeUTF(speciesId);
+                output.writeUTF(evidenceId);
+            }
+            player.sendPluginMessage(this, CHANNEL, bytes.toByteArray());
+        } catch (IOException exception) {
+            getLogger().warning("Could not send codex evidence payload: " + exception.getMessage());
+        }
+    }
+}
