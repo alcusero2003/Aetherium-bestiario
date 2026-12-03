@@ -91,6 +91,26 @@
       "id": "world_chronology",
       "name": "Cronología de la Colisión",
       "description": "Ordena acontecimientos descubiertos en distintos mundos; algunas fechas permanecen contradictorias hasta reunir pruebas."
+    },
+    {
+      "id": "birth_archive",
+      "name": "Archivo de los Nacimientos",
+      "description": "Registra huevos, nidos, eclosiones, parentescos y etapas juveniles y adultas mediante observación no invasiva. Las crías se vinculan a familias o nidos válidos."
+    },
+    {
+      "id": "anatomy_traces",
+      "name": "Anatomía y Rastros",
+      "description": "Reconstruye anatomía, locomoción y conducta a partir de plumas, escamas, mudas, huellas, marcas, sonidos y restos. Las conclusiones distinguen hechos, hipótesis y evidencias contradictorias."
+    },
+    {
+      "id": "extinction_archive",
+      "name": "Biblioteca de Especies Extintas",
+      "description": "Documenta especies desaparecidas, sus causas conocidas o debatidas, fósiles, descendientes y posibles linajes supervivientes. La investigación no exige destruir ejemplares actuales."
+    },
+    {
+      "id": "ancestral_memories",
+      "name": "Memorias Heredadas",
+      "description": "Reúne recuerdos transmitidos por linajes, objetos resonantes, lugares y sonidos. Cada fragmento reconstruye escenas del mundo natal anteriores a la Colisión, con recuerdos incompletos o contradictorios."
     }
   ],
   "species_entry": {
@@ -261,6 +281,22 @@
     {
       "name": "Biblioteca de sonidos",
       "detail": "Archiva sonidos ambientales oficiales que el jugador ya escuchó, con controles para volumen y silencio; no descarga ni reproduce audio externo automáticamente."
+    },
+    {
+      "name": "Archivo de los Nacimientos",
+      "detail": "Registra huevos, nidos, eclosiones y crecimiento por etapas. La observación de crías y familias desbloquea ilustraciones de desarrollo; nunca se exige robar huevos ni separar crías de adultos."
+    },
+    {
+      "name": "Anatomía por evidencias",
+      "detail": "Combina rastros distintos para reconstruir partes del cuerpo, sentidos, locomoción y adaptaciones. Cada conclusión muestra su nivel de certeza y las pruebas que la sostienen."
+    },
+    {
+      "name": "Biblioteca de especies extintas",
+      "detail": "Incluye fósiles, testimonios, restos, registros antiguos y linajes descendientes. Las causas de extinción pueden quedar como hipótesis hasta reunir pruebas suficientes."
+    },
+    {
+      "name": "Memorias heredadas",
+      "detail": "Algunas criaturas conservan ecos de sus ancestros. El jugador gana confianza sin forzar ni capturar a la criatura, reúne un objeto resonante, visita un lugar significativo o reproduce un sonido aprendido y recibe un fragmento de memoria. Tres o más fragmentos compatibles reconstruyen una escena; recuerdos dañados pueden contradecirse y abren investigaciones, no respuestas automáticas."
     }
   ],
   "multiplayer": {
@@ -337,11 +373,99 @@
       "event_idempotency": true,
       "rate_limits": true,
       "no_client_granted_rewards": true
+    },
+    "birth_archive": {
+      "stages": [
+        "huevo_o_gestación",
+        "recién_nacido",
+        "juvenil",
+        "subadulto",
+        "adulto",
+        "anciano"
+      ],
+      "evidence": [
+        "nido_observado",
+        "eclosión_observada",
+        "cuidado_parental",
+        "muda_de_crecimiento",
+        "cambio_de_anatomía"
+      ],
+      "rules": [
+        "no_separar_crías_de_familias",
+        "no_robar_huevos_para_completar",
+        "crías_requieren_nido_o_familia_válida"
+      ],
+      "privacy": "El códice registra regiones aproximadas; nunca publica coordenadas de nidos."
+    },
+    "anatomy_reconstruction": {
+      "evidence_types": [
+        "plumas",
+        "escamas",
+        "mudas",
+        "huellas",
+        "marcas_de_alimentación",
+        "sonidos",
+        "restos_no_invasivos"
+      ],
+      "confidence": [
+        "indicio",
+        "probable",
+        "confirmado"
+      ],
+      "rule": "Cada parte anatómica requiere dos o más tipos de evidencia independientes para confirmarse; evidencias contradictorias permanecen visibles."
+    },
+    "extinction_archive": {
+      "evidence_types": [
+        "fósiles",
+        "huesos_antiguos",
+        "huevos_fosilizados",
+        "murales",
+        "diarios",
+        "cantos",
+        "ADN_mágico_ficticio"
+      ],
+      "lineage_tracking": "Conectar especies extintas con descendientes actuales solo cuando existan pistas suficientes.",
+      "fairness": "No se extinguen especies vivas del servidor por acciones de jugadores; los eventos de extinción son historia de mundos o escenarios controlados."
+    },
+    "ancestral_memories": {
+      "steps": [
+        "vínculo_de_confianza",
+        "hallazgo_de_ancla_resonante",
+        "resonancia_en_lugar_o_momento_adecuado",
+        "recuperación_de_fragmento",
+        "reconstrucción_en_EÓNARIS"
+      ],
+      "anchors": [
+        "cristal_de_memoria",
+        "instrumento_o_melodía_ancestral",
+        "reliquia_del_mundo_natal",
+        "lugar_de_memoria"
+      ],
+      "fragment_types": [
+        "escena_visual",
+        "sonido_ancestral",
+        "mapa_fragmentado",
+        "gesto_o_rutina",
+        "recuerdo_de_un_evento"
+      ],
+      "rules": [
+        "no_control_mental_ni_domesticación_forzada",
+        "recuerdos_son_pistas_no_verdad_absoluta",
+        "algunos_fragmentos_son_compartidos_por_línea_genealógica",
+        "reconstrucción_completa_requiere_evidencia_de_varias_fuentes"
+      ],
+      "rewards": [
+        "capítulos_de_lore",
+        "láminas_de_memoria",
+        "rutas_históricas_aproximadas",
+        "sellos_de_linaje"
+      ],
+      "privacy": "Las memorias personales y sus ubicaciones aproximadas no se comparten automáticamente."
     }
   },
   "contents_plan": {
     "launch_collection": "20 first-wave species: 10 mounts and 10 hostile creatures",
-    "future_neutral_species": "Add neutral and ecological species in later collections without inflating the initial launch scope",
+    "future_neutral_species": "Birth archive, anatomical reconstruction, extinct species and inherited-memory systems expand the living ecology chapters.",
     "seasonal_pages": "Seasonal artwork and migration notes can update without resetting discoveries",
     "live_world_chapters": "Server events may add chapters, but old records remain readable",
     "collectible_policy": "All page cosmetics and stamps remain tradeable only where configured; player research and identity-bound codex progress never transfer"
