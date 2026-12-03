@@ -59,7 +59,7 @@ La placa siempre seguirá la posición de la criatura, orientada hacia cámara, 
 
 ## Libro: Bestiario de los Mundos Colisionados
 
-Objeto único: **Códice de las Especies Perdidas**. Es un libro persistente ligado al jugador, no una lista global que revele especies que nunca encontró.
+Objeto único: **EÓNARIS — El Atlas de las Almas y los Mundos Perdidos**. Es un libro persistente ligado al jugador, no una lista global que revele especies que nunca encontró.
 
 Cada ficha puede desbloquearse al:
 - Ver la criatura por primera vez a distancia de observación.
@@ -100,9 +100,9 @@ La colisión no fusionó los mundos de forma limpia. Sus fronteras dejaron cicat
 **Fase actual: diseño de catálogo y lore.** Las 20 especies siguientes son la primera colección de diseño. No están todavía implementadas como entidades jugables ni sus barras/HUD/libro están conectados al servidor.
 
 
-## El libro único: Memoria Fracta
+## El libro único: EÓNARIS
 
-**Memoria Fracta — El Atlas de las Almas Errantes** es el nombre definitivo del códice del bestiario. No es solo un catálogo: reconstruye la memoria de las especies y de los mundos según lo que cada jugador descubre.
+**EÓNARIS — El Atlas de las Almas Errantes** es el nombre definitivo del códice del bestiario. No es solo un catálogo: reconstruye la memoria de las especies y de los mundos según lo que cada jugador descubre.
 
 Funciones diseñadas:
 - Bestiario progresivo con páginas ilustradas que se completan por etapas.
@@ -118,8 +118,8 @@ Funciones diseñadas:
 - Progreso privado por jugador; compartir una página no revela sus notas ni transfiere su códice.
 
 Documentos:
-- `data/codex-memoria-fracta-v1.json`: especificación estructurada.
-- `docs/memoria-fracta-reader-experience.md`: texto de apertura, experiencia narrativa, páginas secretas y expediciones.
+- `data/codex-eonaris-v1.json`: especificación estructurada.
+- `docs/eonaris-reader-experience.md`: texto de apertura, experiencia narrativa, páginas secretas y expediciones.
 - `docs/codex-and-nameplate-spec.md`: comportamiento funcional de fichas y placas de criaturas.
 
 Texto de apertura:
