@@ -1,0 +1,100 @@
+# AETHERIUM — Bestiario de los Mundos Colisionados
+
+**Repositorio de diseño de especies, monturas, criaturas hostiles, lore y registro de descubrimientos.**
+Objetivo inicial: Minecraft Java 1.21.4 · Paper + cliente Fabric oficial + resource pack AETHERIUM.
+
+> «No todas las criaturas nacieron en este mundo. Algunas llegaron cuando los mundos chocaron. Otras estaban aquí antes de que existiera el cielo.»
+
+## Principios del bestiario
+
+- Cada especie tiene un ID estable `aetherium:<id>`, nombre, nivel, vida, mundo de origen, hábitat, comportamiento, lore y ficha de registro.
+- Los niveles indican el peligro y la progresión de la criatura; no sustituyen el rango de aventurero del jugador.
+- Las criaturas deben sentirse parte de ecosistemas: territorio, horarios, alimentación, reacción a clima, facciones y eventos.
+- Los modelos, texturas, animaciones, sonidos y efectos se mostrarán mediante el cliente Fabric y el resource pack oficial. Paper conserva la autoridad sobre IA, daño, vida, drops, domesticación, inventario y persistencia.
+- La barra de vida y el nombre se muestran sobre la criatura cuando el jugador está cerca y tiene línea de visión. Se ocultan a distancia para no llenar la pantalla.
+- No se usarán modelos, sonidos ni diseños copiados de franquicias. El horror cósmico toma inspiración atmosférica de relatos clásicos, pero las especies de AETHERIUM son originales.
+
+## Contenido inicial
+
+### 10 monturas únicas
+
+| ID | Especie | Nivel | Vida | Mundo de origen | Rol |
+|---|---|---:|---:|---|---|
+| `aetherium:solaryn` | Solaryn, corcel del alba | 12 | 180 | Elarion, Reino Celestial | Montura terrestre veloz |
+| `aetherium:kirin_jade` | Kirin de Jade | 18 | 240 | Shenzhōu, Dinastía Esmeralda | Montura terrestre y salto |
+| `aetherium:umbrafang` | Umbrafang, lobo de eclipse | 22 | 210 | Nhal’Zur, Dominio Abisal | Montura terrestre nocturna |
+| `aetherium:skyray` | Skyray, mantarraya celeste | 26 | 160 | Aeralith, Islas Suspendidas | Montura voladora |
+| `aetherium:drakeling_onyx` | Dracónido Ónice | 32 | 280 | Vhar-Khaz, Yermo Dracónico | Montura voladora de combate limitado |
+| `aetherium:mossback` | Mossback, coloso musgoso | 15 | 420 | Thal’Mora, Bosque Primordial | Montura pesada y resistente |
+| `aetherium:mirrordeer` | Ciervo Espejo | 20 | 190 | Lunargenta, Bosque de los Reflejos | Montura veloz y evasiva |
+| `aetherium:thunderstag` | Astado del Trueno | 29 | 260 | Khar-Dûn, Estepas de Tormenta | Montura de carga y embestida |
+| `aetherium:abyssal_seahorse` | Hipocampo Abisal | 24 | 220 | Nym’Raal, Océano Hundido | Montura acuática |
+| `aetherium:clockwork_griffin` | Grifo de Bronce Astral | 35 | 300 | Ordelia, Ciudad de los Engranajes | Montura voladora avanzada |
+
+### 10 criaturas hostiles
+
+| ID | Especie | Nivel | Vida | Mundo de origen | Amenaza |
+|---|---|---:|---:|---|---|
+| `aetherium:the_hollow_choir` | El Coro Hueco | 18 | 160 | Vesper, Mundo del Eco | Canto que desorienta |
+| `aetherium:veil_stalker` | Acechante del Velo | 24 | 220 | Nhal’Zur, Dominio Abisal | Cazador de emboscada |
+| `aetherium:starved_oracle` | Oráculo Hambriento | 31 | 260 | Xal’Thuun, Mar de las Estrellas Muertas | Maldiciones y proyectiles |
+| `aetherium:riftmaw` | Fauces de la Grieta | 27 | 340 | Khar’Voth, Fractura Intermundos | Depredador subterráneo |
+| `aetherium:ashen_colossus` | Coloso de Ceniza | 38 | 900 | Pyrhoss, Mundo de Ceniza | Jefe de zona |
+| `aetherium:moonless_matron` | Matriarca Sin Luna | 29 | 380 | Umbrael, Jardín Nocturno | Invoca crías sombrías |
+| `aetherium:coral_wraith` | Espectro Coralino | 21 | 190 | Nym’Raal, Océano Hundido | Hostigador acuático |
+| `aetherium:iron_psalmist` | Salmista de Hierro | 33 | 420 | Ordelia, Ciudad de los Engranajes | Guardia blindado |
+| `aetherium:many-eyed pilgrim` | Peregrino de los Mil Ojos | 42 | 520 | Xal’Thuun, Mar de las Estrellas Muertas | Horror cósmico élite |
+| `aetherium:worldscar_titan` | Titán de la Cicatriz | 55 | 2400 | Khar’Voth, Fractura Intermundos | Jefe mundial |
+
+## Identidad visual y HUD de criaturas
+
+Sobre cada criatura visible se presentará una placa discreta, integrada al estilo AETHERIUM:
+
+1. Nombre de la especie (nombre propio, no ID técnico).
+2. Nivel: `NIV. 24`.
+3. Barra de vida con vida actual/máxima y color por estado.
+4. Indicador de élite/jefe solo cuando corresponda.
+
+La placa siempre seguirá la posición de la criatura, orientada hacia cámara, con escala estable y sin tapar al jugador. La barra se actualiza desde el estado autoritativo del servidor; no se simula vida localmente. Se oculta tras obstáculos o a distancia configurable. Para monturas aliadas se muestra un marco más sereno y un indicador de vínculo, no una barra hostil agresiva.
+
+## Libro: Bestiario de los Mundos Colisionados
+
+Objeto único: **Códice de las Especies Perdidas**. Es un libro persistente ligado al jugador, no una lista global que revele especies que nunca encontró.
+
+Cada ficha puede desbloquearse al:
+- Ver la criatura por primera vez a distancia de observación.
+- Escanearla con una herramienta de investigación.
+- Recoger una muestra, rastro, huevo o resto relacionado.
+- Derrotarla (se registra como abatida, sin exigir matar para conocer su lore).
+- Domesticar o vincular una montura.
+
+Cada ficha guarda:
+- Nombre, ID interno, nivel y categoría.
+- Estado: rumor / avistada / estudiada / abatida / vinculada.
+- Mundo de origen y hábitat conocido.
+- Lore completo, leyendas y fragmentos recuperados.
+- Fecha/orden del primer encuentro, cantidad de avistamientos y derrotas.
+- Debilidades observadas, comportamiento y materiales conocidos, solo después de descubrirlos.
+
+El libro tendrá pestañas: **Monturas**, **Hostiles**, **Neutrales**, **Mundos**, **Descubrimientos** y **Leyendas**. Las fichas bloqueadas aparecen como siluetas con texto «Aún no has descubierto esta especie». El lore no se revela completo por matar una criatura: se recupera explorando, leyendo rastros y encontrando archivos del mundo.
+
+Los datos de descubrimiento se guardan por jugador en el servidor, sobreviven a reinicios y no pueden duplicarse mediante desconexión, intercambio o cambio de dimensión. El libro puede abrir una interfaz del mod cliente, pero el servidor valida todos los desbloqueos.
+
+## Lore de los mundos colisionados
+
+La colisión no fusionó los mundos de forma limpia. Sus fronteras dejaron cicatrices, biomas mezclados y criaturas desplazadas. Cada especie conserva señales de su mundo: anatomía, materiales, hábitos, idioma simbólico y reacción a las grietas. Descubrir una criatura permite reconstruir la historia de su mundo y la razón por la que llegó a AETHERIUM.
+
+## Reglas técnicas para futuras implementaciones
+
+- Paper 1.21.4 / Java 21 como autoridad de entidad, atributos, IA, daño, drops, domesticación y persistencia.
+- Cliente Fabric oficial para modelos, animaciones, HUD, sonidos posicionales y páginas ilustradas del códice.
+- IDs namespaced estables; nunca identificar especies solo por el nombre visible.
+- Spawn por bioma, dimensión, horario, clima, evento y límites de población configurables.
+- Niveles, vida, daño, velocidad, resistencias, habilidades y botín configurables por especie.
+- Evitar IA de alto coste por tick; usar objetivos/eventos y actualizaciones escalonadas.
+- Las monturas deben tener controles, velocidad, stamina, capacidad de carga y reglas de vuelo/agua propias.
+- No se marca ninguna criatura como implementada hasta tener modelo, animación, sonido, IA, drops, spawn y pruebas dentro del juego.
+
+## Estado
+
+**Fase actual: diseño de catálogo y lore.** Las 20 especies siguientes son la primera colección de diseño. No están todavía implementadas como entidades jugables ni sus barras/HUD/libro están conectados al servidor.
