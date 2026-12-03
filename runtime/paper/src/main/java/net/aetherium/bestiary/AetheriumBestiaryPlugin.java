@@ -113,6 +113,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                 if (old != null) old.cancel();
                 return;
             }
+            BambooForaging.tryForage(this, fox);
             fox.setSitting(false);
             fox.setSleeping(false);
             double radius = getConfig().getDouble("pilot.flee-radius", 5.0);

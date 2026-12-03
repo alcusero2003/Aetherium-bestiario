@@ -1,0 +1,76 @@
+package net.aetherium.bestiary;
+
+import org.bukkit.Biome;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Fox;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
+
+/**
+ * Bounded, interval-based foraging behavior for the Jade Whisperfox.
+ * It samples a small number of nearby blocks rather than scanning a full
+ * chunk or running per tick.
+ */
+public final class BambooForaging {
+    private static final long FORAGE_COOLDOWN_TICKS = 1_200L;
+    private static final int SAMPLE_COUNT = 12;
+
+    private BambooForaging() {}
+
+    public static void tryForage(JavaPlugin plugin, Fox fox) {
+        if (!fox.isValid() || fox.isDead()) return;
+        World world = fox.getWorld();
+        Biome biome = world.getBiome(fox.getLocation());
+        if (biome != Biome.BAMBOO_JUNGLE && biome != Biome.JUNGLE) return;
+
+        NamespacedKey cooldownKey = new NamespacedKey(plugin, "jade_fox_last_forage");
+        long now = world.getFullTime();
+        long last = fox.getPersistentDataContainer().getOrDefault(
+                cooldownKey, PersistentDataType.LONG, 0L);
+        if (now - last < FORAGE_COOLDOWN_TICKS) return;
+
+        Location origin = fox.getLocation();
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        for (int i = 0; i < SAMPLE_COUNT; i++) {
+            int x = origin.getBlockX() + random.nextInt(-3, 4);
+            int y = origin.getBlockY() + random.nextInt(-1, 2);
+            int z = origin.getBlockZ() + random.nextInt(-3, 4);
+            Block candidate = world.getBlockAt(x, y, z);
+            if (candidate.getType() != Material.BAMBOO) continue;
+
+            fox.setInterested(true);
+            fox.setCrouching(false);
+            fox.getPersistentDataContainer().set(cooldownKey, PersistentDataType.LONG, now);
+            Location seedLocation = candidate.getLocation().add(0.5, 0.15, 0.5);
+            world.dropItemNaturally(seedLocation, createJadeBambooSeed(plugin));
+            // Temporary vanilla cue. Replace with authored AETHERIUM audio in the resource pack.
+            world.playSound(seedLocation, org.bukkit.Sound.BLOCK_BAMBOO_HIT, 0.28f, 1.45f);
+            return;
+        }
+    }
+
+    private static ItemStack createJadeBambooSeed(JavaPlugin plugin) {
+        ItemStack seed = new ItemStack(Material.PAPER);
+        ItemMeta meta = seed.getItemMeta();
+        meta.setDisplayName("§aSemilla de Bambú de Jade");
+        meta.setLore(List.of(
+                "§7Recogida por un Zorrito Susurrante de Jade.",
+                "§8Una pequeña memoria de los bosques de Shenzhōu.",
+                "§eObjeto de investigación de EÓNARIS"
+        ));
+        meta.getPersistentDataContainer().set(
+                new NamespacedKey(plugin, "jade_bamboo_seed"),
+                PersistentDataType.BYTE, (byte) 1);
+        seed.setItemMeta(meta);
+        return seed;
+    }
+}
