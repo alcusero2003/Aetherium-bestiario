@@ -24,3 +24,28 @@
 - No simular ecosistemas completos a distancia: guardar resúmenes y actualizar al activar regiones.
 - Cada especie necesita una conducta reconocible en 10–20 segundos.
 - Las crías aparecen con familias o nidos válidos, nunca aisladas.
+
+## Nuevos capítulos aprobados para EÓNARIS
+
+### 13. El Archivo de los Nacimientos
+Registra huevos, nidos, eclosiones y ciclos de crecimiento. Cada especie puede tener etapas reconocibles —recién nacido, juvenil, subadulto, adulto y anciano— con cambios de anatomía y conducta, no simples escalados de tamaño. Las crías nunca se generan aisladas y el códice no exige robar huevos ni separar familias.
+
+### 14. Anatomía y Rastros
+El jugador reconstruye una criatura mediante plumas, escamas, mudas, huellas, marcas de alimentación, sonidos y restos no invasivos. Las conclusiones se clasifican como indicio, probable o confirmado. Dos evidencias independientes como mínimo respaldan una parte anatómica; las contradicciones permanecen en el cuaderno como hipótesis.
+
+### 15. Biblioteca de Especies Extintas
+Un archivo de fósiles, huevos fosilizados, murales, diarios, cantos y restos de mundos anteriores. Cada especie tiene una historia de desaparición que puede estar incompleta o debatida. El jugador puede buscar descendientes actuales y reconstruir linajes. Las extinciones pertenecen al lore o a escenarios controlados: los jugadores no pueden borrar especies vivas del servidor.
+
+### 16. Memorias Heredadas
+Algunas especies conservan ecos transmitidos por sus ancestros. El jugador construye confianza mediante observación y cuidado, encuentra un ancla resonante —cristal, melodía, reliquia o lugar— y la activa en el momento o región adecuados. La criatura comparte un fragmento: una escena, un sonido, un gesto, un mapa roto o el recuerdo de un acontecimiento.
+
+Los fragmentos pueden estar dañados, incompletos o contradecirse. EÓNARIS no presenta automáticamente una versión como verdad: guarda las fuentes y permite que el jugador reconstruya la historia reuniendo testimonios de varias criaturas, objetos y ruinas.
+
+**Ejemplo:** un Ciervo de Espejo recuerda un bosque plateado que ya no existe. Su primer eco muestra árboles bajo dos lunas. Un cristal encontrado en una ruina añade el sonido de una campana. La memoria de otra criatura revela que el bosque fue evacuado antes de la Colisión. Solo al unir las tres fuentes aparece una página secreta con el nombre antiguo del lugar.
+
+### Reglas compartidas
+- No exigir violencia, captura ni separación familiar para desbloquear conocimiento.
+- No presentar hipótesis como hechos confirmados.
+- No revelar coordenadas de nidos, refugios o criaturas raras.
+- Las recompensas son lore, ilustraciones, sellos y expediciones, no ventajas de combate.
+- El servidor valida cada evidencia y evita duplicados o farmeo repetitivo.
