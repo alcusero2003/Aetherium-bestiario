@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "status": "lore_foundation",
+  "worlds": [
+    {
+      "id": "aetherium:elarion",
+      "name": "Elarion — Reino Celestial",
+      "theme": "ciudades suspendidas, praderas solares y santuarios de constelaciones",
+      "collision_event": "Sus caminos celestes quedaron atravesados por fragmentos de un mundo sin amanecer.",
+      "lore": "Elarion fue construido alrededor de un sol venerado como faro y no como dios. Cuando las rutas del cielo se quebraron, los establos sagrados quedaron dispersos por tierras desconocidas."
+    },
+    {
+      "id": "aetherium:shenzhou",
+      "name": "Shenzhōu — Dinastía Esmeralda",
+      "theme": "bosques de bambú, palacios lacados, jardines y montañas veladas",
+      "collision_event": "Un jardín imperial apareció arraigado en una cordillera que no pertenecía a su mapa.",
+      "lore": "La Dinastía Esmeralda creía que el equilibrio del mundo se mantenía mediante pactos entre espíritus, animales sagrados y mortales. Sus templos aún guardan juramentos que sobrevivieron a la colisión."
+    },
+    {
+      "id": "aetherium:nhalzur",
+      "name": "Nhal’Zur — Dominio Abisal",
+      "theme": "bosques de eclipse, obsidiana, fortalezas hundidas en sombra",
+      "collision_event": "La noche de Nhal’Zur se filtró por grietas y dejó regiones donde las sombras conservan memoria.",
+      "lore": "Nhal’Zur no era un reino de maldad, sino de pactos severos y fronteras vigiladas. Sus habitantes aprendieron a negociar con la oscuridad, hasta que la colisión volvió inestables los límites."
+    },
+    {
+      "id": "aetherium:aeralith",
+      "name": "Aeralith — Islas Suspendidas",
+      "theme": "archipiélagos flotantes, corrientes de viento y campanas aéreas",
+      "collision_event": "Islas enteras descendieron sobre montañas y otras quedaron atrapadas en nubes inmóviles.",
+      "lore": "Aeralith medía el tiempo por las migraciones y las corrientes. Sus navegantes del aire trazaban rutas con semillas, cometas y campanas que hoy suenan en cielos ajenos."
+    },
+    {
+      "id": "aetherium:vhar_khaz",
+      "name": "Vhar-Khaz — Yermo Dracónico",
+      "theme": "crestas volcánicas, obsidiana, nidos de dragones antiguos",
+      "collision_event": "Un cinturón volcánico se abrió paso a través de una región templada.",
+      "lore": "Vhar-Khaz fue hogar de linajes dracónicos que custodiaban las fuentes de calor del mundo. Tras la fractura, sus descendientes buscan nidos perdidos y volcanes que ya no responden."
+    },
+    {
+      "id": "aetherium:thal_mora",
+      "name": "Thal’Mora — Bosque Primordial",
+      "theme": "selvas antiguas, raíces gigantes, humedales y piedras vivas",
+      "collision_event": "Raíces colosales atravesaron ruinas y levantaron colinas cubiertas de musgo.",
+      "lore": "Thal’Mora crecía lentamente y recordaba cada paso sobre su suelo. Sus guardianes no separaban criatura, árbol y paisaje: todo formaba parte de un mismo organismo."
+    },
+    {
+      "id": "aetherium:lunargenta",
+      "name": "Lunargenta — Bosque de los Reflejos",
+      "theme": "lagos quietos, árboles plateados y senderos de espejos",
+      "collision_event": "Sus lagos aparecieron en lugares donde el agua refleja recuerdos en vez del cielo.",
+      "lore": "En Lunargenta los reflejos eran considerados testigos. Los caminantes consultaban el agua para recordar a los ausentes, aunque nunca sabían si la imagen mostraba el pasado o una posibilidad."
+    },
+    {
+      "id": "aetherium:khar_dun",
+      "name": "Khar-Dûn — Estepas de Tormenta",
+      "theme": "mesetas, pastizales de cobre, monolitos y tormentas eléctricas",
+      "collision_event": "Sus tormentas comenzaron a descargar sobre regiones donde el cielo permanecía despejado.",
+      "lore": "Los clanes de Khar-Dûn interpretaban los truenos como señales de migración. Sus jinetes aprendieron a leer el viento antes de que aparecieran las nubes."
+    },
+    {
+      "id": "aetherium:nym_raal",
+      "name": "Nym’Raal — Océano Hundido",
+      "theme": "arrecifes abisales, templos sumergidos y ciudades coralinas",
+      "collision_event": "Partes de su océano quedaron suspendidas sobre tierra firme mientras otras inundaron cavernas.",
+      "lore": "Nym’Raal fue una civilización de rutas marinas y campanas submarinas. Sus ruinas aún emiten señales que guían a quien conoce el ritmo correcto."
+    },
+    {
+      "id": "aetherium:ordelia",
+      "name": "Ordelia — Ciudad de los Engranajes",
+      "theme": "catedrales mecánicas, fábricas, observatorios y relojes astrales",
+      "collision_event": "Sus torres aparecieron en varios lugares a la vez, cada una marcando una hora distinta.",
+      "lore": "Ordelia construyó máquinas para medir las estrellas, no para dominarlas. Cuando los relojes se desincronizaron, algunos guardianes siguieron cumpliendo órdenes que ya nadie recordaba."
+    },
+    {
+      "id": "aetherium:vesper",
+      "name": "Vesper — Mundo del Eco",
+      "theme": "criptas resonantes, valles de niebla y campanarios vacíos",
+      "collision_event": "Los sonidos de Vesper comenzaron a repetirse en cuevas y ruinas de otros mundos.",
+      "lore": "Vesper conservaba voces en piedra y campanas. Sus monjes creían que recordar una voz era una forma de impedir que alguien desapareciera para siempre."
+    },
+    {
+      "id": "aetherium:xal_thuun",
+      "name": "Xal’Thuun — Mar de las Estrellas Muertas",
+      "theme": "observatorios hundidos, meteoritos, bibliotecas imposibles y cielos apagados",
+      "collision_event": "Constelaciones enteras aparecieron reflejadas bajo tierra y algunas estrellas dejaron de existir en todos los mapas.",
+      "lore": "Xal’Thuun estudiaba estrellas que ya habían muerto, intentando reconstruir sus últimos instantes. Sus astrónomos descubrieron que ciertos futuros podían observarse, pero no sin pagar un precio."
+    },
+    {
+      "id": "aetherium:khar_voth",
+      "name": "Khar’Voth — Fractura Intermundos",
+      "theme": "cavernas deformadas, placas tectónicas superpuestas y grietas dimensionales",
+      "collision_event": "No colisionó con otro mundo: es el lugar donde varias colisiones se cruzaron.",
+      "lore": "Khar’Voth es una herida geográfica donde los mapas se contradicen. Las criaturas que nacen allí mezclan rasgos de especies que jamás compartieron un ecosistema."
+    },
+    {
+      "id": "aetherium:pyrhoss",
+      "name": "Pyrhoss — Mundo de Ceniza",
+      "theme": "calderas apagadas, mares de escoria y volcanes dormidos",
+      "collision_event": "Su fuego interior se extinguió al contacto con una región helada de otro mundo.",
+      "lore": "Pyrhoss fue un mundo volcánico cuya tierra se renovaba mediante erupciones. Ahora sus guardianes buscan una llama primordial que pueda devolver calor a sus profundidades."
+    },
+    {
+      "id": "aetherium:umbrael",
+      "name": "Umbrael — Jardín Nocturno",
+      "theme": "setos negros, flores nocturnas, raíces invasoras y lunas ausentes",
+      "collision_event": "Sus jardines crecieron sobre bosques ajenos, alterando las estaciones y los ciclos de floración.",
+      "lore": "Umbrael cultivaba plantas que florecían sin luz lunar. Sus jardineros conocían el lenguaje de las raíces, pero no previeron que estas aprenderían a cruzar mundos."
+    }
+  ]
+}
