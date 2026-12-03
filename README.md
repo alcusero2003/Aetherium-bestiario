@@ -141,3 +141,19 @@ Texto de apertura:
 > «No busques aquí una lista de monstruos. Busca los nombres de aquello que sobrevivió al fin de su mundo. Cada huella es una historia. Cada colmillo, una guerra. Cada criatura recuerda un cielo que quizá ya no exista.»
 
 **Estado:** diseño funcional documentado; todavía no conectado al plugin Paper ni a la interfaz Fabric.
+
+
+## Nueva colección: la vida de AETHERIUM
+
+Se añadió una colección de 20 especies originales en `data/life-collection-v1.json`:
+- 5 neutrales, 5 especies pequeñas, 5 crías y 5 animales extraordinarios.
+- Cada ficha exige silueta y piezas anatómicas propias, rig, animaciones, sonidos, conducta, hábitat y evidencias no letales para EÓNARIS.
+- Las crías requieren familia, progenitor o nido válido; no aparecen aisladas.
+- El diseño limita IA y población por región para proteger el rendimiento.
+
+## Integración Fabric + Paper
+
+- `docs/fabric-paper-runtime-bridge-v1.md`: contrato de protocolo, autoridad del servidor, sincronización del libro, HUD y etapas de implementación.
+- `docs/eonaris-expansion-ideas.md`: parentesco, calendario de vida, diario sonoro, rastros, santuarios, migraciones, museo y rescates.
+
+**Importante:** esta entrega amplía catálogo y contratos técnicos; no es todavía un plugin Paper ni un mod Fabric compilable. El siguiente hito de runtime es implementar el protocolo y completar una especie piloto de extremo a extremo.
