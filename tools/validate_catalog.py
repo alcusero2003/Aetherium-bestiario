@@ -42,8 +42,13 @@ assert data["codex"]["persist_on_server"]
 assert data["codex"]["item_id"] == "aetherium:codex_eonaris"
 for species in data["mounts"] + data["hostiles"]:
     profile = species["ecology_profile"]
-    for field in ("role", "activity", "ecology", "signature", "field_test", "variant"):
+    for field in ("role", "activity", "ecology", "signature", "variant"):
         assert profile.get(field), f"Missing {field} for {species['id']}"
+    if species["category"] == "mount":
+        assert profile.get("field_test"), f"Missing field_test for {species['id']}"
+    else:
+        for field in ("encounter", "counterplay", "phases"):
+            assert profile.get(field), f"Missing {field} for {species['id']}"
     assert species["codex_research"]["nonlethal_path"] is True
     assert species["ai_design"]["tick_policy"].startswith("No per-tick")
     if species["category"] == "mount":
