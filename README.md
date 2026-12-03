@@ -98,3 +98,31 @@ La colisión no fusionó los mundos de forma limpia. Sus fronteras dejaron cicat
 ## Estado
 
 **Fase actual: diseño de catálogo y lore.** Las 20 especies siguientes son la primera colección de diseño. No están todavía implementadas como entidades jugables ni sus barras/HUD/libro están conectados al servidor.
+
+
+## El libro único: Memoria Fracta
+
+**Memoria Fracta — El Atlas de las Almas Errantes** es el nombre definitivo del códice del bestiario. No es solo un catálogo: reconstruye la memoria de las especies y de los mundos según lo que cada jugador descubre.
+
+Funciones diseñadas:
+- Bestiario progresivo con páginas ilustradas que se completan por etapas.
+- Atlas de los mundos colisionados y biomas descubiertos.
+- Cuaderno personal para notas, observaciones y rutas de rastreo.
+- Ciclos ecológicos: horarios, clima, alimentación, migración, depredadores y presas.
+- Archivo de reliquias, muestras, huevos, escamas, plumas y materiales investigados.
+- Leyendas fragmentadas y secretos que conectan especies de mundos distintos.
+- Investigación con rangos: Curioso, Rastreador, Naturalista, Cronista de Mundos y Custodio de la Cicatriz.
+- Expediciones variadas: observación, rastreo, protección de nidos, muestras sin daño, exploración y cacerías de leyenda.
+- Páginas secretas como La página que respira, El mapa imposible, El nombre borrado, La genealogía rota y El último cielo.
+- Láminas, sellos de mundo, tintas y separadores coleccionables, sin vender ventajas de combate.
+- Progreso privado por jugador; compartir una página no revela sus notas ni transfiere su códice.
+
+Documentos:
+- `data/codex-memoria-fracta-v1.json`: especificación estructurada.
+- `docs/memoria-fracta-reader-experience.md`: texto de apertura, experiencia narrativa, páginas secretas y expediciones.
+- `docs/codex-and-nameplate-spec.md`: comportamiento funcional de fichas y placas de criaturas.
+
+Texto de apertura:
+> «No busques aquí una lista de monstruos. Busca los nombres de aquello que sobrevivió al fin de su mundo. Cada huella es una historia. Cada colmillo, una guerra. Cada criatura recuerda un cielo que quizá ya no exista.»
+
+**Estado:** diseño funcional documentado; todavía no conectado al plugin Paper ni a la interfaz Fabric.
