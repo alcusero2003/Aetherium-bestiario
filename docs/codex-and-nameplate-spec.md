@@ -25,10 +25,10 @@ Formato base (orientativo):
 `entity_uuid`, `species_id`, `display_name_key`, `level`, `health_current`, `health_max`, `faction_state`, `elite_or_boss`, `mount_owner_uuid`.
 No enviar actualizaciones redundantes por tick. Sincronizar cambios relevantes y limitar actualizaciones a una frecuencia configurable.
 
-## Códice de las Especies Perdidas
+## EÓNARIS — El Atlas de las Almas y los Mundos Perdidos
 
 ### Identidad y persistencia
-- ID de objeto: `aetherium:codex_worlds_collided`.
+- ID de objeto: `aetherium:codex_eonaris`.
 - Progreso por UUID de jugador guardado en servidor.
 - El libro es un visor de datos; nunca es la autoridad de descubrimiento.
 - Copiar o intercambiar el libro no copia el progreso de otro jugador.
