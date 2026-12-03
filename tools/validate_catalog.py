@@ -8,6 +8,10 @@ data = json.loads(path.read_text(encoding="utf-8"))
 assert data["status"] == "design_only_not_implemented"
 assert len(data["mounts"]) == 10, "Expected exactly 10 mounts"
 assert len(data["hostiles"]) == 10, "Expected exactly 10 hostile creatures"
+worlds_path = path.parent / "collided-worlds-v1.json"
+worlds = json.loads(worlds_path.read_text(encoding="utf-8"))
+world_names = {world["name"] for world in worlds["worlds"]}
+assert len(world_names) == 15, "Expected 15 collision worlds in the lore atlas"
 ids = []
 for category in ("mounts", "hostiles"):
     for species in data[category]:
@@ -17,6 +21,7 @@ for category in ("mounts", "hostiles"):
         assert isinstance(species["level"], int) and species["level"] > 0
         assert isinstance(species["health"], int) and species["health"] > 0
         assert species["origin_world"].strip()
+        assert species["origin_world"] in world_names, "Unknown origin world: " + species["origin_world"]
         assert len(species["lore"]) >= 100
         assert species["category"] in ("mount", "hostile")
         if category == "mounts":
