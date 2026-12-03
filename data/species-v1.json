@@ -12,11 +12,19 @@
     "distance_fade_blocks": 32,
     "line_of_sight": true,
     "hide_behind_obstacles": true,
-    "elite_badge": true
+    "elite_badge": true,
+    "nameplate_fields": [
+      "display_name",
+      "level",
+      "health_bar",
+      "elite_or_boss_badge",
+      "mount_bond_state"
+    ],
+    "update_policy": "sync only meaningful state changes; interpolate client visuals; never send per-tick health packets"
   },
   "codex": {
-    "item_id": "aetherium:codex_worlds_collided",
-    "display_name": "Códice de las Especies Perdidas",
+    "item_id": "aetherium:codex_eonaris",
+    "display_name": "EÓNARIS — El Atlas de las Almas y los Mundos Perdidos",
     "per_player_progress": true,
     "unlock_states": [
       "rumor",
@@ -40,7 +48,16 @@
       "defeat",
       "bond_mount"
     ],
-    "persist_on_server": true
+    "persist_on_server": true,
+    "progress_model": "server_authoritative_per_player",
+    "discovery_quality": [
+      "rumor",
+      "avistada",
+      "estudiada",
+      "comprendida",
+      "vinculada_or_derrotada"
+    ],
+    "reveal_policy": "Reveal only evidence personally earned; no coordinates or unobserved exact statistics."
   },
   "mounts": [
     {
@@ -64,7 +81,55 @@
       "bonding": "ofrecer fruta solar durante el amanecer y completar una carrera sin golpearlo",
       "ability": "Paso del Alba: breve aceleración que deja una estela luminosa sin causar daño",
       "lore": "Los Solaryn nacieron en los establos de Elarion, donde los primeros guardianes cuidaban los caminos entre constelaciones. Cuando su reino chocó con el mundo mortal, sus crines comenzaron a arder al recordar un sol que ya no existe.",
-      "codex_clue": "Huellas doradas aparecen en praderas al amanecer."
+      "codex_clue": "Huellas doradas aparecen en praderas al amanecer.",
+      "ecology_profile": {
+        "role": "exploration_sprint",
+        "activity": [
+          "dawn",
+          "clear_weather"
+        ],
+        "diet": [
+          "fruta solar",
+          "heno limpio"
+        ],
+        "social": "Forma pequeños grupos cerca de santuarios; el ejemplar dominante guía al resto.",
+        "ecology": "Dispersa semillas luminosas en praderas altas y evita zonas de ceniza.",
+        "signature": "Sus crines se encienden poco antes del amanecer.",
+        "field_test": "Seguir sus huellas durante un amanecer sin asustar a la manada.",
+        "care": "Recupera resistencia más rápido en praderas abiertas al amanecer.",
+        "variant": "Solaryn de Mediodía: crin marfil y mayor resistencia al calor."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_companion",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": false,
+        "leash_or_travel_boundary": "configured_roaming_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "vinculada"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "mount_comfort": {
+        "stamina_recovery": "habitat_and_rest_based",
+        "overload_rule": "movement_penalty_then_refusal_to_move",
+        "fall_safety": "no_free_fall_immunity_unless_explicitly_designed",
+        "owner_binding": "server_uuid"
+      }
     },
     {
       "id": "aetherium:kirin_jade",
@@ -87,7 +152,55 @@
       "bonding": "restaurar un pequeño santuario y entregarle una ofrenda de jade",
       "ability": "Salto de Nube: salto elevado con caída amortiguada",
       "lore": "Los cronistas de Shenzhōu escribieron que un Kirin solo se acercaba a un gobernante justo. Tras la colisión, algunos vagan sin corte ni emperador, buscando un jardín que fue arrancado de su cielo.",
-      "codex_clue": "Pétalos verdes y marcas de pezuñas cerca de ruinas cubiertas de musgo."
+      "codex_clue": "Pétalos verdes y marcas de pezuñas cerca de ruinas cubiertas de musgo.",
+      "ecology_profile": {
+        "role": "sanctuary_guardian_mount",
+        "activity": [
+          "dawn",
+          "rain_after_storm"
+        ],
+        "diet": [
+          "brotes de bambú",
+          "frutos de jade"
+        ],
+        "social": "Se acerca a animales heridos y evita santuarios dañados.",
+        "ecology": "Su paso favorece la regeneración de pequeños brotes; no aparece donde se talan árboles antiguos.",
+        "signature": "El cuerno vibra cerca de reliquias profanadas.",
+        "field_test": "Restaurar un santuario y observar cómo reacciona a una ofrenda legítima.",
+        "care": "La confianza aumenta con acciones de restauración, no con comida repetida.",
+        "variant": "Kirin de Jade Antiguo: marcas minerales en el cuello."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_companion",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": false,
+        "leash_or_travel_boundary": "configured_roaming_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "vinculada"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "mount_comfort": {
+        "stamina_recovery": "habitat_and_rest_based",
+        "overload_rule": "movement_penalty_then_refusal_to_move",
+        "fall_safety": "no_free_fall_immunity_unless_explicitly_designed",
+        "owner_binding": "server_uuid"
+      }
     },
     {
       "id": "aetherium:umbrafang",
@@ -110,7 +223,55 @@
       "bonding": "seguirlo durante una noche completa sin atacarlo y ofrecer carne de sombra",
       "ability": "Carrera Umbría: aceleración nocturna con breve reducción de daño recibido",
       "lore": "Los Umbrafang guiaban a los exiliados por las fronteras de Nhal’Zur. No obedecen órdenes: reconocen pactos. Se dice que cada uno recuerda el nombre de la persona que lo traicionó en su mundo natal.",
-      "codex_clue": "Aullidos dobles cuando no hay luna."
+      "codex_clue": "Aullidos dobles cuando no hay luna.",
+      "ecology_profile": {
+        "role": "night_tracker_mount",
+        "activity": [
+          "night",
+          "eclipse"
+        ],
+        "diet": [
+          "carne de sombra",
+          "bayas oscuras"
+        ],
+        "social": "Vive en parejas o manadas pequeñas; recuerda alianzas y traiciones.",
+        "ecology": "Controla depredadores menores de los valles umbríos.",
+        "signature": "Dos aullidos separados por un silencio exacto.",
+        "field_test": "Rastrear su ruta nocturna sin atacarlo ni iluminarlo directamente.",
+        "care": "El vínculo se fortalece al viajar juntos de noche.",
+        "variant": "Umbrafang Ceniza: pelaje gris y huellas sin brillo."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_companion",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": false,
+        "leash_or_travel_boundary": "configured_roaming_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "vinculada"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "mount_comfort": {
+        "stamina_recovery": "habitat_and_rest_based",
+        "overload_rule": "movement_penalty_then_refusal_to_move",
+        "fall_safety": "no_free_fall_immunity_unless_explicitly_designed",
+        "owner_binding": "server_uuid"
+      }
     },
     {
       "id": "aetherium:skyray",
@@ -133,7 +294,55 @@
       "bonding": "reparar tres campanas de viento y acercarse planeando desde arriba",
       "ability": "Planeo de Corriente: vuelo eficiente al descender y giro amplio en el aire",
       "lore": "En Aeralith las Skyray transportaban semillas entre islas. La colisión rompió sus rutas migratorias y ahora siguen cualquier corriente que huela a lluvia antigua.",
-      "codex_clue": "Sombras enormes que cruzan las nubes sin batir alas."
+      "codex_clue": "Sombras enormes que cruzan las nubes sin batir alas.",
+      "ecology_profile": {
+        "role": "aerial_scout_mount",
+        "activity": [
+          "day",
+          "windy_weather"
+        ],
+        "diet": [
+          "plancton aéreo",
+          "semillas de nube"
+        ],
+        "social": "Migra en grupos siguiendo corrientes ascendentes.",
+        "ecology": "Transporta semillas entre islas y ayuda a mantener jardines flotantes.",
+        "signature": "Gira en espiral cuando detecta una corriente térmica.",
+        "field_test": "Reparar campanas de viento y registrar una migración completa.",
+        "care": "La resistencia mejora planeando con corrientes, no volando contra ellas.",
+        "variant": "Skyray Tormenta: bordes azulados y patrón de aletas ramificado."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_companion",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": false,
+        "leash_or_travel_boundary": "configured_roaming_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "vinculada"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "mount_comfort": {
+        "stamina_recovery": "habitat_and_rest_based",
+        "overload_rule": "movement_penalty_then_refusal_to_move",
+        "fall_safety": "no_free_fall_immunity_unless_explicitly_designed",
+        "owner_binding": "server_uuid"
+      }
     },
     {
       "id": "aetherium:drakeling_onyx",
@@ -156,7 +365,56 @@
       "bonding": "superar una prueba de resistencia y entregarle un núcleo volcánico apagado",
       "ability": "Planeo Ígneo: impulso aéreo corto; no lanza fuego en modo montura",
       "lore": "No son dragones adultos, sino descendientes de guardianes dracónicos que perdieron sus nidos durante la fractura de Vhar-Khaz. Su escama negra refleja recuerdos de volcanes que ahora flotan sobre otros mundos.",
-      "codex_clue": "Fragmentos de escama negra junto a respiraderos calientes."
+      "codex_clue": "Fragmentos de escama negra junto a respiraderos calientes.",
+      "ecology_profile": {
+        "role": "volcanic_glider_mount",
+        "activity": [
+          "day",
+          "night",
+          "high_heat"
+        ],
+        "diet": [
+          "carne asada",
+          "cristales térmicos"
+        ],
+        "social": "Los jóvenes comparten refugio; los adultos protegen nidos separados.",
+        "ecology": "Anida en respiraderos apagados y evita volcanes en erupción.",
+        "signature": "Expulsa vapor oscuro antes de iniciar un planeo.",
+        "field_test": "Superar su prueba de resistencia y encontrar un nido sin saquearlo.",
+        "care": "Necesita descansos en superficies cálidas y no puede volar indefinidamente.",
+        "variant": "Ónice Ígneo: vetas rojizas tras una temporada volcánica."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_companion",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": false,
+        "leash_or_travel_boundary": "configured_roaming_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "vinculada"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "mount_comfort": {
+        "stamina_recovery": "habitat_and_rest_based",
+        "overload_rule": "movement_penalty_then_refusal_to_move",
+        "fall_safety": "no_free_fall_immunity_unless_explicitly_designed",
+        "owner_binding": "server_uuid"
+      }
     },
     {
       "id": "aetherium:mossback",
@@ -180,7 +438,56 @@
       "bonding": "plantar árboles jóvenes en un claro herido y alimentarlo con bayas",
       "ability": "Paso Raíz: reduce el retroceso y permite transportar carga adicional",
       "lore": "Los Mossback son pequeños ecosistemas ambulantes. En Thal’Mora cargaban jardines enteros sobre sus lomos; aquí buscan las raíces de un árbol madre que quedó al otro lado de la colisión.",
-      "codex_clue": "Musgo que crece formando huellas anchas."
+      "codex_clue": "Musgo que crece formando huellas anchas.",
+      "ecology_profile": {
+        "role": "heavy_transport_mount",
+        "activity": [
+          "day",
+          "rain"
+        ],
+        "diet": [
+          "bayas",
+          "hojas",
+          "hongos blandos"
+        ],
+        "social": "Tolera criaturas pequeñas que anidan en su musgo.",
+        "ecology": "Transporta semillas y pequeñas plantas; sus paradas crean microhábitats.",
+        "signature": "Pequeñas flores brotan en su lomo después de la lluvia.",
+        "field_test": "Reforestar un claro y registrar qué especies colonizan su caparazón.",
+        "care": "La carga reduce velocidad y stamina; sobrecargarlo provoca que se detenga.",
+        "variant": "Mossback Floración: musgo cubierto de flores estacionales."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_companion",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": false,
+        "leash_or_travel_boundary": "configured_roaming_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "vinculada"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "mount_comfort": {
+        "stamina_recovery": "habitat_and_rest_based",
+        "overload_rule": "movement_penalty_then_refusal_to_move",
+        "fall_safety": "no_free_fall_immunity_unless_explicitly_designed",
+        "owner_binding": "server_uuid"
+      }
     },
     {
       "id": "aetherium:mirrordeer",
@@ -203,7 +510,56 @@
       "bonding": "acercarse agachado y devolverle un fragmento de espejo lunar",
       "ability": "Destello Reflejado: esquiva breve que deja una imagen ilusoria",
       "lore": "Sus astas reflejan recuerdos en lugar de luz. Los habitantes de Lunargenta los seguían para encontrar personas desaparecidas, aunque cada reflejo mostraba una versión distinta de la verdad.",
-      "codex_clue": "Astillas plateadas junto a lagos sin ondas."
+      "codex_clue": "Astillas plateadas junto a lagos sin ondas.",
+      "ecology_profile": {
+        "role": "stealth_exploration_mount",
+        "activity": [
+          "dusk",
+          "night",
+          "calm_weather"
+        ],
+        "diet": [
+          "hierbas lunares",
+          "bayas plateadas"
+        ],
+        "social": "Se reúne en grupos pequeños cerca de aguas quietas.",
+        "ecology": "Dispersa semillas de plantas nocturnas y evita caminos concurridos.",
+        "signature": "Sus astas reflejan un paisaje distinto al entorno durante un instante.",
+        "field_test": "Acercarse sin sprint ni ruido y devolver un fragmento de espejo.",
+        "care": "Los ruidos fuertes y multitudes reducen temporalmente la confianza.",
+        "variant": "Ciervo de Luna Nueva: astas oscuras con reflejos violetas."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_companion",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": false,
+        "leash_or_travel_boundary": "configured_roaming_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "vinculada"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "mount_comfort": {
+        "stamina_recovery": "habitat_and_rest_based",
+        "overload_rule": "movement_penalty_then_refusal_to_move",
+        "fall_safety": "no_free_fall_immunity_unless_explicitly_designed",
+        "owner_binding": "server_uuid"
+      }
     },
     {
       "id": "aetherium:thunderstag",
@@ -227,7 +583,55 @@
       "bonding": "permanecer firme ante tres cargas de entrenamiento sin contraatacar",
       "ability": "Carga de Tempestad: embestida de movilidad que aparta criaturas pequeñas",
       "lore": "Los clanes de Khar-Dûn medían la llegada de las tormentas por el sonido de sus astas. Tras la colisión, los truenos los persiguen incluso bajo cielos despejados.",
-      "codex_clue": "Piedras vitrificadas y marcas de pezuñas quemadas."
+      "codex_clue": "Piedras vitrificadas y marcas de pezuñas quemadas.",
+      "ecology_profile": {
+        "role": "charge_and_carry_mount",
+        "activity": [
+          "storm",
+          "day"
+        ],
+        "diet": [
+          "hierba de tormenta",
+          "sales minerales"
+        ],
+        "social": "Los machos adultos compiten en carreras rituales sin buscar herirse.",
+        "ecology": "Sus rutas ayudan a dispersar minerales en las estepas.",
+        "signature": "Las astas chisporrotean antes de una tormenta.",
+        "field_test": "Superar tres embestidas rituales en terreno abierto.",
+        "care": "La carga consume stamina; la embestida requiere espacio y aviso.",
+        "variant": "Astado de Trueno Blanco: aparece tras tormentas prolongadas."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_companion",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": false,
+        "leash_or_travel_boundary": "configured_roaming_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "vinculada"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "mount_comfort": {
+        "stamina_recovery": "habitat_and_rest_based",
+        "overload_rule": "movement_penalty_then_refusal_to_move",
+        "fall_safety": "no_free_fall_immunity_unless_explicitly_designed",
+        "owner_binding": "server_uuid"
+      }
     },
     {
       "id": "aetherium:abyssal_seahorse",
@@ -250,7 +654,55 @@
       "bonding": "limpiar un manantial coralino y ofrecer algas luminiscentes",
       "ability": "Burbuja de Presión: protege al jinete de corrientes fuertes por unos segundos",
       "lore": "Los hipocampos de Nym’Raal guiaban caravanas por ciudades sumergidas. Sus crines brillan cuando oyen campanas de templos que ya no existen.",
-      "codex_clue": "Burbujas ascendentes en aguas profundas sin criaturas cercanas."
+      "codex_clue": "Burbujas ascendentes en aguas profundas sin criaturas cercanas.",
+      "ecology_profile": {
+        "role": "underwater_transport_mount",
+        "activity": [
+          "underwater",
+          "night"
+        ],
+        "diet": [
+          "algas luminiscentes",
+          "pequeños crustáceos"
+        ],
+        "social": "Forma parejas estables y protege jardines coralinos.",
+        "ecology": "Poliniza corales y guía peces por corrientes profundas.",
+        "signature": "Su crin pulsa en patrones cuando escucha campanas sumergidas.",
+        "field_test": "Limpiar un manantial coralino y acompañarlo entre dos ruinas.",
+        "care": "Necesita agua limpia; las grietas contaminadas reducen su resistencia.",
+        "variant": "Hipocampo de Fosa: placas perladas y luz azul tenue."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_companion",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": false,
+        "leash_or_travel_boundary": "configured_roaming_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "vinculada"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "mount_comfort": {
+        "stamina_recovery": "habitat_and_rest_based",
+        "overload_rule": "movement_penalty_then_refusal_to_move",
+        "fall_safety": "no_free_fall_immunity_unless_explicitly_designed",
+        "owner_binding": "server_uuid"
+      }
     },
     {
       "id": "aetherium:clockwork_griffin",
@@ -273,7 +725,55 @@
       "bonding": "reparar su mecanismo de cuerda y sincronizar tres campanadas",
       "ability": "Ala de Engranaje: planeo estable y descenso controlado",
       "lore": "Fueron construidos para custodiar relojes astrales, pero sus corazones mecánicos aprendieron a elegir a sus jinetes. Cada grifo conserva un tic distinto, como si marcara la hora de su mundo perdido.",
-      "codex_clue": "Plumas metálicas y engranajes que siguen girando sin fuente de energía."
+      "codex_clue": "Plumas metálicas y engranajes que siguen girando sin fuente de energía.",
+      "ecology_profile": {
+        "role": "precision_flight_mount",
+        "activity": [
+          "day",
+          "clear_weather"
+        ],
+        "diet": [
+          "aceite refinado",
+          "frutos metálicos"
+        ],
+        "social": "Anida cerca de observatorios y sincroniza sus llamadas con campanas.",
+        "ecology": "Transportaba mensajes entre torres astrales; ahora mantiene rutas de vuelo antiguas.",
+        "signature": "Su tic interno cambia al aproximarse a mecanismos astrales.",
+        "field_test": "Reparar su mecanismo y reproducir una secuencia de campanadas.",
+        "care": "La sincronización requiere mantenimiento; no tiene vuelo ilimitado.",
+        "variant": "Grifo de Bronce Celeste: piezas de plata recuperadas de un observatorio."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_companion",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": false,
+        "leash_or_travel_boundary": "configured_roaming_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "vinculada"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "mount_comfort": {
+        "stamina_recovery": "habitat_and_rest_based",
+        "overload_rule": "movement_penalty_then_refusal_to_move",
+        "fall_safety": "no_free_fall_immunity_unless_explicitly_designed",
+        "owner_binding": "server_uuid"
+      }
     }
   ],
   "hostiles": [
@@ -299,7 +799,59 @@
         "fragmento de eco",
         "polvo de campana"
       ],
-      "codex_clue": "Voces que repiten palabras del jugador desde túneles vacíos."
+      "codex_clue": "Voces que repiten palabras del jugador desde túneles vacíos.",
+      "ecology_profile": {
+        "role": "sound_control_hunter",
+        "activity": [
+          "night",
+          "fog",
+          "underground"
+        ],
+        "social": "Tres o más ecos coordinan sus cantos; un cantor aislado evita la luz.",
+        "ecology": "Anida en cámaras resonantes y atrae presas mediante sonidos señuelo.",
+        "signature": "Imita sonidos ambientales que el jugador escuchó recientemente.",
+        "encounter": "Primero se oye un eco que no coincide con la posición de ninguna criatura.",
+        "counterplay": "Romper o silenciar el foco resonante interrumpe su habilidad; el canto siempre anuncia su efecto.",
+        "phases": [
+          "Eco distante",
+          "Cántico disonante",
+          "Silencio vulnerable"
+        ],
+        "research": "Registrar tres patrones de canto y localizar el foco sin recibir daño.",
+        "variant": "Coro de Cámara: variante de élite con una nota adicional."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_combat",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": true,
+        "leash_or_travel_boundary": "configured_home_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "abatida"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "combat_design": {
+        "telegraph": "clear_animation_or_ground_marker_before_major_attack",
+        "cooldowns": "server_managed",
+        "anti_stunlock": true,
+        "group_scaling": "bounded_health_and_objective_scaling_not_unbounded_damage",
+        "retreat_rule": "return_to_home_region_when_leashed"
+      }
     },
     {
       "id": "aetherium:veil_stalker",
@@ -323,7 +875,58 @@
         "membrana del velo",
         "colmillo nocturno"
       ],
-      "codex_clue": "Huellas que empiezan y terminan en mitad del camino."
+      "codex_clue": "Huellas que empiezan y terminan en mitad del camino.",
+      "ecology_profile": {
+        "role": "ambush_predator",
+        "activity": [
+          "night",
+          "low_light"
+        ],
+        "social": "Caza solo y marca territorio con arañazos casi invisibles.",
+        "ecology": "Persigue presas aisladas y abandona el área si pierde su ventaja de oscuridad.",
+        "signature": "Su silueta aparece brevemente en superficies iluminadas.",
+        "encounter": "Las huellas se interrumpen antes de una emboscada; una señal visual precede al salto.",
+        "counterplay": "La luz revela su silueta y permite esquivar el salto; no puede encadenar teletransportes.",
+        "phases": [
+          "Acecho",
+          "Salto anunciado",
+          "Retirada táctica"
+        ],
+        "research": "Iluminar su rastro y observar una emboscada fallida.",
+        "variant": "Acechante Ceniciento: se camufla entre polvo y roca."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_combat",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": true,
+        "leash_or_travel_boundary": "configured_home_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "abatida"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "combat_design": {
+        "telegraph": "clear_animation_or_ground_marker_before_major_attack",
+        "cooldowns": "server_managed",
+        "anti_stunlock": true,
+        "group_scaling": "bounded_health_and_objective_scaling_not_unbounded_damage",
+        "retreat_rule": "return_to_home_region_when_leashed"
+      }
     },
     {
       "id": "aetherium:starved_oracle",
@@ -347,7 +950,58 @@
         "ojo astral opaco",
         "tinta de presagio"
       ],
-      "codex_clue": "Mapas celestes con estrellas tachadas y tinta todavía húmeda."
+      "codex_clue": "Mapas celestes con estrellas tachadas y tinta todavía húmeda.",
+      "ecology_profile": {
+        "role": "ranged_debuffer",
+        "activity": [
+          "night",
+          "astral_weather"
+        ],
+        "social": "Se congrega cerca de observatorios y evita a otros oráculos.",
+        "ecology": "Consume residuos mágicos de focos astrales agotados.",
+        "signature": "Sus proyectiles muestran una trayectoria lenta y visible.",
+        "encounter": "Los mapas celestes cercanos pierden una estrella antes de su aparición.",
+        "counterplay": "Destruir los focos astrales reduce sus proyectiles y abre una ventana de vulnerabilidad.",
+        "phases": [
+          "Presagio",
+          "Deuda de estrellas",
+          "Vacío expuesto"
+        ],
+        "research": "Desviar un proyectil hacia un foco astral y registrar el resultado.",
+        "variant": "Oráculo Ciego: menos alcance, pero mayor percepción de movimiento."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_combat",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": true,
+        "leash_or_travel_boundary": "configured_home_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "abatida"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "combat_design": {
+        "telegraph": "clear_animation_or_ground_marker_before_major_attack",
+        "cooldowns": "server_managed",
+        "anti_stunlock": true,
+        "group_scaling": "bounded_health_and_objective_scaling_not_unbounded_damage",
+        "retreat_rule": "return_to_home_region_when_leashed"
+      }
     },
     {
       "id": "aetherium:riftmaw",
@@ -371,7 +1025,58 @@
         "placa de fractura",
         "diente intermundos"
       ],
-      "codex_clue": "Túneles nuevos que no aparecen en mapas ni tienen salida."
+      "codex_clue": "Túneles nuevos que no aparecen en mapas ni tienen salida.",
+      "ecology_profile": {
+        "role": "subterranean_ambusher",
+        "activity": [
+          "underground",
+          "cave_quake"
+        ],
+        "social": "Compite por túneles; evita superficies resonantes.",
+        "ecology": "Se alimenta de minerales blandos y restos de criaturas subterráneas.",
+        "signature": "La roca vibra en tres pulsos antes de emerger.",
+        "encounter": "Polvo cae del techo y aparecen grietas superficiales antes del ataque.",
+        "counterplay": "Moverse a roca estable y evitar las zonas marcadas; su emergencia tiene retraso legible.",
+        "phases": [
+          "Vibración",
+          "Emergencia",
+          "Mandíbula expuesta"
+        ],
+        "research": "Sobrevivir a una emboscada y localizar el túnel de retorno.",
+        "variant": "Fauces de Basalto: placas externas más resistentes."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_combat",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": true,
+        "leash_or_travel_boundary": "configured_home_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "abatida"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "combat_design": {
+        "telegraph": "clear_animation_or_ground_marker_before_major_attack",
+        "cooldowns": "server_managed",
+        "anti_stunlock": true,
+        "group_scaling": "bounded_health_and_objective_scaling_not_unbounded_damage",
+        "retreat_rule": "return_to_home_region_when_leashed"
+      }
     },
     {
       "id": "aetherium:ashen_colossus",
@@ -397,7 +1102,58 @@
         "núcleo de ceniza",
         "placa volcánica"
       ],
-      "codex_clue": "Círculos de ceniza vitrificada alrededor de cráteres apagados."
+      "codex_clue": "Círculos de ceniza vitrificada alrededor de cráteres apagados.",
+      "ecology_profile": {
+        "role": "regional_boss_area_denial",
+        "activity": [
+          "volcanic_weather",
+          "ashfall"
+        ],
+        "social": "Territorial; no persigue fuera de su caldera.",
+        "ecology": "Mantiene selladas cámaras de magma y reacciona a extracción excesiva.",
+        "signature": "Las grietas del torso brillan antes de cada golpe pesado.",
+        "encounter": "Ceniza vitrificada forma un anillo alrededor de su zona.",
+        "counterplay": "Esquivar zonas anunciadas y atacar las placas abiertas tras un golpe; las fases tienen pausas claras.",
+        "phases": [
+          "Guardia de escoria",
+          "Lluvia de brasas",
+          "Corazón de horno"
+        ],
+        "research": "Registrar las tres fases y descubrir qué provoca la apertura del núcleo.",
+        "variant": "Coloso de Vidrio Negro: aparece en calderas antiguas."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_combat",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": true,
+        "leash_or_travel_boundary": "configured_home_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "abatida"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "combat_design": {
+        "telegraph": "clear_animation_or_ground_marker_before_major_attack",
+        "cooldowns": "server_managed",
+        "anti_stunlock": true,
+        "group_scaling": "bounded_health_and_objective_scaling_not_unbounded_damage",
+        "retreat_rule": "return_to_home_region_when_leashed"
+      }
     },
     {
       "id": "aetherium:moonless_matron",
@@ -422,7 +1178,58 @@
         "semilla nocturna",
         "corola marchita"
       ],
-      "codex_clue": "Flores negras que giran hacia una luna invisible."
+      "codex_clue": "Flores negras que giran hacia una luna invisible.",
+      "ecology_profile": {
+        "role": "nest_controller_summoner",
+        "activity": [
+          "night",
+          "dark_garden"
+        ],
+        "social": "Protege un nido y coordina crías; no abandona su territorio salvo amenaza directa.",
+        "ecology": "Sus semillas colonizan jardines muertos, pero el agua limpia frena la expansión.",
+        "signature": "Las flores del área giran hacia ella incluso sin viento.",
+        "encounter": "Se encuentran pétalos negros y raíces que se retraen al acercarse.",
+        "counterplay": "Desactivar semillas antes de que maduren y usar agua limpia para abrir rutas seguras.",
+        "phases": [
+          "Defensa del nido",
+          "Raíces ciegas",
+          "Pétalos marchitos"
+        ],
+        "research": "Observar una ronda de cuidado del nido sin destruirlo.",
+        "variant": "Matriarca de Espinas: nido pequeño y raíces más rápidas."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_combat",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": true,
+        "leash_or_travel_boundary": "configured_home_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "abatida"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "combat_design": {
+        "telegraph": "clear_animation_or_ground_marker_before_major_attack",
+        "cooldowns": "server_managed",
+        "anti_stunlock": true,
+        "group_scaling": "bounded_health_and_objective_scaling_not_unbounded_damage",
+        "retreat_rule": "return_to_home_region_when_leashed"
+      }
     },
     {
       "id": "aetherium:coral_wraith",
@@ -446,7 +1253,58 @@
         "astilla coralina espectral",
         "perla velada"
       ],
-      "codex_clue": "Siluetas humanas inmóviles dentro de arrecifes vacíos."
+      "codex_clue": "Siluetas humanas inmóviles dentro de arrecifes vacíos.",
+      "ecology_profile": {
+        "role": "aquatic_skirmisher",
+        "activity": [
+          "underwater",
+          "low_light"
+        ],
+        "social": "Patrulla arrecifes en grupos pequeños y evita aguas poco profundas.",
+        "ecology": "Defiende restos coralinos donde se acumulan memorias de antiguos navegantes.",
+        "signature": "Su cuerpo se deshace en partículas de coral al girar.",
+        "encounter": "Siluetas inmóviles se distinguen dentro de arrecifes vacíos.",
+        "counterplay": "Llevar el combate a aguas poco profundas limita su movilidad; sus proyectiles se pueden esquivar.",
+        "phases": [
+          "Patrulla",
+          "Marea fantasma",
+          "Dispersión coralina"
+        ],
+        "research": "Seguir su ruta y recuperar una astilla sin romper el arrecife.",
+        "variant": "Espectro de Perla: patrón de luz más tenue y mayor evasión."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_combat",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": true,
+        "leash_or_travel_boundary": "configured_home_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "abatida"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "combat_design": {
+        "telegraph": "clear_animation_or_ground_marker_before_major_attack",
+        "cooldowns": "server_managed",
+        "anti_stunlock": true,
+        "group_scaling": "bounded_health_and_objective_scaling_not_unbounded_damage",
+        "retreat_rule": "return_to_home_region_when_leashed"
+      }
     },
     {
       "id": "aetherium:iron_psalmist",
@@ -470,7 +1328,58 @@
         "corazón de remache",
         "lámina de bronce astral"
       ],
-      "codex_clue": "Ritmos metálicos regulares en fábricas sin energía."
+      "codex_clue": "Ritmos metálicos regulares en fábricas sin energía.",
+      "ecology_profile": {
+        "role": "armored_guardian",
+        "activity": [
+          "underground",
+          "factory_ruins"
+        ],
+        "social": "Patrulla en parejas y se sincroniza con campanas mecánicas.",
+        "ecology": "Protege motores apagados y reacciona a intrusiones en zonas industriales.",
+        "signature": "El mecanismo dorsal emite un compás antes de reforzar su armadura.",
+        "encounter": "Se oye un salmo metálico en intervalos regulares.",
+        "counterplay": "Forzar el Martillo de Campana y golpear el mecanismo dorsal durante su recuperación.",
+        "phases": [
+          "Salmo de remaches",
+          "Martillo anunciado",
+          "Mecanismo expuesto"
+        ],
+        "research": "Registrar su compás y descubrir la ventana de exposición.",
+        "variant": "Salmista de Cobre: más rápido, menos blindaje."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_combat",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": true,
+        "leash_or_travel_boundary": "configured_home_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "abatida"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "combat_design": {
+        "telegraph": "clear_animation_or_ground_marker_before_major_attack",
+        "cooldowns": "server_managed",
+        "anti_stunlock": true,
+        "group_scaling": "bounded_health_and_objective_scaling_not_unbounded_damage",
+        "retreat_rule": "return_to_home_region_when_leashed"
+      }
     },
     {
       "id": "aetherium:many_eyed_pilgrim",
@@ -496,7 +1405,58 @@
         "lente de mil rutas",
         "fragmento de constelación"
       ],
-      "codex_clue": "Ojos dibujados en páginas que el lector recuerda haber dejado en blanco."
+      "codex_clue": "Ojos dibujados en páginas que el lector recuerda haber dejado en blanco.",
+      "ecology_profile": {
+        "role": "elite_line_of_sight_controller",
+        "activity": [
+          "night",
+          "astral_anomaly"
+        ],
+        "social": "Viaja solo; otras criaturas evitan su ruta.",
+        "ecology": "Se desplaza hacia lugares donde las fronteras entre mundos son débiles.",
+        "signature": "Sus ojos se iluminan en secuencia antes de marcar un objetivo.",
+        "encounter": "Aparecen pequeños símbolos oculares en rocas cercanas.",
+        "counterplay": "Romper línea de visión y salir de la línea de descarga anunciada; la marca no atraviesa paredes.",
+        "phases": [
+          "Mirada convergente",
+          "Paso imposible",
+          "Juicio de constelación"
+        ],
+        "research": "Registrar la secuencia de ojos y evitar el juicio sin abandonar el área.",
+        "variant": "Peregrino Velado: menos ojos visibles, pero patrones de ataque distintos."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_combat",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": true,
+        "leash_or_travel_boundary": "configured_home_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "abatida"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "combat_design": {
+        "telegraph": "clear_animation_or_ground_marker_before_major_attack",
+        "cooldowns": "server_managed",
+        "anti_stunlock": true,
+        "group_scaling": "bounded_health_and_objective_scaling_not_unbounded_damage",
+        "retreat_rule": "return_to_home_region_when_leashed"
+      }
     },
     {
       "id": "aetherium:worldscar_titan",
@@ -524,7 +1484,66 @@
         "núcleo de cicatriz",
         "sello del mundo roto"
       ],
-      "codex_clue": "Un mapa donde varios continentes aparecen superpuestos en el mismo punto."
+      "codex_clue": "Un mapa donde varios continentes aparecen superpuestos en el mismo punto.",
+      "ecology_profile": {
+        "role": "world_boss_multi_stage",
+        "activity": [
+          "rift_surge",
+          "world_event"
+        ],
+        "social": "Único; su presencia altera el comportamiento de criaturas cercanas.",
+        "ecology": "Nació de la colisión y estabiliza o desestabiliza grietas según su estado.",
+        "signature": "El suelo marca pulsos concéntricos antes de cada cambio de fase.",
+        "encounter": "Una cicatriz geológica aparece en el horizonte y crece durante un evento público.",
+        "counterplay": "Cada ataque de área tiene aviso visual y ventana de respuesta; objetivos de fase se comparten para que el grupo no dependa de daño bruto.",
+        "phases": [
+          "Desgarro del suelo",
+          "Lluvia de fragmentos",
+          "Pulso intermundos",
+          "Núcleo expuesto"
+        ],
+        "research": "Contribuir a dos objetivos de fase distintos y documentar el origen de la cicatriz.",
+        "variant": "Titán Dormido: evento de investigación no hostil que permite estudiar sus placas sin combate."
+      },
+      "ai_design": {
+        "decision_style": "event_driven_combat",
+        "tick_policy": "No per-tick scans; evaluate nearby stimuli on scheduled intervals and relevant events.",
+        "telegraph_required": true,
+        "leash_or_travel_boundary": "configured_home_region",
+        "population_cap": "per_world_and_biome_config"
+      },
+      "codex_research": {
+        "stages": [
+          "rumor",
+          "avistada",
+          "estudiada",
+          "comprendida",
+          "abatida"
+        ],
+        "evidence": [
+          "sighting",
+          "tracks",
+          "behavior_observation",
+          "habitat_evidence",
+          "lore_fragment"
+        ],
+        "nonlethal_path": true,
+        "completion_reward": "cosmetic_page_art_and_world_stamp"
+      },
+      "combat_design": {
+        "telegraph": "clear_animation_or_ground_marker_before_major_attack",
+        "cooldowns": "server_managed",
+        "anti_stunlock": true,
+        "group_scaling": "bounded_health_and_objective_scaling_not_unbounded_damage",
+        "retreat_rule": "return_to_home_region_when_leashed"
+      }
     }
-  ]
+  ],
+  "performance": {
+    "ai": "event_driven_and_staggered",
+    "spawn": "biome_time_weather_and_population_gates",
+    "network": "delta_updates_only",
+    "client": "shared_model_parts_and_texture_atlases",
+    "effects": "short_low_particle_budget_and_accessible_reduced_motion"
+  }
 }
