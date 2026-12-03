@@ -1,0 +1,1401 @@
+{
+  "schema_version": "1.0.0",
+  "game_target": "Minecraft Java 1.21.4",
+  "namespace": "aetherium",
+  "status": "design_specification_pending_runtime_implementation",
+  "design_rules": {
+    "no_vanilla_reskins": true,
+    "custom_silhouette_required": true,
+    "client": "Fabric renders models, animations, sounds and codex; Paper authoritative for AI, stats, spawn and persistence",
+    "performance": "event-driven AI, regional caps, no global per-tick scans",
+    "juvenile_safety": "juveniles require a family, parent or valid nest",
+    "codex": "nonlethal discovery path for all 20 entries"
+  },
+  "groups": [
+    {
+      "id": "neutral_species",
+      "label": "Especies neutrales",
+      "species": [
+        {
+          "id": "aetherium:jade_whisperfox",
+          "name": "Zorrito Susurrante de Jade",
+          "level": 4,
+          "health": 28,
+          "category": "neutral_species",
+          "origin_world": "Shenzhōu",
+          "habitat": [
+            "bosques de bambú"
+          ],
+          "temperament": "curioso; huye si lo acorralan",
+          "diet": "semillas y bayas de jade",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Zorrito cuadrúpedo con orejas-hoja, placas de jade y dos colas con puntas luminosas.",
+            "silhouette": "quadruped_fox_long_tail",
+            "unique_parts": [
+              "orejas-hoja",
+              "cola-doble",
+              "placas-jade"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "idle_sniff",
+            "ear_twitch",
+            "seed_pounce",
+            "alert_whistle",
+            "sleep_curl"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "silbido doble",
+              "semillas dispersadas",
+              "observación al amanecer"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        },
+        {
+          "id": "aetherium:glasswing_moth",
+          "name": "Polilla de Cristal Lunar",
+          "level": 2,
+          "health": 8,
+          "category": "neutral_species",
+          "origin_world": "Lunargenta",
+          "habitat": [
+            "claros nocturnos"
+          ],
+          "temperament": "inofensiva; atraída por luz tenue",
+          "diet": "néctar nocturno",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Insecto con cuatro alas romboidales translúcidas y abdomen de luz fría.",
+            "silhouette": "insect_winged",
+            "unique_parts": [
+              "alas-romboidales",
+              "antenas-pluma",
+              "abdomen-lunar"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "hover",
+            "wing_fold",
+            "spiral_to_flower",
+            "rest_on_stone"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "polvo lunar",
+              "polinización nocturna",
+              "patrón de vuelo"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        },
+        {
+          "id": "aetherium:thunderburrower",
+          "name": "Topillo Tambor de Tormenta",
+          "level": 6,
+          "health": 22,
+          "category": "neutral_species",
+          "origin_world": "Khar-Dûn",
+          "habitat": [
+            "praderas eléctricas"
+          ],
+          "temperament": "neutral; se oculta con pasos fuertes",
+          "diet": "raíces y semillas cargadas",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Roedor redondo con patas excavadoras y placas dorsales que vibran como tambores.",
+            "silhouette": "compact_burrower",
+            "unique_parts": [
+              "placas-tambor",
+              "garras-pala",
+              "bigotes-electricos"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "burrow",
+            "drum_warning",
+            "sniff_ground",
+            "pop_out"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "ritmo de placas",
+              "montículos de tierra",
+              "aparición bajo tormenta"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        },
+        {
+          "id": "aetherium:coral_lantern_crab",
+          "name": "Cangrejo Farol de Coral",
+          "level": 5,
+          "health": 26,
+          "category": "neutral_species",
+          "origin_world": "Nym’Raal",
+          "habitat": [
+            "arrecifes"
+          ],
+          "temperament": "neutral; defiende su concha sin perseguir",
+          "diet": "algas y restos orgánicos",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Crustáceo hexagonal con farol bioluminiscente y pinzas asimétricas.",
+            "silhouette": "crustacean",
+            "unique_parts": [
+              "farol-coral",
+              "pinza-cuchara",
+              "caparazon-hexagonal"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "side_walk",
+            "lantern_pulse",
+            "shell_hide",
+            "algae_scrape"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "pulso de luz",
+              "concha mudada",
+              "zona de limpieza"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        },
+        {
+          "id": "aetherium:ember_marmot",
+          "name": "Marmota de Brasa Dormida",
+          "level": 7,
+          "health": 34,
+          "category": "neutral_species",
+          "origin_world": "Pyrhoss",
+          "habitat": [
+            "campos de ceniza fría"
+          ],
+          "temperament": "apacible; territorial junto a su madriguera",
+          "diet": "hongos térmicos y raíces",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Mamífero robusto con lomo-brasero, incisivos de obsidiana y cola de humo.",
+            "silhouette": "stocky_marmot",
+            "unique_parts": [
+              "lomo-brasero",
+              "incisivos-obsidiana",
+              "cola-humo"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "dig",
+            "sun_warm",
+            "smoke_sneeze",
+            "stand_guard",
+            "nap"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "esporas térmicas",
+              "estornudo de humo",
+              "galería ventilada"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        }
+      ]
+    },
+    {
+      "id": "small_creatures",
+      "label": "Especies pequeñas",
+      "species": [
+        {
+          "id": "aetherium:starling_clockbird",
+          "name": "Estornino de Engranajes",
+          "level": 3,
+          "health": 12,
+          "category": "small_creatures",
+          "origin_world": "Ordelia",
+          "habitat": [
+            "torres antiguas"
+          ],
+          "temperament": "sociable; imita sonidos mecánicos",
+          "diet": "semillas e insectos",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Ave pequeña con pico de llave, pecho circular y plumas de cola dentadas.",
+            "silhouette": "small_avian",
+            "unique_parts": [
+              "pico-llave",
+              "pecho-reloj",
+              "cola-dentada"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "hop",
+            "head_tilt",
+            "wing_shake",
+            "flock_takeoff"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "canto de tres notas",
+              "nido de piezas",
+              "imitación mecánica"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        },
+        {
+          "id": "aetherium:mistbell_salamander",
+          "name": "Salamandra Campana de Niebla",
+          "level": 4,
+          "health": 18,
+          "category": "small_creatures",
+          "origin_world": "Vesper",
+          "habitat": [
+            "bosques húmedos"
+          ],
+          "temperament": "tranquila; evita luz intensa",
+          "diet": "insectos y larvas",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Anfibio aplanado con cresta de campanillas y cola de vapor.",
+            "silhouette": "amphibian",
+            "unique_parts": [
+              "cresta-campana",
+              "cola-vapor",
+              "dedos-adhesivos"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "slow_crawl",
+            "bell_ripple",
+            "cling_bark",
+            "mist_hide"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "resonancia de cresta",
+              "huellas húmedas",
+              "microcharca"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        },
+        {
+          "id": "aetherium:prism_pika",
+          "name": "Pika Prismático",
+          "level": 5,
+          "health": 20,
+          "category": "small_creatures",
+          "origin_world": "Aeralith",
+          "habitat": [
+            "acantilados flotantes"
+          ],
+          "temperament": "alerta; curioso con minerales",
+          "diet": "musgo de nube y cristales blandos",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Roedor de orejas triangulares, bolsas en mejillas y cresta prismática segmentada.",
+            "silhouette": "pika_crystal",
+            "unique_parts": [
+              "cresta-prisma",
+              "bolsas-mejilla",
+              "patas-ventosa"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "peek_over_rock",
+            "crystal_groom",
+            "short_dash",
+            "freeze_alert"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "depósito mineral",
+              "destello de cresta",
+              "silbido de alerta"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        },
+        {
+          "id": "aetherium:inkdrop_octlet",
+          "name": "Pulpo Tintero Menor",
+          "level": 6,
+          "health": 24,
+          "category": "small_creatures",
+          "origin_world": "Nym’Raal",
+          "habitat": [
+            "lagunas profundas"
+          ],
+          "temperament": "juguetón; evita el conflicto",
+          "diet": "camarones y algas",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Cefalópodo compacto de seis tentáculos cortos con ventosas luminosas.",
+            "silhouette": "octopus_compact",
+            "unique_parts": [
+              "seis-tentaculos",
+              "ventosas-luz",
+              "saco-tinta-iridiscente"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "jet_swim",
+            "tentacle_wave",
+            "ink_cloud",
+            "cling_ruin"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "firma de tinta",
+              "concha ordenada",
+              "nube defensiva"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        },
+        {
+          "id": "aetherium:windtail_jerboa",
+          "name": "Jerbo Cola de Viento",
+          "level": 3,
+          "health": 14,
+          "category": "small_creatures",
+          "origin_world": "Elarion",
+          "habitat": [
+            "dunas claras"
+          ],
+          "temperament": "tímido y veloz",
+          "diet": "semillas y brotes",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Roedor saltador de patas-resorte, orejas-cometa y cola con penacho aerodinámico.",
+            "silhouette": "biped_jerboa",
+            "unique_parts": [
+              "orejas-cometa",
+              "cola-penacho",
+              "patas-resorte"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "biped_idle",
+            "windbound_leap",
+            "sand_dig",
+            "alert_tail_fan"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "saltos en zigzag",
+              "nido superficial",
+              "semillas transportadas"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        }
+      ]
+    },
+    {
+      "id": "juveniles",
+      "label": "Crías y etapas juveniles",
+      "species": [
+        {
+          "id": "aetherium:onyx_drake_hatchling",
+          "name": "Cría de Dracónido Ónice",
+          "level": 8,
+          "health": 42,
+          "category": "juveniles",
+          "origin_world": "Vhar-Khaz",
+          "habitat": [
+            "nidos de obsidiana"
+          ],
+          "temperament": "curiosa; depende de adultos",
+          "diet": "insectos volcánicos y minerales",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Dragón juvenil de cabeza grande, alas cortas plegadas, patas sobredimensionadas y cuernos-botón.",
+            "silhouette": "juvenile_drake",
+            "unique_parts": [
+              "alas-cortas",
+              "cuernos-boton",
+              "placas-blandas"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "wobble_walk",
+            "wing_practice",
+            "sleep_warm_rock",
+            "beg_for_food"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "huellas pequeñas junto a grandes",
+              "restos de muda",
+              "cuidado parental"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Must spawn with a valid parent, family group or active nest; never isolated."
+        },
+        {
+          "id": "aetherium:skyray_calf",
+          "name": "Cría de Skyray",
+          "level": 5,
+          "health": 30,
+          "category": "juveniles",
+          "origin_world": "Aeralith",
+          "habitat": [
+            "lagunas de nube"
+          ],
+          "temperament": "dependiente y juguetona",
+          "diet": "plancton aéreo",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Mantarraya pequeña de aletas redondeadas y cola corta con filamentos.",
+            "silhouette": "juvenile_ray",
+            "unique_parts": [
+              "aletas-redondas",
+              "filamentos-cola",
+              "branquias-luminosas"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "float_wobble",
+            "current_training",
+            "follow_adult",
+            "curl_in_cloud"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "corriente de entrenamiento",
+              "silbido de cría",
+              "migración familiar"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Must spawn with a valid parent, family group or active nest; never isolated."
+        },
+        {
+          "id": "aetherium:mossback_sprout",
+          "name": "Brote de Mossback",
+          "level": 4,
+          "health": 55,
+          "category": "juveniles",
+          "origin_world": "Thal’Mora",
+          "habitat": [
+            "claros húmedos"
+          ],
+          "temperament": "muy pacífico; se oculta bajo helechos",
+          "diet": "musgo, bayas y lluvia",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Cría cuadrúpeda con caparazón de corteza redondeado, brotes vivos y piedras-semilla.",
+            "silhouette": "juvenile_tortoise_golem",
+            "unique_parts": [
+              "caparazon-corteza",
+              "brotes-vivos",
+              "piedras-semilla"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "slow_waddle",
+            "sprout_shake",
+            "hide_under_shell",
+            "rain_absorb"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "brotes nuevos",
+              "rastro de esporas",
+              "protección familiar"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Must spawn with a valid parent, family group or active nest; never isolated."
+        },
+        {
+          "id": "aetherium:moonmirror_fawn",
+          "name": "Cervatillo de Espejo",
+          "level": 5,
+          "health": 32,
+          "category": "juveniles",
+          "origin_world": "Lunargenta",
+          "habitat": [
+            "bosques plateados"
+          ],
+          "temperament": "asustadizo; aprende rutas de adultos",
+          "diet": "hojas tiernas y flores nocturnas",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Cérvido joven de patas largas, astas nacientes de vidrio y manchas reflectantes.",
+            "silhouette": "juvenile_deer",
+            "unique_parts": [
+              "astas-cristal-joven",
+              "manchas-espejo",
+              "orejas-veladas"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "unsteady_step",
+            "ear_listen",
+            "mirror_glint",
+            "follow_mother"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "reflejo de rocío",
+              "huellas dobles",
+              "aprendizaje de ruta"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Must spawn with a valid parent, family group or active nest; never isolated."
+        },
+        {
+          "id": "aetherium:abyssal_hippocamp_foal",
+          "name": "Potrillo de Hipocampo Abisal",
+          "level": 6,
+          "health": 38,
+          "category": "juveniles",
+          "origin_world": "Nym’Raal",
+          "habitat": [
+            "praderas de algas"
+          ],
+          "temperament": "curioso; permanece cerca de adultos",
+          "diet": "algas suaves y plancton",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Cría acuática de cuerpo vertical, aletas translúcidas y cola prensil.",
+            "silhouette": "juvenile_seahorse_drake",
+            "unique_parts": [
+              "corona-alga",
+              "cola-prensil",
+              "aletas-velo"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "vertical_drift",
+            "tail_anchor",
+            "bubble_play",
+            "follow_school"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "anclaje de cola",
+              "rastro de poda",
+              "burbuja de llamada"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Must spawn with a valid parent, family group or active nest; never isolated."
+        }
+      ]
+    },
+    {
+      "id": "extraordinary_animals",
+      "label": "Animales extraordinarios",
+      "species": [
+        {
+          "id": "aetherium:aurora_bison",
+          "name": "Bisonte de Aurora",
+          "level": 16,
+          "health": 260,
+          "category": "extraordinary_animals",
+          "origin_world": "Elarion",
+          "habitat": [
+            "llanuras frías"
+          ],
+          "temperament": "majestuoso; protege a su manada",
+          "diet": "hierba luminosa y líquenes",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Bóvido masivo con joroba auroral de cristal, cuernos escalonados y pelaje en capas.",
+            "silhouette": "large_bovid",
+            "unique_parts": [
+              "joroba-aurora",
+              "cuernos-escalonados",
+              "barba-cristal"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "heavy_graze",
+            "aurora_shake",
+            "herd_turn",
+            "ground_stamp"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "ruta migratoria",
+              "polvo auroral",
+              "formación defensiva"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        },
+        {
+          "id": "aetherium:cloudback_tortoise",
+          "name": "Tortuga Nube-Isla",
+          "level": 20,
+          "health": 480,
+          "category": "extraordinary_animals",
+          "origin_world": "Aeralith",
+          "habitat": [
+            "mesetas flotantes"
+          ],
+          "temperament": "paciente; ignora fauna pequeña",
+          "diet": "algas de nube, musgo y frutos",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Tortuga colosal cuyo caparazón forma terrazas de roca, una cascada y jardines vivos.",
+            "silhouette": "colossal_tortoise_island",
+            "unique_parts": [
+              "terrazas-caparon",
+              "microcascada",
+              "jardines-vivos"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "slow_island_stride",
+            "waterfall_sway",
+            "shell_breath",
+            "resting_cloud"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "microhábitat del caparazón",
+              "ruta entre mesetas",
+              "ciclo de descanso"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        },
+        {
+          "id": "aetherium:starwhale_calf",
+          "name": "Ballena Estelar Errante",
+          "level": 28,
+          "health": 600,
+          "category": "extraordinary_animals",
+          "origin_world": "Xal’Thuun",
+          "habitat": [
+            "mares celestes"
+          ],
+          "temperament": "serena; responde a cantos y campanas",
+          "diet": "plancton estelar",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Cetáceo flotante con aletas-vela y constelaciones visibles bajo la piel.",
+            "silhouette": "levitating_whale",
+            "unique_parts": [
+              "aletas-vela",
+              "constelaciones-cutaneas",
+              "branquias-estelares"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "slow_glide",
+            "song_pulse",
+            "spiral_dive",
+            "star_dust_trail"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "canto de tres frecuencias",
+              "polvo estelar",
+              "ruta celeste"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        },
+        {
+          "id": "aetherium:ironbloom_stag",
+          "name": "Ciervo Flor de Hierro",
+          "level": 19,
+          "health": 230,
+          "category": "extraordinary_animals",
+          "origin_world": "Ordelia",
+          "habitat": [
+            "bosques de hierro vivo"
+          ],
+          "temperament": "neutral; embiste solo si bloquean su ruta",
+          "diet": "brotes metálicos y flores ferruginosas",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Cérvido de astas como flores forjadas, placas ferroflorales y polen mineral.",
+            "silhouette": "armored_stag",
+            "unique_parts": [
+              "astas-flor-forjada",
+              "placas-ferroflora",
+              "polen-metalico"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "metal_graze",
+            "antler_bloom",
+            "route_bound",
+            "warning_stamp"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "polen ferruginoso",
+              "ruta floral",
+              "aviso de astas"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        },
+        {
+          "id": "aetherium:riftback_whale",
+          "name": "Cetáceo de la Grieta",
+          "level": 32,
+          "health": 760,
+          "category": "extraordinary_animals",
+          "origin_world": "Khar’Voth",
+          "habitat": [
+            "fallas oceánicas"
+          ],
+          "temperament": "neutral; territorial durante el canto",
+          "diet": "medusas de grieta y plancton",
+          "ecology": "Cumple una función ecológica verificable; sus avistamientos y conducta deben registrarse sin exigir su muerte.",
+          "spawn": {
+            "biomes": [
+              "configured_by_world"
+            ],
+            "time": [
+              "configured_cycle"
+            ],
+            "weather": [
+              "configured_weather"
+            ],
+            "group": [
+              1,
+              4
+            ]
+          },
+          "model": {
+            "rig": "Cetáceo de placas pétreas separadas por grietas luminosas y aleta dorsal fracturada.",
+            "silhouette": "rift_whale_armored",
+            "unique_parts": [
+              "placas-falla",
+              "grietas-luminosas",
+              "aleta-fracturada"
+            ],
+            "texture_size": 32,
+            "custom_model_required": true
+          },
+          "animation": [
+            "rift_glide",
+            "resonance_call",
+            "surface_breach",
+            "energy_shed"
+          ],
+          "sounds": [
+            "ambient_call",
+            "movement",
+            "reaction"
+          ],
+          "ai": [
+            "forage_or_filter",
+            "social_response",
+            "flee_or_warn",
+            "habitat_return"
+          ],
+          "codex": {
+            "nonlethal": true,
+            "evidence": [
+              "pulso subsónico",
+              "fragmento de placa",
+              "corriente estabilizada"
+            ],
+            "completion_requires_kill": false
+          },
+          "family_rules": "Regional population cap; no global per-tick scans."
+        }
+      ]
+    }
+  ],
+  "codex_expansion": {
+    "codex_id": "aetherium:codex_eonaris",
+    "new_tabs": [
+      "Pequeñas especies",
+      "Crías y familias",
+      "Fauna extraordinaria",
+      "Conservación",
+      "Linajes"
+    ],
+    "new_unlock_states": [
+      "nido_localizado",
+      "vínculo_familiar_observado",
+      "hábitat_protegido",
+      "migración_documentada"
+    ],
+    "family_pages": "Connect juvenile records to observed families without revealing exact nest coordinates.",
+    "seasonal_variants": "Only reveal variants after the player observes the relevant season or weather.",
+    "anti_exploit": "Server validates and deduplicates evidence by player, species and evidence window."
+  }
+}
