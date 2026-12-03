@@ -36,7 +36,7 @@ public final class BambooForaging {
         long now = world.getFullTime();
         long last = fox.getPersistentDataContainer().getOrDefault(
                 cooldownKey, PersistentDataType.LONG, 0L);
-        if (now - last < FORAGE_COOLDOWN_TICKS) return;
+        if (last != 0L && now - last < FORAGE_COOLDOWN_TICKS) return;
 
         Location origin = fox.getLocation();
         ThreadLocalRandom random = ThreadLocalRandom.current();
@@ -49,6 +49,9 @@ public final class BambooForaging {
 
             fox.setInterested(true);
             fox.setCrouching(false);
+            org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (fox.isValid() && !fox.isDead()) fox.setInterested(false);
+            }, 30L);
             fox.getPersistentDataContainer().set(cooldownKey, PersistentDataType.LONG, now);
             Location seedLocation = candidate.getLocation().add(0.5, 0.15, 0.5);
             world.dropItemNaturally(seedLocation, createJadeBambooSeed(plugin));
