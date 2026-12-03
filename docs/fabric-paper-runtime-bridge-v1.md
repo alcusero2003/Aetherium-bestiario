@@ -60,3 +60,18 @@ Todos los mensajes incluyen protocol_version=1; las solicitudes llevan request_i
 ## Aceptación
 
 No declarar una especie lista por existir en JSON o pasar CI. Exigir builds Paper/Fabric, spawn, IA estable, modelo no recoloreado, animaciones, sonidos, sincronización de nivel/vida, persistencia tras reinicio y prueba de carga para 20–30 jugadores.
+
+## El Pulso de la Vida y memorias de linaje
+
+- Paper mantiene el estado ecológico autoritativo: necesidades, familias, rutas, rastros con antigüedad, población, condiciones de spawn y resúmenes regionales.
+- La IA se evalúa por intervalos/eventos, con presupuestos por región. No hay pathfinding ni ticking de entidades en chunks descargados.
+- Fabric solo representa los estados recibidos: animaciones de rutina, señales ambientales, llamadas y efectos de aparición. Nunca decide el spawn ni la reclamación de memorias.
+- EÓNARIS solicita eventos y páginas bajo demanda; el servidor envía deltas ecológicos relevantes, no telemetría por tick.
+- La reclamación de memoria ancestral debe ser atómica y única por `memory_id + lineage_id` en todo el servidor. La operación registra al descubridor original y no concede automáticamente progreso personal a otros.
+- La publicación en Biblioteca de Linajes es una segunda acción explícita: copia curada del relato, crédito y procedencia, sin notas privadas ni coordenadas sensibles. Debe contar con moderación y límites anti-spam.
+
+### Pruebas específicas
+- Ejecutar dos reclamaciones simultáneas de la misma memoria/linaje: solo una debe tener éxito.
+- Reiniciar y volver a cargar la región: no debe reaparecer una reclamación ni duplicarse una población.
+- Publicar una copia: el relato personal sigue intacto y privado; otros pueden leer la copia sin recibir el progreso personal.
+- Comprobar que señales visuales y animaciones Fabric coinciden con estados validados por Paper.
