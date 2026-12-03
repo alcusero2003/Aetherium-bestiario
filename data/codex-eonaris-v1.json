@@ -1,0 +1,214 @@
+{
+  "id": "aetherium:codex_eonaris",
+  "display_name": "EÓNARIS — El Atlas de las Almas y los Mundos Perdidos",
+  "subtitle": "Registro de bestias, mundos y secretos nacidos de la Colisión",
+  "rarity": "relic",
+  "lore": "No fue escrito por una sola mano. Sus páginas aparecieron en distintos mundos, cosidas con hilos que no pertenecen a ninguna tela conocida. Cada criatura descubierta añade una línea; cada mundo visitado deja una cicatriz nueva. Se dice que el libro no recuerda lo que el lector ve, sino aquello que el mundo intenta olvidar.",
+  "acquisition": {
+    "first_copy": "La primera copia se obtiene al encontrar un archivista errante en una zona de colisión o al completar la primera investigación de una criatura.",
+    "recovery": "Si se pierde, el progreso personal permanece en el servidor. Un archivista autorizado puede restaurar una copia vinculada al jugador.",
+    "binding": "El códice se vincula al UUID del jugador al abrirlo por primera vez. Intercambiarlo no transfiere el progreso."
+  },
+  "design": {
+    "format": "interfaz Fabric con páginas ilustradas y datos validados por Paper",
+    "visual_style": "pergamino antiguo, bordes de jade y plata, cierres de obsidiana, tinta dorada y constelaciones discretas",
+    "navigation": "doble página, pestañas laterales, índice por mundo, filtros y búsqueda",
+    "page_turn": "animación breve opcional, desactivable para rendimiento y accesibilidad",
+    "responsive": "escalado según resolución; tipografía legible; controles por ratón y teclado"
+  },
+  "sections": [
+    {
+      "id": "field_guide",
+      "name": "Bestiario viviente",
+      "description": "Fichas de monturas, hostiles y neutrales; siluetas para especies aún desconocidas; comparación de variantes."
+    },
+    {
+      "id": "world_atlas",
+      "name": "Atlas de mundos",
+      "description": "Mapa ilustrado de los mundos colisionados, biomas, fronteras, grietas y rutas descubiertas por el jugador."
+    },
+    {
+      "id": "field_notes",
+      "name": "Cuaderno del explorador",
+      "description": "Notas propias, observaciones fechadas, marcas de rastros y comentarios que el jugador puede escribir."
+    },
+    {
+      "id": "ecology",
+      "name": "Ciclos y ecosistemas",
+      "description": "Horarios, clima, estaciones, alimentación, depredadores, presas, migración y relación entre especies."
+    },
+    {
+      "id": "relics",
+      "name": "Reliquias y materiales",
+      "description": "Muestras, escamas, plumas, huevos, huellas, órganos mágicos, materiales de montura y recetas investigadas."
+    },
+    {
+      "id": "legends",
+      "name": "Leyendas fragmentadas",
+      "description": "Relatos encontrados en ruinas, libros, NPC, murales, canciones y eventos del mundo."
+    },
+    {
+      "id": "research",
+      "name": "Mesa de investigación",
+      "description": "Progreso de investigación, hipótesis, herramientas, muestras necesarias y recompensas de conocimiento."
+    },
+    {
+      "id": "hunts",
+      "name": "Contratos y expediciones",
+      "description": "Objetivos de rastreo, observación, protección, captura no letal y cacerías especiales."
+    },
+    {
+      "id": "personal_chronicle",
+      "name": "Crónica personal",
+      "description": "Primeros encuentros, descubrimientos, vínculos, derrotas, jefes superados y títulos ganados."
+    },
+    {
+      "id": "collision_secrets",
+      "name": "Secretos de la Colisión",
+      "description": "Pistas ocultas que conectan especies, mundos y acontecimientos. Nunca revela automáticamente coordenadas secretas."
+    }
+  ],
+  "species_entry": {
+    "tabs": [
+      "Resumen",
+      "Anatomía",
+      "Hábitat",
+      "Conducta",
+      "Poderes",
+      "Rastros",
+      "Vínculo",
+      "Lore",
+      "Registro"
+    ],
+    "fields": [
+      "nombre",
+      "nivel",
+      "categoría",
+      "mundo_origen",
+      "bioma",
+      "horario",
+      "clima",
+      "temperamento",
+      "dieta",
+      "depredadores",
+      "presas",
+      "habilidades",
+      "debilidades_observadas",
+      "materiales_conocidos",
+      "método_de_vínculo",
+      "variantes",
+      "primer_encuentro",
+      "estado_de_descubrimiento"
+    ],
+    "unknown_values": "Los datos no descubiertos aparecen como pistas, signos de interrogación o siluetas. No mostrar estadísticas exactas antes de investigarlas.",
+    "observation_log": "Permite registrar comportamiento visto, no solo datos estáticos del catálogo."
+  },
+  "progression": {
+    "ranks": [
+      {
+        "id": "novice",
+        "name": "Curioso",
+        "requirement": "Registrar 3 avistamientos distintos",
+        "reward": "Índice de especies y notas de campo"
+      },
+      {
+        "id": "tracker",
+        "name": "Rastreador",
+        "requirement": "Estudiar 8 especies y descubrir 4 rastros",
+        "reward": "Filtro de huellas y señales"
+      },
+      {
+        "id": "naturalist",
+        "name": "Naturalista",
+        "requirement": "Documentar 15 especies y 3 ciclos ecológicos",
+        "reward": "Comparador de hábitats y horarios"
+      },
+      {
+        "id": "world_scholar",
+        "name": "Cronista de Mundos",
+        "requirement": "Descubrir 5 mundos y recuperar 10 fragmentos de lore",
+        "reward": "Capítulo de historia intermundos"
+      },
+      {
+        "id": "fracture_keeper",
+        "name": "Custodio de la Cicatriz",
+        "requirement": "Completar investigaciones especiales y descubrir un secreto de la Colisión",
+        "reward": "Emblema cosmético y una página legendaria"
+      }
+    ],
+    "xp_sources": [
+      "primer avistamiento válido",
+      "estudio de muestra",
+      "observar habilidad sin morir",
+      "seguir rastros",
+      "descubrir hábitat",
+      "leer fragmento de lore",
+      "completar expedición",
+      "vincular montura"
+    ],
+    "anti_farm": "Un mismo ejemplar no concede progreso repetido por eventos duplicados; hay límites por especie y por intervalo."
+  },
+  "special_features": [
+    {
+      "name": "Rastreo de campo",
+      "detail": "Al estudiar una huella, el códice muestra antigüedad aproximada, dirección y tipo de criatura; nunca marca la ubicación exacta de forma automática."
+    },
+    {
+      "name": "Ecos de memoria",
+      "detail": "Algunas páginas reproducen una breve escena ilustrada o animación ligera del mundo natal de una especie cuando se reúnen fragmentos suficientes."
+    },
+    {
+      "name": "Comparador de especies",
+      "detail": "Permite comparar dos criaturas ya estudiadas: hábitat, dieta, movilidad, resistencia observada y relación ecológica."
+    },
+    {
+      "name": "Árbol genealógico de variantes",
+      "detail": "Registra variantes regionales, élites, ancestrales y mutaciones de grieta sin tratarlas como especies distintas si comparten la misma identidad biológica."
+    },
+    {
+      "name": "Vínculo de montura",
+      "detail": "Diario de confianza, tareas compartidas, equipo compatible, habilidades desbloqueadas y recuerdos del primer vínculo."
+    },
+    {
+      "name": "Páginas vivas",
+      "detail": "El arte de una especie se completa por etapas: silueta al avistar, ilustración parcial al estudiar y lámina completa al dominar su investigación."
+    },
+    {
+      "name": "Archivo de derrotas",
+      "detail": "Registra jefes derrotados, fases observadas, participantes y estrategia descubierta; no exige competir por daño ni roba mérito a otros."
+    },
+    {
+      "name": "Hipótesis del explorador",
+      "detail": "El jugador puede proponer relaciones entre especies y mundos. Las hipótesis se confirman al reunir evidencia real."
+    },
+    {
+      "name": "Colección de sonidos",
+      "detail": "Guarda sonidos ya escuchados y pistas musicales ambientales asociadas a especies y regiones; reproducción solo desde recursos oficiales del cliente."
+    },
+    {
+      "name": "Modo estudio",
+      "detail": "Vista sin combate para leer fichas, comparar criaturas y revisar mapas sin abrir menús de inventario complejos."
+    }
+  ],
+  "multiplayer": {
+    "sharing": "El jugador puede compartir una página como carta ilustrada, sin revelar sus notas privadas ni su progreso completo.",
+    "trading": "Se pueden intercambiar copias de páginas ilustradas creadas como objetos coleccionables, pero nunca transferir la identidad ni los datos personales del códice.",
+    "discoveries": "Los descubrimientos de un jugador no desbloquean automáticamente los de otros. Eventos públicos pueden añadir rumores comunitarios, no fichas completas.",
+    "privacy": "Notas privadas y marcas personales no se publican sin acción explícita del jugador."
+  },
+  "performance": {
+    "client_rendering": "Renderizar páginas solo cuando el libro está abierto.",
+    "textures": "Atlas compartidos y texturas 16x16/32x32 cuando sea viable; ilustraciones grandes solo para láminas seleccionadas.",
+    "animations": "Animaciones de página y ecos de memoria breves, con opción de reducir movimiento.",
+    "networking": "Solicitar páginas bajo demanda; enviar deltas de progreso y no todo el códice en cada actualización.",
+    "persistence": "Guardar progreso en servidor por UUID con escritura agrupada y validación de eventos."
+  },
+  "safety_and_fairness": [
+    "No revelar coordenadas de jugadores, nidos privados ni zonas secretas a otros jugadores.",
+    "No conceder progreso por falsificar paquetes del cliente; el servidor valida cada evento.",
+    "No exigir matar especies neutrales o raras para completar el conocimiento básico.",
+    "No permitir que el códice genere duplicados de objetos, muestras o recompensas.",
+    "Los títulos y recompensas de investigación son principalmente cosméticos y de exploración, sin crear ventajas PvP injustas."
+  ],
+  "implementation_status": "design_specification_only"
+}
