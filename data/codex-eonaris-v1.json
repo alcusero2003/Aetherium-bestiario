@@ -111,6 +111,16 @@
       "id": "ancestral_memories",
       "name": "Memorias Heredadas",
       "description": "Reúne recuerdos transmitidos por linajes, objetos resonantes, lugares y sonidos. Cada fragmento reconstruye escenas del mundo natal anteriores a la Colisión, con recuerdos incompletos o contradictorios."
+    },
+    {
+      "id": "living_pulse",
+      "name": "El Pulso de la Vida",
+      "description": "Diario vivo de migraciones, floraciones, vínculos familiares, rastros, depredación, restauración de hábitats y apariciones extraordinarias explicadas por condiciones ambientales."
+    },
+    {
+      "id": "lineage_library",
+      "name": "Biblioteca de Linajes",
+      "description": "Archivo comunitario opcional de copias de relatos sobre memorias ancestrales únicas por linaje. Conserva crédito y procedencia sin publicar notas privadas ni coordenadas sensibles."
     }
   ],
   "species_entry": {
@@ -297,13 +307,26 @@
     {
       "name": "Memorias heredadas",
       "detail": "Algunas criaturas conservan ecos de sus ancestros. El jugador gana confianza sin forzar ni capturar a la criatura, reúne un objeto resonante, visita un lugar significativo o reproduce un sonido aprendido y recibe un fragmento de memoria. Tres o más fragmentos compatibles reconstruyen una escena; recuerdos dañados pueden contradecirse y abren investigaciones, no respuestas automáticas."
+    },
+    {
+      "name": "El Pulso de la Vida",
+      "detail": "Registra sucesos ecológicos reales del servidor: familias que migran antes de tormentas, polinizadores atraídos por floraciones, crías que buscan a sus madres, depredadores que siguen rastros degradables y especies extraordinarias condicionadas por clima, hora, bioma y otros requisitos. La simulación se limita por región y presupuesto."
+    },
+    {
+      "name": "Memoria única por linaje",
+      "detail": "Cada memory_id + lineage_id puede reclamarse una sola vez en todo el servidor mediante una operación atómica de Paper. El primer descubridor conserva su progreso personal; el descubrimiento global no completa automáticamente las fichas privadas de otros jugadores."
+    },
+    {
+      "name": "Biblioteca de Linajes",
+      "detail": "El descubridor puede publicar voluntariamente una copia de su relato en una biblioteca pública. La copia conserva crédito y procedencia, no transfiere el códice personal ni revela notas privadas o ubicaciones sensibles. Las aportaciones posteriores son testimonios separados y moderables."
     }
   ],
   "multiplayer": {
     "sharing": "El jugador puede compartir una página como carta ilustrada, sin revelar sus notas privadas ni su progreso completo.",
     "trading": "Se pueden intercambiar copias de páginas ilustradas creadas como objetos coleccionables, pero nunca transferir la identidad ni los datos personales del códice.",
     "discoveries": "Los descubrimientos de un jugador no desbloquean automáticamente los de otros. Eventos públicos pueden añadir rumores comunitarios, no fichas completas.",
-    "privacy": "Notas privadas y marcas personales no se publican sin acción explícita del jugador."
+    "privacy": "Notas privadas y marcas personales no se publican sin acción explícita del jugador.",
+    "lineage_memory_policy": "Cada memory_id + lineage_id se reclama una sola vez en todo el servidor. El descubridor conserva su progreso personal y puede publicar una copia opcional en la Biblioteca de Linajes; la publicación no comparte automáticamente notas, evidencias privadas ni progreso personal."
   },
   "performance": {
     "client_rendering": "Renderizar páginas solo cuando el libro está abierto.",
@@ -461,6 +484,66 @@
         "sellos_de_linaje"
       ],
       "privacy": "Las memorias personales y sus ubicaciones aproximadas no se comparten automáticamente."
+    },
+    "ecosystem_pulse": {
+      "authority": "Paper server-authoritative",
+      "regional_simulation": "Simular entidades y pathfinding solo en regiones activas; guardar resúmenes deterministas para chunks descargados.",
+      "drivers": [
+        "clima",
+        "hora",
+        "estación",
+        "floración",
+        "temperatura",
+        "humedad",
+        "recursos",
+        "refugio",
+        "presión_depredadora",
+        "eventos_del_mundo"
+      ],
+      "behaviors": [
+        "migración_familiar",
+        "polinización_estacional",
+        "búsqueda_de_madre_por_cría",
+        "rastreo_depredador",
+        "huida_y_refugio",
+        "restauración_de_hábitat",
+        "aparición_extraordinaria_condicionada"
+      ],
+      "rare_spawn_policy": "Requisitos ambientales explícitos, pistas previas, ventanas controladas y límites globales/regionales; nunca azar opaco ni coordenadas automáticas.",
+      "performance": [
+        "topes_de_población",
+        "presupuesto_de_IA_por_región",
+        "evaluación_escalonada",
+        "pathfinding_por_intervalos",
+        "resúmenes_offline",
+        "eventos_idempotentes"
+      ],
+      "codex_evidence": [
+        "migraciones",
+        "floraciones_y_polinizadores",
+        "llamadas_familiares",
+        "rastros_degradables",
+        "relaciones_ecológicas",
+        "restauración",
+        "fenómenos_previos_a_apariciones"
+      ]
+    },
+    "lineage_memory_library": {
+      "global_uniqueness": "Una sola reclamación por memory_id + lineage_id en todo el servidor; transacción atómica en Paper.",
+      "discoverer": "El primer jugador queda registrado como descubridor original y conserva su registro personal.",
+      "public_copy": "Publicación voluntaria de una copia curada del relato en Biblioteca de Linajes.",
+      "privacy": [
+        "no_publicar_notas_privadas",
+        "no_publicar_coordenadas_sensibles",
+        "respetar_credito_y_opciones_de_privacidad"
+      ],
+      "integrity": [
+        "procedencia_inmutable",
+        "testimonios_adicionales_separados",
+        "moderación",
+        "límites_de_longitud_y_antispam"
+      ],
+      "other_players": "El hallazgo global no completa automáticamente el progreso personal de otros jugadores."
     }
   },
   "contents_plan": {
