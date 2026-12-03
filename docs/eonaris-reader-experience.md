@@ -105,3 +105,40 @@ Los coleccionables son cosméticos o narrativos. No venden estadísticas ni reve
 - Algunas teorías del códice pueden ser falsas; las pruebas posteriores corrigen la anotación.
 - Los relatos no deben confirmar quién causó la Colisión hasta que la historia principal lo permita.
 - El jugador es un investigador del mundo, no un simple coleccionista de muertes.
+
+
+## Nuevos capítulos: el libro como herramienta de exploración
+
+### Laboratorio de campo
+El jugador combina evidencias reales: huellas, restos, patrones de sonido, clima y conducta observada. EÓNARIS propone hipótesis, pero no confirma nada sin pruebas distintas. Repetir la misma acción sobre la misma criatura no permite farmear investigación.
+
+### Red de vínculos ecológicos
+Una página conecta especies que comparten territorio: quién caza, quién huye, quién limpia parásitos, quién dispersa semillas y quién compite por un nido. Los vínculos aparecen primero como líneas incompletas y se confirman con observación.
+
+### Rutas migratorias
+Las rutas se dibujan gradualmente a partir de avistamientos personales. El jugador puede comparar temporadas y clima, pero el libro nunca revela automáticamente las coordenadas de una criatura rara.
+
+### Archivo de encuentros memorables
+Registra sucesos significativos: observar una migración, rescatar una montura herida, sobrevivir a una emboscada, descubrir una variante o ayudar a un grupo a estudiar un jefe. El jugador puede fijar recuerdos favoritos y compartir solo la tarjeta elegida.
+
+### Expediciones cooperativas
+Los grupos pueden contribuir a una investigación comunitaria. Cada participante recibe su propio progreso, y el servidor valida la contribución para evitar duplicados o recompensas por paquetes falsificados.
+
+### Cronología de la Colisión
+Los fragmentos encontrados en murales, ruinas, NPC, criaturas y mundos se ordenan como una línea temporal. Algunas fuentes se contradicen: el libro conserva las versiones y permite que el jugador resuelva cuál tiene más evidencia.
+
+### Conservación y rescate
+No todo descubrimiento exige combate. Algunas páginas se completan al limpiar un hábitat, proteger un nido, devolver una criatura a su bioma o acompañar una migración sin interferir.
+
+### Página del Arquitecto
+Una página extremadamente rara puede registrar hitos globales del servidor: la primera expedición a un mundo, la caída de un jefe mundial o la apertura de una gran grieta. Es una crónica colectiva, no un atajo de poder.
+
+## Reglas para que el códice no se convierta en una lista de tareas
+
+- No exigir matar criaturas neutrales para completar sus fichas.
+- No premiar la repetición infinita de una misma acción.
+- Dar valor a observar, proteger, rastrear, fotografiar/registrar y cooperar.
+- Permitir que el jugador ignore sistemas avanzados y use el libro como lector simple.
+- Mantener privadas las notas personales y pedir confirmación antes de compartir páginas.
+- Permitir reducir animaciones, silenciar sonidos y usar texto de alto contraste.
+- Mantener todas las simulaciones de ecosistema limitadas a regiones activas y resúmenes programados.
