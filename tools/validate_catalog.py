@@ -39,4 +39,16 @@ assert data["shared_ui"]["show_health_bar"]
 assert data["shared_ui"]["health_source"] == "server_authoritative"
 assert data["codex"]["per_player_progress"]
 assert data["codex"]["persist_on_server"]
+assert data["codex"]["item_id"] == "aetherium:codex_eonaris"
+for species in data["mounts"] + data["hostiles"]:
+    profile = species["ecology_profile"]
+    for field in ("role", "activity", "ecology", "signature", "field_test", "variant"):
+        assert profile.get(field), f"Missing {field} for {species['id']}"
+    assert species["codex_research"]["nonlethal_path"] is True
+    assert species["ai_design"]["tick_policy"].startswith("No per-tick")
+    if species["category"] == "mount":
+        assert species["mount_comfort"]["owner_binding"] == "server_uuid"
+    else:
+        assert species["combat_design"]["telegraph"]
+assert len({s["id"] for s in data["mounts"] + data["hostiles"]}) == 20
 print("Bestiary catalog valid: 10 mounts, 10 hostile species, unique IDs, lore, levels, health, HUD and codex rules.")
