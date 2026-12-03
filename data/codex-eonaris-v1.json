@@ -1,7 +1,7 @@
 {
   "id": "aetherium:codex_eonaris",
   "display_name": "EÓNARIS — El Atlas de las Almas y los Mundos Perdidos",
-  "subtitle": "Registro de bestias, mundos y secretos nacidos de la Colisión",
+  "subtitle": "El archivo viviente de las criaturas, memorias y mundos que sobrevivieron a la Colisión",
   "rarity": "relic",
   "lore": "No fue escrito por una sola mano. Sus páginas aparecieron en distintos mundos, cosidas con hilos que no pertenecen a ninguna tela conocida. Cada criatura descubierta añade una línea; cada mundo visitado deja una cicatriz nueva. Se dice que el libro no recuerda lo que el lector ve, sino aquello que el mundo intenta olvidar.",
   "acquisition": {
@@ -66,6 +66,31 @@
       "id": "collision_secrets",
       "name": "Secretos de la Colisión",
       "description": "Pistas ocultas que conectan especies, mundos y acontecimientos. Nunca revela automáticamente coordenadas secretas."
+    },
+    {
+      "id": "field_laboratory",
+      "name": "Laboratorio de campo",
+      "description": "Cruza muestras, huellas, sonidos y observaciones para formular hipótesis; los resultados requieren evidencia y nunca aparecen por azar sin explicación."
+    },
+    {
+      "id": "migration_routes",
+      "name": "Rutas migratorias",
+      "description": "Reconstruye rutas estacionales de criaturas y monturas mediante avistamientos propios, clima y cambios de bioma."
+    },
+    {
+      "id": "bestiary_relationships",
+      "name": "Red de vínculos",
+      "description": "Muestra relaciones ecológicas confirmadas: depredador, presa, simbiosis, competencia, mutualismo y especies desplazadas."
+    },
+    {
+      "id": "field_gallery",
+      "name": "Galería de recuerdos",
+      "description": "Colecciona láminas, huellas, sonidos ya escuchados, mapas incompletos y escenas de memoria desbloqueadas."
+    },
+    {
+      "id": "world_chronology",
+      "name": "Cronología de la Colisión",
+      "description": "Ordena acontecimientos descubiertos en distintos mundos; algunas fechas permanecen contradictorias hasta reunir pruebas."
     }
   ],
   "species_entry": {
@@ -188,6 +213,54 @@
     {
       "name": "Modo estudio",
       "detail": "Vista sin combate para leer fichas, comparar criaturas y revisar mapas sin abrir menús de inventario complejos."
+    },
+    {
+      "name": "Bestiario de comportamiento",
+      "detail": "Cada criatura tiene un registro de rutinas observadas: descanso, alimentación, defensa del territorio, migración y reacción a clima. Solo se completa observando, no por matar repetidamente."
+    },
+    {
+      "name": "Mapa de rastros sin GPS",
+      "detail": "El atlas dibuja pistas aproximadas y antigüedad de rastros. No marca coordenadas exactas ni convierte la exploración en navegación automática."
+    },
+    {
+      "name": "Ecosistema en equilibrio",
+      "detail": "Registra si una población migra, escasea o cambia su actividad por clima, eventos y presión de depredadores. Los cambios son graduales y configurables."
+    },
+    {
+      "name": "Expediciones cooperativas",
+      "detail": "Varios jugadores pueden aportar pruebas a una investigación pública, pero cada uno recibe su propia página y su propio progreso validado por servidor."
+    },
+    {
+      "name": "Archivo de encuentros memorables",
+      "detail": "Guarda un pequeño resumen de encuentros raros, huidas, rescates y descubrimientos; no registra conversaciones privadas ni datos innecesarios."
+    },
+    {
+      "name": "Hipótesis rivales",
+      "detail": "El jugador puede conservar varias teorías sobre una criatura. El libro muestra qué evidencia apoya o contradice cada teoría."
+    },
+    {
+      "name": "Conservación y rescate",
+      "detail": "Algunas especies pueden requerir limpiar un hábitat, proteger un nido o liberar una criatura atrapada antes de estudiar su ciclo completo."
+    },
+    {
+      "name": "Cartografía de grietas",
+      "detail": "Dibuja las fronteras intermundos que el jugador haya visto y cómo cambian durante eventos; las áreas no visitadas permanecen ocultas."
+    },
+    {
+      "name": "Álbum de linajes",
+      "detail": "Registra variantes regionales y cambios estacionales como ramas de una misma especie cuando la evidencia biológica lo confirme."
+    },
+    {
+      "name": "Crónicas de grupo",
+      "detail": "Permite crear una expedición con amigos y compartir páginas públicas concretas, sin revelar notas privadas, coordenadas sensibles ni progreso completo."
+    },
+    {
+      "name": "Página del Arquitecto",
+      "detail": "Una página especial de lore puede aparecer por hitos globales del servidor. Es narrativa y conmemorativa; no otorga poder ni revela secretos antes de tiempo."
+    },
+    {
+      "name": "Biblioteca de sonidos",
+      "detail": "Archiva sonidos ambientales oficiales que el jugador ya escuchó, con controles para volumen y silencio; no descarga ni reproduce audio externo automáticamente."
     }
   ],
   "multiplayer": {
@@ -210,5 +283,67 @@
     "No permitir que el códice genere duplicados de objetos, muestras o recompensas.",
     "Los títulos y recompensas de investigación son principalmente cosméticos y de exploración, sin crear ventajas PvP injustas."
   ],
-  "implementation_status": "design_specification_only"
+  "implementation_status": "design_specification_only",
+  "new_mechanics": {
+    "research_quality": {
+      "levels": [
+        "rumor",
+        "avistada",
+        "estudiada",
+        "comprendida",
+        "maestría de campo"
+      ],
+      "evidence_weights": "Distinct evidence types contribute once per specimen and context; repeated identical actions have diminishing or zero value.",
+      "nonlethal_completion": true
+    },
+    "expedition_board": {
+      "types": [
+        "observación",
+        "rastreo",
+        "rescate",
+        "protección de nido",
+        "cartografía",
+        "migración",
+        "muestra no invasiva",
+        "investigación de jefe"
+      ],
+      "rotation": "server scheduled and region-aware",
+      "rewards": "lore, cosmetics, stamps and research materials; no exclusive combat power"
+    },
+    "specimen_memory": {
+      "record": [
+        "first_sighting",
+        "biome",
+        "weather",
+        "time_window",
+        "behavior_seen",
+        "evidence_found"
+      ],
+      "privacy": "personal by default; sharing requires explicit selection"
+    },
+    "ecosystem_simulation": {
+      "scope": "loaded regions and scheduled summaries",
+      "offline_behavior": "coarse population and migration summaries; no entity ticking while chunks are unloaded",
+      "performance": "hard population caps and staggered evaluation"
+    },
+    "accessibility": {
+      "reduced_motion": true,
+      "high_contrast_text": true,
+      "sound_cues_optional": true,
+      "color_never_only_signal": true
+    },
+    "anti_exploit": {
+      "server_authority": true,
+      "event_idempotency": true,
+      "rate_limits": true,
+      "no_client_granted_rewards": true
+    }
+  },
+  "contents_plan": {
+    "launch_collection": "20 first-wave species: 10 mounts and 10 hostile creatures",
+    "future_neutral_species": "Add neutral and ecological species in later collections without inflating the initial launch scope",
+    "seasonal_pages": "Seasonal artwork and migration notes can update without resetting discoveries",
+    "live_world_chapters": "Server events may add chapters, but old records remain readable",
+    "collectible_policy": "All page cosmetics and stamps remain tradeable only where configured; player research and identity-bound codex progress never transfer"
+  }
 }
