@@ -80,6 +80,21 @@ El libro tendrá pestañas: **Monturas**, **Hostiles**, **Neutrales**, **Mundos*
 
 Los datos de descubrimiento se guardan por jugador en el servidor, sobreviven a reinicios y no pueden duplicarse mediante desconexión, intercambio o cambio de dimensión. El libro puede abrir una interfaz del mod cliente, pero el servidor valida todos los desbloqueos.
 
+## Mejoras de diseño para las 20 entidades
+
+Cada criatura ahora documenta rol ecológico, horarios de actividad, relaciones sociales, señal distintiva, método de investigación, variante, reglas de IA y comportamiento en combate o cuidado de montura. Los hostiles incluyen fases y contrajuego anunciado; las monturas incluyen cuidado, límites de stamina y condiciones de vínculo. El catálogo mantiene el estado de diseño y no afirma que las entidades estén implementadas.
+
+## EÓNARIS: nuevas ideas integradas
+
+- Laboratorio de campo para cruzar muestras, huellas, sonidos y observaciones.
+- Red de vínculos ecológicos entre depredadores, presas y especies simbióticas.
+- Rutas migratorias reconstruidas con avistamientos propios.
+- Archivo de encuentros memorables y álbum de linajes.
+- Expediciones cooperativas con progreso individual.
+- Cronología de la Colisión con fuentes contradictorias.
+- Conservación, rescate y protección de nidos como alternativas al combate.
+- Página del Arquitecto para hitos globales del servidor.
+
 ## Lore de los mundos colisionados
 
 La colisión no fusionó los mundos de forma limpia. Sus fronteras dejaron cicatrices, biomas mezclados y criaturas desplazadas. Cada especie conserva señales de su mundo: anatomía, materiales, hábitos, idioma simbólico y reacción a las grietas. Descubrir una criatura permite reconstruir la historia de su mundo y la razón por la que llegó a AETHERIUM.
@@ -102,7 +117,7 @@ La colisión no fusionó los mundos de forma limpia. Sus fronteras dejaron cicat
 
 ## El libro único: EÓNARIS
 
-**EÓNARIS — El Atlas de las Almas Errantes** es el nombre definitivo del códice del bestiario. No es solo un catálogo: reconstruye la memoria de las especies y de los mundos según lo que cada jugador descubre.
+**EÓNARIS — El Atlas de las Almas y los Mundos Perdidos** es el nombre definitivo del códice del bestiario. No es solo un catálogo: reconstruye la memoria de las especies y de los mundos según lo que cada jugador descubre.
 
 Funciones diseñadas:
 - Bestiario progresivo con páginas ilustradas que se completan por etapas.
