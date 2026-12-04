@@ -31,7 +31,7 @@ public final class BambooForaging {
     }
 
     static boolean isSearchRetryActive(long now, long lastSearch) {
-        return isSearchRetryActive(now, lastSearch);
+        return isCooldownActive(now, lastSearch, SEARCH_RETRY_TICKS);
     }
 
     public static void tryForage(JavaPlugin plugin, Fox fox) {
@@ -48,7 +48,7 @@ public final class BambooForaging {
         long lastSearch = fox.getPersistentDataContainer().getOrDefault(
                 searchKey, PersistentDataType.LONG, 0L);
         if (isCooldownActive(now, lastForage, FORAGE_COOLDOWN_TICKS)
-                || isCooldownActive(now, lastSearch, SEARCH_RETRY_TICKS)) return;
+                || isSearchRetryActive(now, lastSearch)) return;
 
         Location origin = fox.getLocation();
         ThreadLocalRandom random = ThreadLocalRandom.current();
