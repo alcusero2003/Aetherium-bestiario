@@ -1,15 +1,25 @@
 package net.aetherium.bestiary.client;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.entity.EntityType;
 
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
+
 public final class AetheriumBestiaryClient implements ClientModInitializer {
+    static final String JADE_WHISPERFOX = "aetherium:jade_whisperfox";
+    static final ConcurrentMap<UUID, String> ENTITY_SPECIES = new ConcurrentHashMap<>();
+
     @Override
     public void onInitializeClient() {
         PayloadTypeRegistry.playS2C().register(EonarisEvidencePayload.ID, EonarisEvidencePayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(EntitySpeciesPayload.ID, EntitySpeciesPayload.CODEC);
+
         ClientPlayNetworking.registerGlobalReceiver(EonarisEvidencePayload.ID, (payload, context) -> {
             if (!isSafeIdentifier(payload.speciesId()) || !isSafeIdentifier(payload.evidenceId())) return;
             context.client().execute(() ->
@@ -17,7 +27,20 @@ public final class AetheriumBestiaryClient implements ClientModInitializer {
             );
         });
 
-        // Paper owns the Fox entity and its AI; Fabric replaces only its client renderer.
+        ClientPlayNetworking.registerGlobalReceiver(EntitySpeciesPayload.ID, (payload, context) -> {
+            if (payload.entityUuid() == null || payload.entityUuid().length() > 36
+                    || !JADE_WHISPERFOX.equals(payload.speciesId())) return;
+            try {
+                UUID entityUuid = payload.parsedUuid();
+                context.client().execute(() -> ENTITY_SPECIES.put(entityUuid, payload.speciesId()));
+            } catch (IllegalArgumentException ignored) {
+                // Ignore malformed identity packets rather than interrupting the client network thread.
+            }
+        });
+
+        ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) ->
+                ENTITY_SPECIES.remove(entity.getUuid()));
+
         EntityRendererRegistry.register(EntityType.FOX, JadeWhisperfoxRenderer::new);
     }
 
