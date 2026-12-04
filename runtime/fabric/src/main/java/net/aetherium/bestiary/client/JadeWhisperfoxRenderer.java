@@ -27,11 +27,13 @@ public final class JadeWhisperfoxRenderer extends FoxEntityRenderer {
     }
 
     @Override
-    public void updateRenderState(FoxEntity entity, JadeRenderState state, float tickDelta) {
+    public void updateRenderState(FoxEntity entity, FoxEntityRenderState state, float tickDelta) {
         super.updateRenderState(entity, state, tickDelta);
-        UUID uuid = entity.getUuid();
-        state.jadeWhisperfox = AetheriumBestiaryClient.JADE_WHISPERFOX.equals(
-                AetheriumBestiaryClient.ENTITY_SPECIES.get(uuid));
+        if (state instanceof JadeRenderState jadeState) {
+            UUID uuid = entity.getUuid();
+            jadeState.jadeWhisperfox = AetheriumBestiaryClient.JADE_WHISPERFOX.equals(
+                    AetheriumBestiaryClient.ENTITY_SPECIES.get(uuid));
+        }
     }
 
     @Override
