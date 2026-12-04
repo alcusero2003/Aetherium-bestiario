@@ -38,6 +38,14 @@ class SpeciesPilotTest {
     }
 
     @Test
+    void foxBehaviorStateUsesServerPriority() {
+        assertEquals("rest", AetheriumBestiaryPlugin.resolveBehaviorState(true, true, true));
+        assertEquals("alert", AetheriumBestiaryPlugin.resolveBehaviorState(false, true, true));
+        assertEquals("sniff", AetheriumBestiaryPlugin.resolveBehaviorState(false, false, true));
+        assertEquals("idle", AetheriumBestiaryPlugin.resolveBehaviorState(false, false, false));
+    }
+
+    @Test
     void foxRestsOnlyDuringCalmDaytimeConditions() {
         assertTrue(AetheriumBestiaryPlugin.isQuietDaytime(6_000L, false, true, false));
         assertFalse(AetheriumBestiaryPlugin.isQuietDaytime(18_000L, false, true, false));
