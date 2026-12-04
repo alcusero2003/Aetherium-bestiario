@@ -1,6 +1,7 @@
 package net.aetherium.bestiary;
 
 import org.bukkit.Bukkit;
+import io.papermc.paper.event.player.PlayerTrackEntityEvent;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Fox;
@@ -104,10 +105,6 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             species.mark(entity);
         });
         startRoutine(fox);
-        Bukkit.getScheduler().runTaskLater(this, () -> {
-            if (!fox.isValid() || fox.isDead()) return;
-            for (Player viewer : fox.getWorld().getPlayers()) sendEntitySpecies(viewer, fox);
-        }, 2L);
         return fox;
     }
 
@@ -176,15 +173,15 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                 fox.isOnGround(), nearbyPlayers);
     }
 
+    /**
+     * Send the species identity whenever Paper begins tracking this entity for a player.
+     * This also covers players who approach later and entities re-tracked after chunk reloads.
+     */
     @EventHandler
-    public void onPlayerJoin(org.bukkit.event.player.PlayerJoinEvent event) {
-        Player joining = event.getPlayer();
-        Bukkit.getScheduler().runTaskLater(this, () -> {
-            if (!joining.isOnline()) return;
-            for (org.bukkit.entity.Entity entity : joining.getWorld().getEntities()) {
-                if (species.isPilot(entity)) sendEntitySpecies(joining, entity);
-            }
-        }, 2L);
+    public void onPlayerTrackEntity(PlayerTrackEntityEvent event) {
+        org.bukkit.entity.Entity entity = event.getEntity();
+        if (!species.isPilot(entity)) return;
+        sendEntitySpecies(event.getPlayer(), entity);
     }
 
     private void sendEntitySpecies(Player player, org.bukkit.entity.Entity entity) {
