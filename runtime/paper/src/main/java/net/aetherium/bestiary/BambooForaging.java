@@ -21,6 +21,7 @@ import java.util.concurrent.ThreadLocalRandom;
  */
 public final class BambooForaging {
     private static final long FORAGE_COOLDOWN_TICKS = 1_200L;
+    private static final long SEARCH_RETRY_TICKS = 200L;
     private static final int SAMPLE_COUNT = 12;
 
     private BambooForaging() {}
@@ -35,11 +36,15 @@ public final class BambooForaging {
         Biome biome = world.getBiome(fox.getLocation());
         if (biome != Biome.BAMBOO_JUNGLE && biome != Biome.JUNGLE) return;
 
-        NamespacedKey cooldownKey = new NamespacedKey(plugin, "jade_fox_last_forage");
+        NamespacedKey forageKey = new NamespacedKey(plugin, "jade_fox_last_forage");
+        NamespacedKey searchKey = new NamespacedKey(plugin, "jade_fox_last_search");
         long now = world.getFullTime();
-        long last = fox.getPersistentDataContainer().getOrDefault(
-                cooldownKey, PersistentDataType.LONG, 0L);
-        if (isCooldownActive(now, last, FORAGE_COOLDOWN_TICKS)) return;
+        long lastForage = fox.getPersistentDataContainer().getOrDefault(
+                forageKey, PersistentDataType.LONG, 0L);
+        long lastSearch = fox.getPersistentDataContainer().getOrDefault(
+                searchKey, PersistentDataType.LONG, 0L);
+        if (isCooldownActive(now, lastForage, FORAGE_COOLDOWN_TICKS)
+                || isCooldownActive(now, lastSearch, SEARCH_RETRY_TICKS)) return;
 
         Location origin = fox.getLocation();
         ThreadLocalRandom random = ThreadLocalRandom.current();
@@ -62,7 +67,7 @@ public final class BambooForaging {
 
             // Store a non-zero sentinel: world time can legitimately be zero on a new world.
             fox.getPersistentDataContainer().set(
-                    cooldownKey, PersistentDataType.LONG, Math.max(1L, now));
+                    forageKey, PersistentDataType.LONG, Math.max(1L, now));
 
             Location seedLocation = candidate.getLocation().add(0.5, 0.15, 0.5);
             world.dropItemNaturally(seedLocation, createJadeBambooSeed(plugin));
@@ -70,6 +75,10 @@ public final class BambooForaging {
             world.playSound(seedLocation, org.bukkit.Sound.BLOCK_BAMBOO_HIT, 0.28f, 1.45f);
             return;
         }
+
+        // No bamboo found: back off briefly instead of scanning 12 blocks every routine tick.
+        fox.getPersistentDataContainer().set(
+                searchKey, PersistentDataType.LONG, Math.max(1L, now));
     }
 
     private static ItemStack createJadeBambooSeed(JavaPlugin plugin) {
