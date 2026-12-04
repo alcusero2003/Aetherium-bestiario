@@ -3,14 +3,15 @@ package net.aetherium.bestiary.client;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.entity.FoxEntityRenderer;
+import net.minecraft.client.render.entity.state.FoxEntityRenderState;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.passive.FoxEntity;
 import software.bernie.geckolib.renderer.GeoReplacedEntityRenderer;
 
 /**
  * Preserves vanilla rendering for ordinary foxes and swaps only the Paper pilot.
- * The custom name is currently the cross-loader visible marker; a dedicated synced
- * species marker/UUID handshake is still required before production release.
+ * The display-name marker is transitional; a synced species identifier is required
+ * before production release.
  */
 public final class JadeWhisperfoxRenderer extends FoxEntityRenderer {
     private static final String PILOT_NAME = "Zorrito Susurrante de Jade";
@@ -24,13 +25,12 @@ public final class JadeWhisperfoxRenderer extends FoxEntityRenderer {
     }
 
     @Override
-    public void render(FoxEntity entity, float yaw, float tickDelta, MatrixStack matrices,
+    public void render(FoxEntityRenderState state, MatrixStack matrices,
                        VertexConsumerProvider vertexConsumers, int light) {
-        if (entity.getCustomName() != null
-                && PILOT_NAME.equals(entity.getCustomName().getString())) {
-            jadeRenderer.render(entity, yaw, tickDelta, matrices, vertexConsumers, light);
+        if (state.customName != null && PILOT_NAME.equals(state.customName.getString())) {
+            jadeRenderer.render(state, matrices, vertexConsumers, light);
             return;
         }
-        super.render(entity, yaw, tickDelta, matrices, vertexConsumers, light);
+        super.render(state, matrices, vertexConsumers, light);
     }
 }
