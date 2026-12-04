@@ -23,6 +23,12 @@ java {
 tasks.processResources {
     inputs.property("version", project.version)
     filesMatching("fabric.mod.json") { expand("version" to project.version) }
+
+    // Keep the source art in the shared repository asset library while packaging
+    // GeckoLib's runtime resource paths into the Fabric client jar.
+    from(rootProject.file("../../assets/textures/entity/jade_whisperfox.png")) {
+        into("assets/aetherium_bestiary/textures/entity")
+    }
 }
 tasks.withType<JavaCompile>().configureEach {
     options.release.set(21)
