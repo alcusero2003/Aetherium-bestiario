@@ -1,6 +1,7 @@
 package net.aetherium.bestiary;
 
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class SpeciesPilotTest {
@@ -9,10 +10,23 @@ class SpeciesPilotTest {
         assertEquals("aetherium:jade_whisperfox", SpeciesPilot.SPECIES_ID);
         assertTrue(SpeciesPilot.SPECIES_ID.matches("[a-z0-9_.-]+:[a-z0-9_./-]+"));
     }
+
     @Test
     void pilotHasPositiveProgressionValues() {
         assertTrue(SpeciesPilot.LEVEL > 0);
         assertTrue(SpeciesPilot.MAX_HEALTH > 0);
         assertEquals("Zorrito Susurrante de Jade", SpeciesPilot.DISPLAY_NAME);
+    }
+
+    @Test
+    void forageCooldownWorksWhenWorldTimeStartsAtZero() {
+        assertFalse(BambooForaging.isCooldownActive(0L, 0L, 1_200L));
+        assertTrue(BambooForaging.isCooldownActive(40L, 1L, 1_200L));
+        assertFalse(BambooForaging.isCooldownActive(1_201L, 1L, 1_200L));
+    }
+
+    @Test
+    void forageCooldownDoesNotTreatClockRollbackAsActive() {
+        assertFalse(BambooForaging.isCooldownActive(10L, 100L, 1_200L));
     }
 }
