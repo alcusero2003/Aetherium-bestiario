@@ -8,13 +8,10 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.passive.FoxEntity;
 import software.bernie.geckolib.renderer.GeoReplacedEntityRenderer;
 
-/**
- * Preserves vanilla rendering for ordinary foxes and swaps only the Paper pilot.
- * The display-name marker is transitional; a synced species identifier is required
- * before production release.
- */
+import java.util.UUID;
+
+/** Uses the synced server species ID; ordinary foxes retain the vanilla renderer. */
 public final class JadeWhisperfoxRenderer extends FoxEntityRenderer {
-    private static final String PILOT_NAME = "Zorrito Susurrante de Jade";
     private final GeoReplacedEntityRenderer<FoxEntity, JadeWhisperfoxAnimatable> jadeRenderer;
 
     public JadeWhisperfoxRenderer(EntityRendererFactory.Context context) {
@@ -25,12 +22,29 @@ public final class JadeWhisperfoxRenderer extends FoxEntityRenderer {
     }
 
     @Override
+    public JadeRenderState createRenderState() {
+        return new JadeRenderState();
+    }
+
+    @Override
+    public void updateRenderState(FoxEntity entity, JadeRenderState state, float tickDelta) {
+        super.updateRenderState(entity, state, tickDelta);
+        UUID uuid = entity.getUuid();
+        state.jadeWhisperfox = AetheriumBestiaryClient.JADE_WHISPERFOX.equals(
+                AetheriumBestiaryClient.ENTITY_SPECIES.get(uuid));
+    }
+
+    @Override
     public void render(FoxEntityRenderState state, MatrixStack matrices,
                        VertexConsumerProvider vertexConsumers, int light) {
-        if (state.customName != null && PILOT_NAME.equals(state.customName.getString())) {
+        if (state instanceof JadeRenderState jadeState && jadeState.jadeWhisperfox) {
             jadeRenderer.render(state, matrices, vertexConsumers, light);
             return;
         }
         super.render(state, matrices, vertexConsumers, light);
+    }
+
+    public static final class JadeRenderState extends FoxEntityRenderState {
+        private boolean jadeWhisperfox;
     }
 }
