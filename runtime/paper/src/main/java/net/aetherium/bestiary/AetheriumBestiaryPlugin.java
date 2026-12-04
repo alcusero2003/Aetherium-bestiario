@@ -222,7 +222,9 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         String next = behaviorState(fox);
         String previous = behaviorStates.put(uuid, next);
         if (next.equals(previous)) return;
-        for (Player viewer : fox.getWorld().getNearbyPlayers(fox.getLocation(), 64.0)) {
+        // Use Paper's authoritative tracker set instead of a guessed radius. This keeps
+        // state packets aligned with the exact clients that currently have this fox spawned.
+        for (Player viewer : fox.getTrackedBy()) {
             sendEntityBehavior(viewer, fox, next);
         }
     }
