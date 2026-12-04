@@ -25,7 +25,9 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listener {
     private static final String CHANNEL = "aetherium:codex_evidence";
     private static final String SPECIES_CHANNEL = "aetherium:entity_species";
+    private static final String BEHAVIOR_CHANNEL = "aetherium:entity_state";
     private final Map<UUID, BukkitTask> routines = new ConcurrentHashMap<>();
+    private final Map<UUID, String> behaviorStates = new ConcurrentHashMap<>();
     private SpeciesPilot species;
     private CodexDiscoveryStore discoveries;
 
@@ -37,6 +39,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         Bukkit.getPluginManager().registerEvents(this, this);
         Bukkit.getMessenger().registerOutgoingPluginChannel(this, CHANNEL);
         Bukkit.getMessenger().registerOutgoingPluginChannel(this, SPECIES_CHANNEL);
+        Bukkit.getMessenger().registerOutgoingPluginChannel(this, BEHAVIOR_CHANNEL);
         getCommand("eonarisfox").setExecutor((sender, command, label, args) -> {
             if (!sender.hasPermission("aetherium.bestiary.admin")) {
                 sender.sendMessage("§cNo tienes permiso para administrar el piloto de EÓNARIS.");
@@ -80,8 +83,10 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     public void onDisable() {
         routines.values().forEach(BukkitTask::cancel);
         routines.clear();
+        behaviorStates.clear();
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, CHANNEL);
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, SPECIES_CHANNEL);
+        Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, BEHAVIOR_CHANNEL);
     }
 
     private Fox spawnPilot(Location requested) {
@@ -114,6 +119,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             if (!fox.isValid() || fox.isDead()) {
                 BukkitTask old = routines.remove(fox.getUniqueId());
                 if (old != null) old.cancel();
+                behaviorStates.remove(fox.getUniqueId());
                 return;
             }
             BambooForaging.tryForage(this, fox);
@@ -147,6 +153,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                             ThreadLocalRandom.current().nextDouble(-0.10, 0.10)));
                 }
             }
+            updateBehaviorState(fox);
             long soundInterval = Math.max(80L, getConfig().getLong("pilot.ambient-sound-interval-ticks", 240L));
             if (ThreadLocalRandom.current().nextInt((int) Math.max(1L, soundInterval / interval)) == 0) {
                 fox.getWorld().playSound(fox.getLocation(), org.bukkit.Sound.ENTITY_FOX_AMBIENT, 0.35f, 1.25f);
@@ -182,6 +189,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         org.bukkit.entity.Entity entity = event.getEntity();
         if (!species.isPilot(entity)) return;
         sendEntitySpecies(event.getPlayer(), entity);
+        sendEntityBehavior(event.getPlayer(), entity, behaviorState((Fox) entity));
     }
 
     private void sendEntitySpecies(Player player, org.bukkit.entity.Entity entity) {
@@ -195,6 +203,36 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         writeVarInt(bytes, speciesBytes.length);
         bytes.writeBytes(speciesBytes);
         player.sendPluginMessage(this, SPECIES_CHANNEL, bytes.toByteArray());
+    }
+
+    private String behaviorState(Fox fox) {
+        if (fox.isSleeping()) return "rest";
+        if (fox.isCrouching()) return "alert";
+        if (fox.isInterested()) return "sniff";
+        return "idle";
+    }
+
+    /** Broadcast only transitions; tracking players receive the current state on track start. */
+    private void updateBehaviorState(Fox fox) {
+        UUID uuid = fox.getUniqueId();
+        String next = behaviorState(fox);
+        String previous = behaviorStates.put(uuid, next);
+        if (next.equals(previous)) return;
+        for (Player viewer : fox.getWorld().getNearbyPlayers(fox.getLocation(), 64.0)) {
+            sendEntityBehavior(viewer, fox, next);
+        }
+    }
+
+    private void sendEntityBehavior(Player player, org.bukkit.entity.Entity entity, String state) {
+        if (!player.isOnline() || !entity.isValid()) return;
+        byte[] uuidBytes = entity.getUniqueId().toString().getBytes(StandardCharsets.UTF_8);
+        byte[] stateBytes = state.getBytes(StandardCharsets.UTF_8);
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        writeVarInt(bytes, uuidBytes.length);
+        bytes.writeBytes(uuidBytes);
+        writeVarInt(bytes, stateBytes.length);
+        bytes.writeBytes(stateBytes);
+        player.sendPluginMessage(this, BEHAVIOR_CHANNEL, bytes.toByteArray());
     }
 
     @EventHandler
