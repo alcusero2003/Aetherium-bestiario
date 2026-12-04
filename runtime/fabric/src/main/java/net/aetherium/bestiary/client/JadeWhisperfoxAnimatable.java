@@ -31,8 +31,33 @@ public final class JadeWhisperfoxAnimatable implements GeoReplacedEntity {
                 return state.setAndContinue(state.isMoving() ? WALK : IDLE);
             }
 
-            // The replaced vanilla fox is supplied per render instance by GeckoLib.
-            // Never keep mutable behavior flags on this singleton animatable.
+            // Prefer server-authoritative state for this exact entity UUID.
+            // The client map is populated when Paper starts tracking the fox and on transitions.
+            String synchronizedState = AetheriumBestiaryClient.ENTITY_BEHAVIOR.get(fox.getUuid());
+            if (synchronizedState != null) {
+                switch (synchronizedState) {
+                    case "rest" -> {
+                        return state.setAndContinue(SLEEP);
+                    }
+                    case "alert" -> {
+                        return state.setAndContinue(ALERT);
+                    }
+                    case "sniff" -> {
+                        return state.setAndContinue(SNIFF);
+                    }
+                    case "walk" -> {
+                        return state.setAndContinue(WALK);
+                    }
+                    case "idle" -> {
+                        return state.setAndContinue(state.isMoving() ? WALK : IDLE);
+                    }
+                    default -> {
+                        // Unknown future states fall through to vanilla-derived presentation.
+                    }
+                }
+            }
+
+            // Compatibility fallback if the optional state packet has not arrived yet.
             if (fox.isSleeping()) {
                 return state.setAndContinue(SLEEP);
             }
