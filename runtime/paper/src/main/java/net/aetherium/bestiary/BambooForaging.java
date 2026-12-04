@@ -1,9 +1,9 @@
 package net.aetherium.bestiary;
 
-import org.bukkit.Biome;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.block.Biome;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Fox;
