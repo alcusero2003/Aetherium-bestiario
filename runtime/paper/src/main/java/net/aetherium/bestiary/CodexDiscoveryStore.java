@@ -27,7 +27,8 @@ public final class CodexDiscoveryStore {
 
     public boolean recordFirstObservation(UUID playerId, String speciesId) {
         String path = speciesPath(playerId, speciesId);
-        if (path == null || data.getBoolean(path + ".discovered", false)) return false;
+        if (path == null || data.getBoolean(path, false)
+                || data.getBoolean(path + ".discovered", false)) return false;
         data.set(path + ".discovered", true);
         return saveOrRollback(path + ".discovered");
     }
