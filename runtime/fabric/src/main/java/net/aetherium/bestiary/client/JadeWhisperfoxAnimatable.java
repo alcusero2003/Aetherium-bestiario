@@ -1,5 +1,6 @@
 package net.aetherium.bestiary.client;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.passive.FoxEntity;
 import software.bernie.geckolib.animatable.GeoReplacedEntity;
@@ -24,7 +25,8 @@ public final class JadeWhisperfoxAnimatable implements GeoReplacedEntity {
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "movement", 3, state -> {
-            FoxEntity fox = state.getData(DataTickets.ENTITY);
+            Entity renderedEntity = state.getData(DataTickets.ENTITY);
+            FoxEntity fox = renderedEntity instanceof FoxEntity foxEntity ? foxEntity : null;
             if (fox == null) {
                 return state.setAndContinue(state.isMoving() ? WALK : IDLE);
             }
