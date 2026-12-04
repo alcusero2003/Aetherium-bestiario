@@ -31,6 +31,13 @@ class SpeciesPilotTest {
     }
 
     @Test
+    void unsuccessfulForageSearchUsesShortRetryWindow() {
+        assertTrue(BambooForaging.isSearchRetryActive(199L, 1L));
+        assertFalse(BambooForaging.isSearchRetryActive(201L, 1L));
+        assertFalse(BambooForaging.isSearchRetryActive(10L, 100L));
+    }
+
+    @Test
     void foxRestsOnlyDuringCalmDaytimeConditions() {
         assertTrue(AetheriumBestiaryPlugin.isQuietDaytime(6_000L, false, true, false));
         assertFalse(AetheriumBestiaryPlugin.isQuietDaytime(18_000L, false, true, false));
