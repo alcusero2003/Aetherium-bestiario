@@ -201,7 +201,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         if (!(event.getEntity() instanceof Player player)) return;
         org.bukkit.inventory.ItemStack stack = event.getItem().getItemStack();
         if (!stack.hasItemMeta()) return;
-        NamespacedKey seedKey = new NamespacedKey(this, "jade_bamboo_seed");
+        org.bukkit.NamespacedKey seedKey = new org.bukkit.NamespacedKey(this, "jade_bamboo_seed");
         if (!stack.getItemMeta().getPersistentDataContainer()
                 .has(seedKey, org.bukkit.persistence.PersistentDataType.BYTE)) return;
 
