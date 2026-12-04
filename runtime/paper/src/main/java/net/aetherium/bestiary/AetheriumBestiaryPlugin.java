@@ -23,6 +23,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listener {
     private static final String CHANNEL = "aetherium:codex_evidence";
+    private static final String SPECIES_CHANNEL = "aetherium:entity_species";
     private final Map<UUID, BukkitTask> routines = new ConcurrentHashMap<>();
     private SpeciesPilot species;
     private CodexDiscoveryStore discoveries;
@@ -34,6 +35,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         discoveries = new CodexDiscoveryStore(this);
         Bukkit.getPluginManager().registerEvents(this, this);
         Bukkit.getMessenger().registerOutgoingPluginChannel(this, CHANNEL);
+        Bukkit.getMessenger().registerOutgoingPluginChannel(this, SPECIES_CHANNEL);
         getCommand("eonarisfox").setExecutor((sender, command, label, args) -> {
             if (!sender.hasPermission("aetherium.bestiary.admin")) {
                 sender.sendMessage("§cNo tienes permiso para administrar el piloto de EÓNARIS.");
@@ -42,7 +44,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             if (args.length == 0 || args[0].equalsIgnoreCase("info")) {
                 sender.sendMessage("§6EÓNARIS §8» §fZorrito Susurrante de Jade");
                 sender.sendMessage("§7ID: §faetherium:jade_whisperfox");
-                sender.sendMessage("§7Estado: §eprototipo Paper; renderer Fabric pendiente.");
+                sender.sendMessage("§7Estado: §asincronización de especie Paper → Fabric.");
                 sender.sendMessage("§7Spawn natural: §f" + getConfig().getBoolean("pilot.natural-spawn-enabled", false));
                 return true;
             }
@@ -78,6 +80,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         routines.values().forEach(BukkitTask::cancel);
         routines.clear();
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, CHANNEL);
+        Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, SPECIES_CHANNEL);
     }
 
     private Fox spawnPilot(Location requested) {
@@ -101,6 +104,10 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             species.mark(entity);
         });
         startRoutine(fox);
+        Bukkit.getScheduler().runTaskLater(this, () -> {
+            if (!fox.isValid() || fox.isDead()) return;
+            for (Player viewer : fox.getWorld().getPlayers()) sendEntitySpecies(viewer, fox);
+        }, 2L);
         return fox;
     }
 
@@ -142,6 +149,30 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             }
         }, interval, interval);
         routines.put(fox.getUniqueId(), task);
+    }
+
+    @EventHandler
+    public void onPlayerJoin(org.bukkit.event.player.PlayerJoinEvent event) {
+        Player joining = event.getPlayer();
+        Bukkit.getScheduler().runTaskLater(this, () -> {
+            if (!joining.isOnline()) return;
+            for (org.bukkit.entity.Entity entity : joining.getWorld().getEntities()) {
+                if (species.isPilot(entity)) sendEntitySpecies(joining, entity);
+            }
+        }, 2L);
+    }
+
+    private void sendEntitySpecies(Player player, org.bukkit.entity.Entity entity) {
+        String speciesId = species.getSpeciesId(entity);
+        if (speciesId == null || !player.isOnline() || !entity.isValid()) return;
+        byte[] uuidBytes = entity.getUniqueId().toString().getBytes(StandardCharsets.UTF_8);
+        byte[] speciesBytes = speciesId.getBytes(StandardCharsets.UTF_8);
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        writeVarInt(bytes, uuidBytes.length);
+        bytes.writeBytes(uuidBytes);
+        writeVarInt(bytes, speciesBytes.length);
+        bytes.writeBytes(speciesBytes);
+        player.sendPluginMessage(this, SPECIES_CHANNEL, bytes.toByteArray());
     }
 
     @EventHandler
