@@ -30,6 +30,10 @@ public final class BambooForaging {
         return last > 0L && now >= last && now - last < cooldown;
     }
 
+    static boolean isSearchRetryActive(long now, long lastSearch) {
+        return isSearchRetryActive(now, lastSearch);
+    }
+
     public static void tryForage(JavaPlugin plugin, Fox fox) {
         if (!fox.isValid() || fox.isDead()) return;
         World world = fox.getWorld();
