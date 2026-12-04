@@ -76,6 +76,15 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             sender.sendMessage("§eUso: /eonarisfox <spawn|info|reload>");
             return true;
         });
+        // Reattach behavior routines to persisted pilot foxes after a server/plugin restart.
+        // World#getEntities only visits currently loaded entities; it does not force chunk loads.
+        for (org.bukkit.World world : Bukkit.getWorlds()) {
+            for (org.bukkit.entity.Entity entity : world.getEntities()) {
+                if (entity instanceof Fox fox && species.isPilot(fox)) {
+                    startRoutine(fox);
+                }
+            }
+        }
         getLogger().info("EONARIS Paper pilot enabled. Natural spawning is disabled by default.");
     }
 
@@ -114,6 +123,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     }
 
     private void startRoutine(Fox fox) {
+        if (routines.containsKey(fox.getUniqueId())) return;
         long interval = Math.max(20L, getConfig().getLong("pilot.routine-interval-ticks", 40L));
         BukkitTask task = Bukkit.getScheduler().runTaskTimer(this, () -> {
             if (!fox.isValid() || fox.isDead()) {
