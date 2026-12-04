@@ -121,22 +121,29 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             }
             BambooForaging.tryForage(this, fox);
             fox.setSitting(false);
-            fox.setSleeping(false);
             double radius = getConfig().getDouble("pilot.flee-radius", 5.0);
             Player nearest = fox.getWorld().getNearbyPlayers(fox.getLocation(), radius).stream()
                     .min((a, b) -> Double.compare(a.getLocation().distanceSquared(fox.getLocation()),
                             b.getLocation().distanceSquared(fox.getLocation())))
                     .orElse(null);
-            if (nearest != null && nearest.getLocation().distanceSquared(fox.getLocation()) < 9.0) {
+            boolean threatened = nearest != null
+                    && nearest.getLocation().distanceSquared(fox.getLocation()) < 9.0;
+
+            if (threatened) {
+                fox.setSleeping(false);
+                fox.setCrouching(true);
                 Vector escape = fox.getLocation().toVector().subtract(nearest.getLocation().toVector()).setY(0);
                 if (escape.lengthSquared() > 0.01) {
                     fox.setVelocity(escape.normalize().multiply(getConfig().getDouble("pilot.flee-strength", 0.28))
                             .setY(0.12));
                 }
-                fox.setCrouching(true);
             } else {
                 fox.setCrouching(false);
-                if (ThreadLocalRandom.current().nextInt(5) == 0) {
+                boolean quietDaytime = isQuietDaytime(fox);
+                fox.setSleeping(quietDaytime);
+                if (quietDaytime) {
+                    fox.setInterested(false);
+                } else if (ThreadLocalRandom.current().nextInt(5) == 0) {
                     fox.setVelocity(new Vector(
                             ThreadLocalRandom.current().nextDouble(-0.10, 0.10),
                             0.02,
@@ -149,6 +156,24 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             }
         }, interval, interval);
         routines.put(fox.getUniqueId(), task);
+    }
+
+    /**
+     * Foxes rest during the bright part of the day when the area is calm.
+     * The routine never forces sleep while a nearby player is threatening the animal.
+     */
+    static boolean isQuietDaytime(long worldTime, boolean storming, boolean onGround,
+                                  boolean hasNearbyPlayers) {
+        long time = Math.floorMod(worldTime, 24_000L);
+        return time >= 1_000L && time < 11_000L
+                && !storming && onGround && !hasNearbyPlayers;
+    }
+
+    private boolean isQuietDaytime(Fox fox) {
+        double restRadius = getConfig().getDouble("pilot.rest-player-radius", 8.0);
+        boolean nearbyPlayers = !fox.getWorld().getNearbyPlayers(fox.getLocation(), restRadius).isEmpty();
+        return isQuietDaytime(fox.getWorld().getTime(), fox.getWorld().hasStorm(),
+                fox.isOnGround(), nearbyPlayers);
     }
 
     @EventHandler
