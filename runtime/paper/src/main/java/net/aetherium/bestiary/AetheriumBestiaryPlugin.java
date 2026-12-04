@@ -196,6 +196,19 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         }
     }
 
+    @EventHandler(priority = org.bukkit.event.EventPriority.MONITOR, ignoreCancelled = true)
+    public void onJadeSeedPickup(org.bukkit.event.entity.EntityPickupItemEvent event) {
+        if (!(event.getEntity() instanceof Player player)) return;
+        org.bukkit.inventory.ItemStack stack = event.getItem().getItemStack();
+        if (!stack.hasItemMeta()) return;
+        NamespacedKey seedKey = new NamespacedKey(this, "jade_bamboo_seed");
+        if (!stack.getItemMeta().getPersistentDataContainer()
+                .has(seedKey, org.bukkit.persistence.PersistentDataType.BYTE)) return;
+
+        player.sendMessage("§aEÓNARIS §8» §fHas recuperado una Semilla de Bambú de Jade.");
+        sendEvidence(player, SpeciesPilot.SPECIES_ID, "jade_bamboo_seed_collected");
+    }
+
     @EventHandler
     public void onDamaged(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof Fox fox) || !species.isPilot(fox)) return;
