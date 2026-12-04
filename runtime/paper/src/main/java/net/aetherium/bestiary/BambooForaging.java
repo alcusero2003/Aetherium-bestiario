@@ -17,14 +17,17 @@ import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Bounded, interval-based foraging behavior for the Jade Whisperfox.
- * It samples a small number of nearby blocks rather than scanning a full
- * chunk or running per tick.
+ * Samples a small number of nearby blocks and never loads a neighboring chunk.
  */
 public final class BambooForaging {
     private static final long FORAGE_COOLDOWN_TICKS = 1_200L;
     private static final int SAMPLE_COUNT = 12;
 
     private BambooForaging() {}
+
+    static boolean isCooldownActive(long now, long last, long cooldown) {
+        return last > 0L && now >= last && now - last < cooldown;
+    }
 
     public static void tryForage(JavaPlugin plugin, Fox fox) {
         if (!fox.isValid() || fox.isDead()) return;
@@ -36,7 +39,7 @@ public final class BambooForaging {
         long now = world.getFullTime();
         long last = fox.getPersistentDataContainer().getOrDefault(
                 cooldownKey, PersistentDataType.LONG, 0L);
-        if (last != 0L && now - last < FORAGE_COOLDOWN_TICKS) return;
+        if (isCooldownActive(now, last, FORAGE_COOLDOWN_TICKS)) return;
 
         Location origin = fox.getLocation();
         ThreadLocalRandom random = ThreadLocalRandom.current();
@@ -44,6 +47,10 @@ public final class BambooForaging {
             int x = origin.getBlockX() + random.nextInt(-3, 4);
             int y = origin.getBlockY() + random.nextInt(-1, 2);
             int z = origin.getBlockZ() + random.nextInt(-3, 4);
+
+            // Avoid accidental chunk loads when the fox is beside an unloaded border.
+            if (!world.isChunkLoaded(x >> 4, z >> 4)) continue;
+
             Block candidate = world.getBlockAt(x, y, z);
             if (candidate.getType() != Material.BAMBOO) continue;
 
@@ -52,10 +59,14 @@ public final class BambooForaging {
             org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, () -> {
                 if (fox.isValid() && !fox.isDead()) fox.setInterested(false);
             }, 30L);
-            fox.getPersistentDataContainer().set(cooldownKey, PersistentDataType.LONG, now);
+
+            // Store a non-zero sentinel: world time can legitimately be zero on a new world.
+            fox.getPersistentDataContainer().set(
+                    cooldownKey, PersistentDataType.LONG, Math.max(1L, now));
+
             Location seedLocation = candidate.getLocation().add(0.5, 0.15, 0.5);
             world.dropItemNaturally(seedLocation, createJadeBambooSeed(plugin));
-            // Temporary vanilla cue. Replace with authored AETHERIUM audio in the resource pack.
+            // Temporary vanilla cue. Replace only when the original AETHERIUM OGG is integrated.
             world.playSound(seedLocation, org.bukkit.Sound.BLOCK_BAMBOO_HIT, 0.28f, 1.45f);
             return;
         }
@@ -64,6 +75,8 @@ public final class BambooForaging {
     private static ItemStack createJadeBambooSeed(JavaPlugin plugin) {
         ItemStack seed = new ItemStack(Material.PAPER);
         ItemMeta meta = seed.getItemMeta();
+        if (meta == null) return seed;
+
         meta.setDisplayName("§aSemilla de Bambú de Jade");
         meta.setLore(List.of(
                 "§7Recogida por un Zorrito Susurrante de Jade.",
