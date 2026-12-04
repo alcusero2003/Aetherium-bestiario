@@ -205,7 +205,10 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         if (!stack.getItemMeta().getPersistentDataContainer()
                 .has(seedKey, org.bukkit.persistence.PersistentDataType.BYTE)) return;
 
-        player.sendMessage("§aEÓNARIS §8» §fHas recuperado una Semilla de Bambú de Jade.");
+        // Persist before notifying: duplicate pickup callbacks must not spam the player.
+        if (!discoveries.recordEvidence(player.getUniqueId(),
+                SpeciesPilot.SPECIES_ID, "jade_bamboo_seed_collected")) return;
+        player.sendMessage("§aEÓNARIS §8» §fNueva evidencia archivada: Semilla de Bambú de Jade.");
         sendEvidence(player, SpeciesPilot.SPECIES_ID, "jade_bamboo_seed_collected");
     }
 
