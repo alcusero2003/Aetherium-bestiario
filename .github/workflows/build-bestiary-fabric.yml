@@ -5,10 +5,16 @@ on:
     branches: [main, "feature/**"]
     paths:
       - "runtime/fabric/**"
+      - "assets/models/creatures/jade_whisperfox.geo.json"
+      - "assets/animations/creatures/jade_whisperfox.animation.json"
+      - "assets/textures/entity/jade_whisperfox.png"
       - ".github/workflows/build-bestiary-fabric.yml"
   pull_request:
     paths:
       - "runtime/fabric/**"
+      - "assets/models/creatures/jade_whisperfox.geo.json"
+      - "assets/animations/creatures/jade_whisperfox.animation.json"
+      - "assets/textures/entity/jade_whisperfox.png"
       - ".github/workflows/build-bestiary-fabric.yml"
   workflow_dispatch:
 
