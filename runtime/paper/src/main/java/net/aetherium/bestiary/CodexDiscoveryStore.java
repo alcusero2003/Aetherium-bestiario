@@ -26,14 +26,40 @@ public final class CodexDiscoveryStore {
     }
 
     public boolean recordFirstObservation(UUID playerId, String speciesId) {
-        String path = "players." + playerId + ".species." + speciesId.replace(':', '.');
+        String path = speciesPath(playerId, speciesId);
+        if (path == null || data.getBoolean(path + ".discovered", false)) return false;
+        data.set(path + ".discovered", true);
+        return saveOrRollback(path + ".discovered");
+    }
+
+    /**
+     * Persists a distinct field observation once per player and species.
+     * Repeated pickups or duplicate plugin events cannot farm or spam EÓNARIS.
+     */
+    public boolean recordEvidence(UUID playerId, String speciesId, String evidenceId) {
+        String species = speciesPath(playerId, speciesId);
+        if (species == null || evidenceId == null
+                || !evidenceId.matches("[a-z0-9_.-]{1,64}")) return false;
+
+        String path = species + ".evidence." + evidenceId;
         if (data.getBoolean(path, false)) return false;
         data.set(path, true);
+        return saveOrRollback(path);
+    }
+
+    private String speciesPath(UUID playerId, String speciesId) {
+        if (playerId == null || speciesId == null
+                || !speciesId.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")) return null;
+        return "players." + playerId + ".species."
+                + speciesId.replace(':', '.').replace('/', '.');
+    }
+
+    private boolean saveOrRollback(String path) {
         try {
             data.save(file);
             return true;
         } catch (IOException exception) {
-            plugin.getLogger().severe("Could not persist EONARIS discovery: " + exception.getMessage());
+            plugin.getLogger().severe("Could not persist EONARIS progress: " + exception.getMessage());
             data.set(path, false);
             return false;
         }
