@@ -15,8 +15,7 @@ import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 import java.io.ByteArrayOutputStream;
-import java.io.DataOutputStream;
-import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -176,15 +175,22 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     }
 
     private void sendEvidence(Player player, String speciesId, String evidenceId) {
-        try {
-            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-            try (DataOutputStream output = new DataOutputStream(bytes)) {
-                output.writeUTF(speciesId);
-                output.writeUTF(evidenceId);
-            }
-            player.sendPluginMessage(this, CHANNEL, bytes.toByteArray());
-        } catch (IOException exception) {
-            getLogger().warning("Could not send codex evidence payload: " + exception.getMessage());
+        byte[] speciesBytes = speciesId.getBytes(StandardCharsets.UTF_8);
+        byte[] evidenceBytes = evidenceId.getBytes(StandardCharsets.UTF_8);
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        writeVarInt(bytes, speciesBytes.length);
+        bytes.writeBytes(speciesBytes);
+        writeVarInt(bytes, evidenceBytes.length);
+        bytes.writeBytes(evidenceBytes);
+        player.sendPluginMessage(this, CHANNEL, bytes.toByteArray());
+    }
+
+    /** Mirrors Minecraft's PacketByteBuf.writeString UTF-8 length-prefix format. */
+    private static void writeVarInt(ByteArrayOutputStream output, int value) {
+        while ((value & 0xFFFFFF80) != 0) {
+            output.write((value & 0x7F) | 0x80);
+            value >>>= 7;
         }
+        output.write(value);
     }
 }
