@@ -29,4 +29,13 @@ class SpeciesPilotTest {
     void forageCooldownDoesNotTreatClockRollbackAsActive() {
         assertFalse(BambooForaging.isCooldownActive(10L, 100L, 1_200L));
     }
+
+    @Test
+    void foxRestsOnlyDuringCalmDaytimeConditions() {
+        assertTrue(AetheriumBestiaryPlugin.isQuietDaytime(6_000L, false, true, false));
+        assertFalse(AetheriumBestiaryPlugin.isQuietDaytime(18_000L, false, true, false));
+        assertFalse(AetheriumBestiaryPlugin.isQuietDaytime(6_000L, true, true, false));
+        assertFalse(AetheriumBestiaryPlugin.isQuietDaytime(6_000L, false, false, false));
+        assertFalse(AetheriumBestiaryPlugin.isQuietDaytime(6_000L, false, true, true));
+    }
 }
