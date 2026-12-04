@@ -3,36 +3,27 @@ package net.aetherium.bestiary.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.util.Identifier;
-
-import java.io.ByteArrayInputStream;
-import java.io.DataInputStream;
-import java.io.IOException;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 
 public final class AetheriumBestiaryClient implements ModInitializer, ClientModInitializer {
-    public static final Identifier CODEX_EVIDENCE = Identifier.of("aetherium", "codex_evidence");
-
     @Override
     public void onInitialize() {
-        // The server remains authoritative. This client never grants discoveries.
+        // Register the same S2C payload type on both ends before the receiver is attached.
+        PayloadTypeRegistry.playS2C().register(EonarisEvidencePayload.ID, EonarisEvidencePayload.CODEC);
     }
 
     @Override
     public void onInitializeClient() {
-        ClientPlayNetworking.registerGlobalReceiver(CODEX_EVIDENCE, (client, handler, buffer, responseSender) -> {
-            byte[] bytes = new byte[buffer.readableBytes()];
-            buffer.readBytes(bytes);
-            String speciesId;
-            String evidenceId;
-            try (DataInputStream input = new DataInputStream(new ByteArrayInputStream(bytes))) {
-                speciesId = input.readUTF();
-                evidenceId = input.readUTF();
-            } catch (IOException malformedPayload) {
-                return;
-            }
-            final String receivedSpecies = speciesId;
-            final String receivedEvidence = evidenceId;
-            client.execute(() -> client.setScreen(new EonarisEvidenceScreen(receivedSpecies, receivedEvidence)));
+        ClientPlayNetworking.registerGlobalReceiver(EonarisEvidencePayload.ID, (payload, context) -> {
+            if (!isSafeIdentifier(payload.speciesId()) || !isSafeIdentifier(payload.evidenceId())) return;
+            context.client().execute(() ->
+                    context.client().setScreen(new EonarisEvidenceScreen(payload.speciesId(), payload.evidenceId()))
+            );
         });
+    }
+
+    private static boolean isSafeIdentifier(String value) {
+        return value != null && value.length() <= 128
+                && value.matches("[a-z0-9_.:-]+");
     }
 }
