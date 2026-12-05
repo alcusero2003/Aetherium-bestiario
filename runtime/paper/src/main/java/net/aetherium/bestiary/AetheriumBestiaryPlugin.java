@@ -83,7 +83,8 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                     sender.sendMessage("§cNo se pudo crear Umbrafang en esa ubicación.");
                     return true;
                 }
-                umbrafangMounts.register(wolf);\n                sender.sendMessage("§aUmbrafang creado. Clic derecho para montar; Shift para desmontar. §7(UUID: " + wolf.getUniqueId() + ")");
+                umbrafangMounts.register(wolf);
+                sender.sendMessage("§aUmbrafang creado. Clic derecho para montar; Shift para desmontar. §7(UUID: " + wolf.getUniqueId() + ")");
                 target.sendMessage("§5Has encontrado a Umbrafang, Lobo de Eclipse.");
                 return true;
             }
@@ -166,6 +167,8 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                     startRoutine(fox);
                 } else if (entity instanceof Horse horse && solaryn.isPilot(horse)) {
                     startSolarynRoutine(horse);
+                } else if (entity instanceof Wolf wolf && umbrafang.isPilot(wolf)) {
+                    umbrafangMounts.register(wolf);
                 }
             }
         }
@@ -180,6 +183,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         solarynRoutines.values().forEach(BukkitTask::cancel);
         solarynRoutines.clear();
         solarynBehaviorStates.clear();
+        if (umbrafangMounts != null) umbrafangMounts.stop();
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, CHANNEL);
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, SPECIES_CHANNEL);
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, BEHAVIOR_CHANNEL);
@@ -299,8 +303,10 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             return;
         }
         if (umbrafang.isPilot(entity)) {
+            Wolf wolf = (Wolf) entity;
+            umbrafangMounts.register(wolf);
             sendEntitySpecies(event.getPlayer(), entity);
-            sendEntityBehavior(event.getPlayer(), entity, ((Wolf) entity).isSitting() ? "idle" : "walk");
+            sendEntityBehavior(event.getPlayer(), entity, wolf.getPassengers().isEmpty() ? "idle" : "walk");
         }
     }
 
@@ -440,13 +446,28 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
 
     @EventHandler
     public void onTarget(EntityTargetLivingEntityEvent event) {
-        if (species.isPilot(event.getEntity())) event.setCancelled(true);
+        if (species.isPilot(event.getEntity()) || umbrafang.isPilot(event.getEntity())) event.setCancelled(true);
     }
 
     @EventHandler
     public void onPlayerInteract(PlayerInteractEntityEvent event) {
-        if (!species.isPilot(event.getRightClicked())) return;
         if (event.getHand() != org.bukkit.inventory.EquipmentSlot.HAND) return;
+        if (umbrafang.isPilot(event.getRightClicked())) {
+            event.setCancelled(true);
+            Player rider = event.getPlayer();
+            Wolf wolf = (Wolf) event.getRightClicked();
+            if (wolf.getOwner() == null || !wolf.getOwner().getUniqueId().equals(rider.getUniqueId())) {
+                rider.sendMessage("§cUmbrafang solo acepta a su vínculo elegido.");
+                return;
+            }
+            if (umbrafangMounts.mount(wolf, rider)) {
+                rider.sendMessage("§5Umbrafang §8» §fVínculo establecido. WASD dirige, Espacio salta y Shift desmonta.");
+            } else if (rider.getVehicle() != wolf) {
+                rider.sendMessage("§cNo puedes montar a Umbrafang ahora.");
+            }
+            return;
+        }
+        if (!species.isPilot(event.getRightClicked())) return;
         Player player = event.getPlayer();
         if (player.getLocation().distanceSquared(event.getRightClicked().getLocation())
                 > Math.pow(getConfig().getDouble("codex.observe-radius", 4.0), 2)) return;
