@@ -18,11 +18,15 @@ Todos los mensajes son plugin messages de Minecraft con strings UTF-8 precedidos
 | `aetherium:entity_species` | UUID de entidad, ID de especie |
 | `aetherium:entity_behavior` | UUID de entidad, estado de conducta |
 | `aetherium:codex_evidence` | ID de especie, ID de evidencia |
+| `aetherium:entity_audio` | UUID de entidad, ID de evento de audio |
 
-El codec Fabric usa `PacketCodecs.STRING` para cada campo. El escritor Paper usa prefijo VarInt UTF-8 compatible con el formato de string de Minecraft.
+El codec Fabric usa `PacketCodecs.STRING` para cada campo. El escritor Paper usa prefijo VarInt UTF-8 compatible con el formato de string de Minecraft. El canal de audio solo se envía a los jugadores que están siguiendo a la criatura.
 
 ## Estados de conducta
 Los valores permitidos son `idle`, `walk`, `alert`, `rest` y `sniff`. Prioridad del servidor: descanso, alerta, olfateo, movimiento y reposo normal. El servidor emite cambios de estado a los jugadores que están siguiendo la entidad y envía el estado actual al comenzar el seguimiento.
+
+## Eventos de audio
+Los IDs permitidos son `jade_whisperfox.breath`, `jade_whisperfox.sniff`, `jade_whisperfox.call`, `jade_whisperfox.forage` y `jade_whisperfox.alert`. Paper emite señales semánticas al comenzar una alerta y al recolectar una semilla; Fabric valida y conserva la señal por UUID. El receptor todavía no reproduce audio: `playback_enabled` permanece desactivado hasta que los cinco OGG originales estén presentes, licenciados y decodificados. Los sonidos vanilla actuales siguen siendo provisionales.
 
 ## Reglas de render
 - La sustitución se activa únicamente con UUID + ID de especie exacto.
@@ -38,4 +42,5 @@ El Zorrito Susurrante de Jade es la primera integración vertical. La conducta d
 - Confirmar orden de llegada entre spawn de entidad y mensajes de identidad en conexión real.
 - Verificar animaciones GeckoLib, UV, escala, sombras y orientación en Minecraft 1.21.4.
 - Probar varios jugadores, entrada tardía al rango, descarga/recarga de chunks y reconexión.
-- Integrar sonidos OGG originales; los sonidos vanilla actuales son temporales.
+- Integrar los cinco OGG originales y habilitar reproducción posicional con cooldown por entidad.
+- Verificar que cada evento se reproduzca una sola vez por disparador y solo para clientes dentro del seguimiento de la entidad.
