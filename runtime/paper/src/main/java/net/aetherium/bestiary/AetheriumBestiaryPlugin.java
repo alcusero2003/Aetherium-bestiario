@@ -12,6 +12,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.messaging.PluginMessageListener;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
@@ -22,11 +23,13 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
-public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listener {
+public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listener, PluginMessageListener {
     private static final String CHANNEL = "aetherium:codex_evidence";
     private static final String SPECIES_CHANNEL = "aetherium:entity_species";
     private static final String BEHAVIOR_CHANNEL = "aetherium:entity_behavior";
     private static final String AUDIO_CHANNEL = "aetherium:entity_audio";
+    private static final String CODEX_REQUEST_CHANNEL = "aetherium:codex_request";
+    private static final String CODEX_DATA_CHANNEL = "aetherium:codex_data";
     private final Map<UUID, BukkitTask> routines = new ConcurrentHashMap<>();
     private final Map<UUID, String> behaviorStates = new ConcurrentHashMap<>();
     private SpeciesPilot species;
@@ -42,6 +45,8 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         Bukkit.getMessenger().registerOutgoingPluginChannel(this, SPECIES_CHANNEL);
         Bukkit.getMessenger().registerOutgoingPluginChannel(this, BEHAVIOR_CHANNEL);
         Bukkit.getMessenger().registerOutgoingPluginChannel(this, AUDIO_CHANNEL);
+        Bukkit.getMessenger().registerIncomingPluginChannel(this, CODEX_REQUEST_CHANNEL, this);
+        Bukkit.getMessenger().registerOutgoingPluginChannel(this, CODEX_DATA_CHANNEL);
         getCommand("eonarisfox").setExecutor((sender, command, label, args) -> {
             if (!sender.hasPermission("aetherium.bestiary.admin")) {
                 sender.sendMessage("§cNo tienes permiso para administrar el piloto de EÓNARIS.");
@@ -99,6 +104,8 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, SPECIES_CHANNEL);
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, BEHAVIOR_CHANNEL);
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, AUDIO_CHANNEL);
+        Bukkit.getMessenger().unregisterIncomingPluginChannel(this, CODEX_REQUEST_CHANNEL, this);
+        Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, CODEX_DATA_CHANNEL);
     }
 
     private Fox spawnPilot(Location requested) {
@@ -341,6 +348,33 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             Vector escape = fox.getLocation().toVector().subtract(player.getLocation().toVector()).setY(0);
             if (escape.lengthSquared() > 0.01) fox.setVelocity(escape.normalize().multiply(0.42).setY(0.18));
         }
+    }
+
+    @Override
+    public void onPluginMessageReceived(String channel, Player player, byte[] message) {
+        if (!CODEX_REQUEST_CHANNEL.equals(channel) || message.length > 64) return;
+        String request = new String(message, StandardCharsets.UTF_8);
+        if (!"open".equals(request) || !player.isOnline()) return;
+        sendCodexSnapshot(player);
+    }
+
+    private void sendCodexSnapshot(Player player) {
+        String speciesId = SpeciesPilot.SPECIES_ID;
+        boolean discovered = discoveries.hasObservation(player.getUniqueId(), speciesId);
+        String evidence = String.join(",", discoveries.evidenceIds(player.getUniqueId(), speciesId));
+        sendCodexData(player, speciesId, discovered, evidence);
+    }
+
+    private void sendCodexData(Player player, String speciesId, boolean discovered, String evidence) {
+        byte[] speciesBytes = speciesId.getBytes(StandardCharsets.UTF_8);
+        byte[] evidenceBytes = evidence.getBytes(StandardCharsets.UTF_8);
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        writeVarInt(bytes, speciesBytes.length);
+        bytes.writeBytes(speciesBytes);
+        writeVarInt(bytes, discovered ? 1 : 0);
+        writeVarInt(bytes, evidenceBytes.length);
+        bytes.writeBytes(evidenceBytes);
+        player.sendPluginMessage(this, CODEX_DATA_CHANNEL, bytes.toByteArray());
     }
 
     private void sendEvidence(Player player, String speciesId, String evidenceId) {
