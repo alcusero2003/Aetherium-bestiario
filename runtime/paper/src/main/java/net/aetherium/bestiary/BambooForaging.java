@@ -67,7 +67,7 @@ public final class BambooForaging {
             fox.setCrouching(false);
             org.bukkit.Bukkit.getScheduler().runTaskLater(plugin, () -> {
                 if (fox.isValid() && !fox.isDead()) fox.setInterested(false);
-            }, 30L);
+            }, 50L);
 
             // Store a non-zero sentinel: world time can legitimately be zero on a new world.
             fox.getPersistentDataContainer().set(
