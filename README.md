@@ -1,7 +1,7 @@
 # AETHERIUM — Bestiario de los Mundos Colisionados
 
-**Repositorio de diseño de especies, monturas, criaturas hostiles, lore y registro de descubrimientos.**
-Objetivo inicial: Minecraft Java 1.21.4 · Paper + cliente Fabric oficial + resource pack AETHERIUM.
+**Repositorio del catálogo, lore, plugin Paper y registro de descubrimientos de EÓNARIS.**
+Objetivo: Minecraft Java 1.21.4 · Paper 1.21.4 / Java 21. El cliente Fabric visual se desarrolla y compila exclusivamente en `Aetherium-TEXTURAS-3D`.
 
 > «No todas las criaturas nacieron en este mundo. Algunas llegaron cuando los mundos chocaron. Otras estaban aquí antes de que existiera el cielo.»
 
@@ -157,3 +157,16 @@ Se añadió una colección de 20 especies originales en `data/life-collection-v1
 - `docs/eonaris-expansion-ideas.md`: parentesco, calendario de vida, diario sonoro, rastros, santuarios, migraciones, museo y rescates.
 
 **Importante:** esta entrega amplía catálogo y contratos técnicos; no es todavía un plugin Paper ni un mod Fabric compilable. El siguiente hito de runtime es implementar el protocolo y completar una especie piloto de extremo a extremo.
+
+
+## Runtime y repositorios responsables
+
+- **Este repositorio (Aetherium-bestiario):** plugin Paper. Controla identidad de especie, IA, conducta, atributos, drops, persistencia y evidencias de EÓNARIS.
+- **Aetherium-TEXTURAS-3D:** único mod cliente Fabric oficial. Controla GeckoLib, geometría, texturas, animaciones y efectos visuales.
+- El cliente Fabric es opcional. El servidor Paper no exige instalarlo y mantiene la autoridad del gameplay.
+- El antiguo módulo `runtime/fabric` queda archivado como prototipo histórico; no es una segunda distribución ni debe publicarse. El contrato vigente está en `docs/PAPER_FABRIC_CONTRACT.md`.
+- La compilación y el artefacto Fabric se generan desde el repositorio Aetherium-TEXTURAS-3D; aquí las Actions deben validar el plugin Paper y el catálogo.
+
+### Estado real del piloto
+
+El Zorrito Susurrante de Jade (`aetherium:jade_whisperfox`) es la primera integración vertical. El plugin Paper tiene spawn de prueba, conducta de descanso/alerta/olfateo/forrajeo, persistencia de descubrimientos y sincronización de estados. El mod cliente separado contiene el renderer GeckoLib y los recursos del piloto. La integración aún requiere pruebas reales dentro de Minecraft y multiplayer, y los sonidos OGG originales siguen pendientes.
