@@ -353,7 +353,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     @Override
     public void onPluginMessageReceived(String channel, Player player, byte[] message) {
         if (!CODEX_REQUEST_CHANNEL.equals(channel) || message.length > 64) return;
-        String request = new String(message, StandardCharsets.UTF_8);
+        String request = readPluginString(message);
         if (!"open".equals(request) || !player.isOnline()) return;
         sendCodexSnapshot(player);
     }
@@ -371,7 +371,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         writeVarInt(bytes, speciesBytes.length);
         bytes.writeBytes(speciesBytes);
-        writeVarInt(bytes, discovered ? 1 : 0);
+        bytes.write(discovered ? 1 : 0);
         writeVarInt(bytes, evidenceBytes.length);
         bytes.writeBytes(evidenceBytes);
         player.sendPluginMessage(this, CODEX_DATA_CHANNEL, bytes.toByteArray());
@@ -386,6 +386,25 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         writeVarInt(bytes, evidenceBytes.length);
         bytes.writeBytes(evidenceBytes);
         player.sendPluginMessage(this, CHANNEL, bytes.toByteArray());
+    }
+
+    private static String readPluginString(byte[] input) {
+        int[] cursor = {0};
+        int length = readVarInt(input, cursor);
+        if (length < 0 || length > 32 || cursor[0] + length != input.length) return "";
+        return new String(input, cursor[0], length, StandardCharsets.UTF_8);
+    }
+
+    private static int readVarInt(byte[] input, int[] cursor) {
+        int result = 0;
+        int position = 0;
+        while (cursor[0] < input.length && position < 35) {
+            int current = input[cursor[0]++] & 0xFF;
+            result |= (current & 0x7F) << position;
+            if ((current & 0x80) == 0) return result;
+            position += 7;
+        }
+        return -1;
     }
 
     /** Mirrors Minecraft's PacketByteBuf.writeString UTF-8 length-prefix format. */
