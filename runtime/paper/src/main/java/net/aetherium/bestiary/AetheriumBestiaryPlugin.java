@@ -471,7 +471,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
 
     @EventHandler
     public void onTarget(EntityTargetLivingEntityEvent event) {
-        if (species.isPilot(event.getEntity()) || umbrafang.isPilot(event.getEntity())) event.setCancelled(true);
+        if (species.isPilot(event.getEntity())) event.setCancelled(true);
     }
 
     @EventHandler
