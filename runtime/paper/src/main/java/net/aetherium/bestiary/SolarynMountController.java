@@ -83,6 +83,7 @@ public final class SolarynMountController implements Listener {
         horse.setVelocity(dashVelocity(player.getLocation().getYaw(), horse.getVelocity()));
         state.stamina -= COST;
         state.cooldown = COOLDOWN_TICKS;
+        persist(state); // Commit the energy cost immediately, not only on the periodic save.
         state.effectTicks = 18;
         publish(horse, state, "dawn_step");
         horse.getWorld().spawnParticle(Particle.END_ROD,
