@@ -47,8 +47,8 @@
       "origin_world": "Nhal’Zur — Dominio Abisal",
       "bestiary_state": "design",
       "paper_runtime": "not_implemented",
-      "visual_state": "concept",
-      "client_renderer": "not_implemented"
+      "visual_state": "texturing",
+      "client_renderer": "assets_prepared_renderer_not_registered"
     },
     {
       "id": "aetherium:skyray",
