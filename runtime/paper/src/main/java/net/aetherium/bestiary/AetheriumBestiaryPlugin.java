@@ -93,7 +93,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             if (args.length == 0 || args[0].equalsIgnoreCase("info")) {
                 sender.sendMessage("§6EÓNARIS §8» §fSolaryn, Corcel del Alba");
                 sender.sendMessage("§7ID: §faetherium:solaryn");
-                sender.sendMessage("§7Estado: §eportador vanilla Paper de prueba; renderer Fabric pendiente.");
+                sender.sendMessage("§7Estado: §aidentidad Paper activa; renderer Fabric registrado; gameplay de montura en desarrollo.");
                 return true;
             }
             if (args[0].equalsIgnoreCase("spawn")) {
