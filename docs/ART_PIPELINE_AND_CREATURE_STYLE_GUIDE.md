@@ -81,3 +81,31 @@ La versión de GeckoLib debe fijarse a una build Fabric de Minecraft 1.21.4 (4.8
 
 ## Estado
 Los archivos del piloto son assets iniciales editables/importables en Blockbench. Todavía necesitan revisión visual de UV, renderer Fabric/GeckoLib y prueba dentro de Minecraft. No declarar aprobados los modelos hasta completar esas pruebas.
+
+
+## Acabado marmoleado y materiales minerales
+
+El marmoleado es una estructura del material, no un filtro verde ni ruido aleatorio:
+- Vetas principales de 2–5 px, ramificaciones de 1–2 px e inclusiones aisladas de 1 px en atlas 128×128.
+- Las vetas siguen el volumen y la anatomía; cambiar su dirección y densidad entre cabeza, lomo, placas y cola.
+- Mantener la mayor parte de la superficie como material base. Evitar cubrir toda la criatura con vetas.
+- Jade: base verde profundo/medio, sombras frías, luces menta apagadas y oro viejo muy escaso. El material debe leerse opaco y mineral; emisión solo en cristales o puntos definidos.
+- Mármol, piedra, hueso, cristal y metal requieren patrones distintos; no compartir un único shader/patrón recoloreado.
+- Revisar continuidad en costuras UV, caras espejadas, texels estirados y bordes de atlas. Usar nearest-neighbor para pixel-art.
+
+## Volumen adicional del piloto
+
+El Zorrito Susurrante de Jade recibió una primera ampliación geométrica: mejillas, cejas/hocico en capas, bandas minerales en las dos colas y pequeños detalles de patas. El manifest pasa a `modeling` hasta revisar UV, intersecciones, pivotes y animaciones. No declarar esta ampliación aprobada visualmente hasta probarla dentro de Minecraft.
+
+La siguiente criatura preparada para arte es el **Kirin de Jade**. Su ficha de concepto está en el repositorio de Texturas 3D; todavía no es un modelo ni una entidad runtime.
+
+## Criterio común de entrega
+
+Cada entidad debe mantener coherencia entre:
+1. Silueta y volumen 3D.
+2. Material y textura UV.
+3. Rig y clips de animación.
+4. Identidad/lore de EÓNARIS.
+5. ID compartido Paper/Fabric.
+
+Paper define la realidad de la criatura; Fabric solo representa el resultado. Un asset no se considera terminado por existir en el repositorio o compilar: requiere revisión de Blockbench y prueba in-game.
