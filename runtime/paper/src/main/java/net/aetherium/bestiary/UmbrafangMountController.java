@@ -60,7 +60,7 @@ public final class UmbrafangMountController implements Listener {
     }
 
     public void register(Wolf wolf) {
-        if (pilot.isPilot(wolf)) mounts.putIfAbsent(wolf.getUniqueId(), new MountState());
+        if (pilot.isPilot(wolf)) mounts.putIfAbsent(wolf.getUniqueId(), new MountState(wolf));
     }
 
     public boolean mount(Wolf wolf, Player rider) {
@@ -93,8 +93,8 @@ public final class UmbrafangMountController implements Listener {
 
     private void tick() {
         for (Map.Entry<UUID, MountState> entry : mounts.entrySet()) {
-            Entity entity = Bukkit.getEntity(entry.getKey());
-            if (!(entity instanceof Wolf wolf) || !wolf.isValid() || wolf.isDead() || !pilot.isPilot(wolf)) {
+            Wolf wolf = entry.getValue().wolf;
+            if (!wolf.isValid() || wolf.isDead() || !pilot.isPilot(wolf)) {
                 mounts.remove(entry.getKey());
                 continue;
             }
@@ -184,8 +184,13 @@ public final class UmbrafangMountController implements Listener {
     }
 
     private static final class MountState {
+        final Wolf wolf;
         double stamina = MAX_STAMINA;
         int jumpCooldown;
         String behavior = "idle";
+
+        MountState(Wolf wolf) {
+            this.wolf = wolf;
+        }
     }
 }
