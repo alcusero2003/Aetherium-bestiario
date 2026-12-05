@@ -47,8 +47,8 @@
       "origin_world": "Nhal’Zur — Dominio Abisal",
       "bestiary_state": "design",
       "paper_runtime": "not_implemented",
-      "visual_state": "texturing",
-      "client_renderer": "assets_prepared_renderer_not_registered"
+      "visual_state": "integrating",
+      "client_renderer": "species_gated_geckolib_wolf_renderer_registered_pending_paper_identity"
     },
     {
       "id": "aetherium:skyray",
