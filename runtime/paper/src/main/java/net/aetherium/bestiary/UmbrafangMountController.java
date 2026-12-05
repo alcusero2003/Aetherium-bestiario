@@ -103,7 +103,7 @@ public final class UmbrafangMountController implements Listener {
             if (rider == null || !rider.isOnline()) {
                 wolf.setAware(true);
                 wolf.setVelocity(wolf.getVelocity().multiply(new Vector(0.55, 1.0, 0.55)));
-                behaviorSink.accept(wolf, "idle");
+                publishBehavior(wolf, entry.getValue(), "idle");
                 continue;
             }
 
@@ -138,16 +138,22 @@ public final class UmbrafangMountController implements Listener {
                 wolf.setVelocity(wolf.getVelocity().setY(JUMP_VELOCITY));
                 state.stamina -= JUMP_STAMINA_COST;
                 state.jumpCooldown = JUMP_COOLDOWN_TICKS;
-                behaviorSink.accept(wolf, "pounce");
+                publishBehavior(wolf, state, "pounce");
             } else if (state.jumpCooldown > 0) {
                 state.jumpCooldown--;
             }
 
             if (state.jumpCooldown == 0 || !input.jump) {
                 String next = sprinting ? "gallop" : moving ? "walk" : "idle";
-                behaviorSink.accept(wolf, next);
+                publishBehavior(wolf, state, next);
             }
         }
+    }
+
+    private void publishBehavior(Wolf wolf, MountState state, String next) {
+        if (next.equals(state.behavior)) return;
+        state.behavior = next;
+        behaviorSink.accept(wolf, next);
     }
 
     static Vector movementDirection(float yaw, RiderInput input) {
@@ -180,5 +186,6 @@ public final class UmbrafangMountController implements Listener {
     private static final class MountState {
         double stamina = MAX_STAMINA;
         int jumpCooldown;
+        String behavior = "idle";
     }
 }
