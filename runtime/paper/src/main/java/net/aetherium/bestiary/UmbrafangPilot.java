@@ -13,7 +13,7 @@ import org.bukkit.DyeColor;
 public final class UmbrafangPilot {
     public static final String SPECIES_ID = "aetherium:umbrafang";
     public static final String DISPLAY_NAME = "Umbrafang, Lobo de Eclipse";
-    public static final int LEVEL = 16;
+    public static final int LEVEL = 22;
     public static final double MAX_HEALTH = 120.0;
     public static final double MOVEMENT_SPEED = 0.36;
 
