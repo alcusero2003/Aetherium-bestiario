@@ -109,3 +109,18 @@ Cada entidad debe mantener coherencia entre:
 5. ID compartido Paper/Fabric.
 
 Paper define la realidad de la criatura; Fabric solo representa el resultado. Un asset no se considera terminado por existir en el repositorio o compilar: requiere revisión de Blockbench y prueba in-game.
+
+
+## Dirección reforzada: anime 3D dentro de Minecraft
+
+La estética oficial de AETHERIUM combina expresividad anime con volumen cúbico Minecraft; no debe derivar hacia modelos lisos de fantasía realista ni hacia sprites planos.
+
+- **Rostros:** ojos expresivos de lectura clara, iris de 2–3 tonos, pupila definida y brillos pixelados; cejas y mejillas con volumen geométrico. Hocicos cortos y expresiones legibles sin exageración caricaturesca.
+- **Silueta:** proporciones estilizadas por especie. Se permite cabeza ligeramente mayor, orejas/crestas más expresivas y placas escalonadas, siempre manteniendo anatomía reconocible y escala jugable.
+- **Geometría:** cubos biselados por escalones, prismas facetados y capas superpuestas. Evitar superficies esféricas lisas como forma dominante; los detalles deben tener volumen y pivotes útiles.
+- **Textura:** pixel-art pintado a mano, sombras por planos, acentos limpios y materiales diferenciados. El sombreado debe reforzar el volumen, no simularlo con ruido o desenfoque.
+- **Animación:** microgestos faciales, parpadeo, orejas reactivas, anticipación y recuperación. Cada movimiento debe comunicar peso y personalidad.
+- **Cámara de validación:** capturas frontal, tres cuartos, lateral y trasera; revisar lectura a 8, 16 y 32 bloques.
+- **Rendimiento:** los ojos y adornos deben compartir materiales/atlas siempre que sea posible; no multiplicar huesos para microdetalles rígidos.
+
+El primer caso de aplicación es el Zorrito Susurrante de Jade; el Kirin de Jade sigue el mismo lenguaje con cuello elevado, cuerno facetado, placas de melena y ojos verdes expresivos. Estos criterios son una dirección artística, no una declaración de que ambas criaturas estén terminadas.
