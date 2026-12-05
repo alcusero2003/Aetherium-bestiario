@@ -48,6 +48,15 @@ class SpeciesPilotTest {
     }
 
     @Test
+    void behaviorTransitionsMapToDistinctAudioCuesWithoutRepeatingUnchangedState() {
+        assertEquals("jade_whisperfox.alert", AetheriumBestiaryPlugin.audioEventForBehaviorTransition("walk", "alert"));
+        assertEquals("jade_whisperfox.sniff", AetheriumBestiaryPlugin.audioEventForBehaviorTransition("idle", "sniff"));
+        assertEquals("jade_whisperfox.breath", AetheriumBestiaryPlugin.audioEventForBehaviorTransition("walk", "rest"));
+        assertNull(AetheriumBestiaryPlugin.audioEventForBehaviorTransition("alert", "alert"));
+        assertNull(AetheriumBestiaryPlugin.audioEventForBehaviorTransition("walk", "idle"));
+    }
+
+    @Test
     void foxRestsOnlyDuringCalmDaytimeConditions() {
         assertTrue(AetheriumBestiaryPlugin.isQuietDaytime(6_000L, false, true, false));
         assertFalse(AetheriumBestiaryPlugin.isQuietDaytime(18_000L, false, true, false));
