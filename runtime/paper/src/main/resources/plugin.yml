@@ -13,6 +13,10 @@ commands:
     description: Spawn or inspect the Solaryn mount pilot.
     usage: /eonarissolaryn <spawn|info>
     permission: aetherium.bestiary.admin
+  eonarisumbrafang:
+    description: Spawn or inspect the Umbrafang eclipse wolf pilot.
+    usage: /eonarisumbrafang <spawn|info>
+    permission: aetherium.bestiary.admin
 permissions:
   aetherium.bestiary.admin:
     description: Allows managing the EONARIS pilot species.
