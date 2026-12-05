@@ -216,7 +216,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     }
 
     private String behaviorState(Fox fox) {
-        return resolveBehaviorState(fox.isSleeping(), fox.isCrouching(), fox.isInterested());
+        return resolveBehaviorState(fox.isSleeping(), fox.isCrouching(), fox.isInterested(),\n                fox.getVelocity().setY(0).lengthSquared() > 0.0025);
     }
 
     static String resolveBehaviorState(boolean sleeping, boolean crouching, boolean interested) {
