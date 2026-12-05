@@ -75,6 +75,9 @@ public final class BambooForaging {
 
             Location seedLocation = candidate.getLocation().add(0.5, 0.15, 0.5);
             world.dropItemNaturally(seedLocation, createJadeBambooSeed(plugin));
+            if (plugin instanceof AetheriumBestiaryPlugin bestiary) {
+                bestiary.broadcastAudioEvent(fox, "jade_whisperfox.forage");
+            }
             // Temporary vanilla cue. Replace only when the original AETHERIUM OGG is integrated.
             world.playSound(seedLocation, org.bukkit.Sound.BLOCK_BAMBOO_HIT, 0.28f, 1.45f);
             return;
