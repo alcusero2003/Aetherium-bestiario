@@ -170,7 +170,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             long soundInterval = Math.max(80L, getConfig().getLong("pilot.ambient-sound-interval-ticks", 240L));
             if (ThreadLocalRandom.current().nextInt((int) Math.max(1L, soundInterval / interval)) == 0) {
                 broadcastAudioEvent(fox, "jade_whisperfox.call");
-                fox.getWorld().playSound(fox.getLocation(), org.bukkit.Sound.ENTITY_FOX_AMBIENT, 0.35f, 1.25f);
+                // Original positional sound is played by the optional Fabric client.
             }
         }, interval, interval);
         routines.put(fox.getUniqueId(), task);
