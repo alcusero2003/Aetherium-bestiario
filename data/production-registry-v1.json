@@ -22,9 +22,9 @@
       "level": 12,
       "origin_world": "Elarion — Reino Celestial",
       "bestiary_state": "pilot",
-      "paper_runtime": "spawn_identity_pilot",
+      "paper_runtime": "spawn_identity_and_server_authoritative_dawn_step_mount_controller_pilot",
       "visual_state": "texturing",
-      "client_renderer": "species_gated_geckolib_horse_renderer_registered_pending_game_validation"
+      "client_renderer": "species_gated_geckolib_horse_renderer_registered_paper_behavior_synced_pending_game_validation"
     },
     {
       "id": "aetherium:kirin_jade",
@@ -36,7 +36,7 @@
       "bestiary_state": "pilot",
       "paper_runtime": "spawn_identity_pilot",
       "visual_state": "texturing",
-      "client_renderer": "species_gated_geckolib_horse_renderer_registered_pending_game_validation"
+      "client_renderer": "species_gated_geckolib_horse_renderer_registered_paper_identity_integrated_pending_game_validation"
     },
     {
       "id": "aetherium:umbrafang",
