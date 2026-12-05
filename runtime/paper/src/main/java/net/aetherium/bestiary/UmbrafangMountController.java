@@ -32,6 +32,8 @@ public final class UmbrafangMountController implements Listener {
     public static final double SPRINT_DRAIN_PER_TICK = 0.72;
     public static final double REGEN_PER_TICK = 0.42;
     public static final int JUMP_COOLDOWN_TICKS = 14;
+    public static final int HOWL_DURATION_TICKS = 24;
+    public static final int HOWL_COOLDOWN_TICKS = 100;
 
     private final Plugin plugin;
     private final UmbrafangPilot pilot;
@@ -80,6 +82,18 @@ public final class UmbrafangMountController implements Listener {
         return added;
     }
 
+    public boolean howl(Wolf wolf, Player rider) {
+        if (!pilot.isPilot(wolf) || !wolf.isValid() || wolf.isDead()) return false;
+        if (!wolf.getPassengers().contains(rider) || wolf.getOwner() == null
+                || !wolf.getOwner().getUniqueId().equals(rider.getUniqueId())) return false;
+        MountState state = mounts.get(wolf.getUniqueId());
+        if (state == null || state.howlCooldown > 0) return false;
+        state.howlTicks = HOWL_DURATION_TICKS;
+        state.howlCooldown = HOWL_COOLDOWN_TICKS;
+        publishBehavior(wolf, state, "howl");
+        return true;
+    }
+
     @EventHandler
     public void onPlayerInput(PlayerInputEvent event) {
         Player player = event.getPlayer();
@@ -114,6 +128,7 @@ public final class UmbrafangMountController implements Listener {
             wolf.setAware(false);
             wolf.setSitting(false);
             MountState state = entry.getValue();
+            if (state.howlCooldown > 0) state.howlCooldown--;
             RiderInput input = inputs.getOrDefault(rider.getUniqueId(), RiderInput.NONE);
             wolf.setRotation(rider.getLocation().getYaw(), 0.0f);
 
@@ -149,7 +164,10 @@ public final class UmbrafangMountController implements Listener {
                 state.jumpCooldown--;
             }
 
-            if (state.jumpCooldown == 0 || !input.jump) {
+            if (state.howlTicks > 0) {
+                state.howlTicks--;
+                publishBehavior(wolf, state, "howl");
+            } else if (state.jumpCooldown == 0 || !input.jump) {
                 String next = sprinting ? "gallop" : moving ? "walk" : "idle";
                 publishBehavior(wolf, state, next);
             }
@@ -198,6 +216,8 @@ public final class UmbrafangMountController implements Listener {
         final Wolf wolf;
         double stamina = MAX_STAMINA;
         int jumpCooldown;
+        int howlTicks;
+        int howlCooldown;
         boolean jumpWasDown;
         UUID riderId;
         String behavior = "idle";
