@@ -13,6 +13,10 @@ commands:
     description: Spawn or inspect the Solaryn mount pilot.
     usage: /eonarissolaryn <spawn|info>
     permission: aetherium.bestiary.admin
+  eonarisskyray:
+    description: Spawn or inspect the Skyray adult and juvenile identity pilots.
+    usage: /eonarisskyray <spawn|info>
+    permission: aetherium.bestiary.admin
   eonarisumbrafang:
     description: Spawn, ride, and inspect the Umbrafang eclipse wolf pilot.
     usage: /eonarisumbrafang <spawn|info>
