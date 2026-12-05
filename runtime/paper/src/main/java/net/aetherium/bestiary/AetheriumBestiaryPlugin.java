@@ -41,6 +41,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     private KirinJadePilot kirinJade;
     private UmbrafangPilot umbrafang;
     private UmbrafangMountController umbrafangMounts;
+    private SolarynMountController solarynMounts;
     private CodexDiscoveryStore discoveries;
 
     @Override
@@ -50,6 +51,9 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         solaryn = new SolarynPilot(this);
         kirinJade = new KirinJadePilot(this);
         umbrafang = new UmbrafangPilot(this);
+        solarynMounts = new SolarynMountController(this, solaryn, this::broadcastSolarynBehavior);
+        Bukkit.getPluginManager().registerEvents(solarynMounts, this);
+        solarynMounts.start();
         umbrafangMounts = new UmbrafangMountController(this, umbrafang, this::broadcastUmbrafangBehavior);
         Bukkit.getPluginManager().registerEvents(umbrafangMounts, this);
         umbrafangMounts.startTicker();
@@ -187,6 +191,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                 }
                 sender.sendMessage("§aSolaryn creado como montura Paper de prueba. §7(UUID: " + horse.getUniqueId() + ")");
                 target.sendMessage("§6Has encontrado a Solaryn, Corcel del Alba.");
+                solarynMounts.register(horse);
                 startSolarynRoutine(horse);
                 return true;
             }
@@ -200,6 +205,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                 if (entity instanceof Fox fox && species.isPilot(fox)) {
                     startRoutine(fox);
                 } else if (entity instanceof Horse horse && (solaryn.isPilot(horse) || kirinJade.isPilot(horse))) {
+                    if (solaryn.isPilot(horse)) solarynMounts.register(horse);
                     startSolarynRoutine(horse);
                 } else if (entity instanceof Wolf wolf && umbrafang.isPilot(wolf)) {
                     umbrafangMounts.register(wolf);
@@ -217,6 +223,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         solarynRoutines.values().forEach(BukkitTask::cancel);
         solarynRoutines.clear();
         solarynBehaviorStates.clear();
+        if (solarynMounts != null) solarynMounts.stop();
         if (umbrafangMounts != null) umbrafangMounts.stop();
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, CHANNEL);
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, SPECIES_CHANNEL);
@@ -363,7 +370,9 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                 solarynBehaviorStates.remove(uuid);
                 return;
             }
-            String next = solarynBehaviorState(horse);
+            String next = solaryn.isPilot(horse) && solarynMounts != null
+                    && "dawn_step".equals(solarynMounts.currentBehavior(horse))
+                    ? "dawn_step" : solarynBehaviorState(horse);
             String previous = solarynBehaviorStates.put(uuid, next);
             if (next.equals(previous)) return;
             for (Player viewer : horse.getTrackedBy()) {
@@ -381,6 +390,13 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         if (horse.getPassengers().isEmpty()
                 && !horse.getWorld().getNearbyPlayers(horse.getLocation(), 5.0).isEmpty()) return "look";
         return "idle";
+    }
+
+    private void broadcastSolarynBehavior(Horse horse, String state) {
+        if (!horse.isValid() || horse.isDead()) return;
+        for (Player viewer : horse.getTrackedBy()) {
+            sendEntityBehavior(viewer, horse, state);
+        }
     }
 
     private void broadcastUmbrafangAudio(Wolf wolf, String eventId) {
