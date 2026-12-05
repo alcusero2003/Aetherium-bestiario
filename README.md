@@ -196,3 +196,8 @@ Para cada entidad de la oleada se enlazarán: `species_id`, ficha de Bestiario, 
 5. Validar compatibilidad Paper 1.21.4 + Fabric 1.21.4, clientes con y sin mod, y sincronización multiplayer.
 
 No se considera una entidad terminada por aparecer en el JSON, tener lore o compilar su modelo. El estado de implementación y el de arte se registran por separado; `in_game_verified` exige pruebas reales en Minecraft. Esta planificación no declara implementadas las especies que aún son diseños.
+
+
+## Registro maestro de producción
+
+`data/production-registry-v1.json` reúne las **40 especies únicas** procedentes del catálogo de monturas/hostiles y de la colección de vida. Es el índice de seguimiento entre definición Bestiario, estado runtime Paper y estado visual del mod. El Zorrito conserva su condición de piloto Paper; el Kirin conserva su avance de modelado/textura; Solaryn abre la siguiente incorporación de montura. Los estados de diseño no equivalen a entidades jugables.
