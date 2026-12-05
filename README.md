@@ -201,3 +201,7 @@ No se considera una entidad terminada por aparecer en el JSON, tener lore o comp
 ## Registro maestro de producción
 
 `data/production-registry-v1.json` reúne las **40 especies únicas** procedentes del catálogo de monturas/hostiles y de la colección de vida. Es el índice de seguimiento entre definición Bestiario, estado runtime Paper y estado visual del mod. El Zorrito conserva su condición de piloto Paper; el Kirin conserva su avance de modelado/textura; Solaryn abre la siguiente incorporación de montura. Los estados de diseño no equivalen a entidades jugables.
+
+### Validar el registro coordinado
+
+Desde la raíz del repositorio, ejecutar `python tools/validate_production_registry.py`. El validador compara los IDs, nombres y grupos del registro con `data/species-v1.json` y `data/life-collection-v1.json`, y detecta especies ausentes, extra o duplicadas. La integración de este comando como paso obligatorio de GitHub Actions queda pendiente de incorporarlo al workflow existente.
