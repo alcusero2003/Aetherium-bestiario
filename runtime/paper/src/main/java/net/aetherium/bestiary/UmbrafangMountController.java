@@ -65,6 +65,11 @@ public final class UmbrafangMountController implements Listener {
         if (pilot.isPilot(wolf)) mounts.putIfAbsent(wolf.getUniqueId(), new MountState(wolf));
     }
 
+    public String currentBehavior(Wolf wolf) {
+        MountState state = mounts.get(wolf.getUniqueId());
+        return state == null ? "idle" : state.behavior;
+    }
+
     public boolean mount(Wolf wolf, Player rider) {
         if (!pilot.isPilot(wolf) || !wolf.isValid() || wolf.isDead()) return false;
         if (wolf.getOwner() == null || !wolf.getOwner().getUniqueId().equals(rider.getUniqueId())) return false;
