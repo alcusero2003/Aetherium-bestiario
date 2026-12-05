@@ -1,0 +1,835 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Zoológico — Catálogo de pruebas del Arquitecto",
+  "game_target": "Minecraft Java 1.21.4",
+  "source_registry": "data/production-registry-v1.json",
+  "access": {
+    "permission": "aetherium.architect.zoologico",
+    "command": "/arquitecto",
+    "admin_only": true
+  },
+  "egg_contract": {
+    "item_id": "aetherium:zoologico_test_egg",
+    "display_name": "Huevo de prueba: {entity_name}",
+    "lore": [
+      "Zoológico del Arquitecto",
+      "Especie: {species_id}",
+      "Hábitat: {habitat}",
+      "Solo para pruebas administrativas"
+    ],
+    "metadata": [
+      "species_id",
+      "catalog_version",
+      "test_only"
+    ],
+    "right_click": "request_server_spawn",
+    "server_validation": [
+      "permission",
+      "known_species_id",
+      "spawn_enabled",
+      "world_and_region_rules"
+    ],
+    "restrictions": [
+      "never_tradeable",
+      "never_sellable",
+      "no_player_drop",
+      "no_hatching_into_baby_by_default",
+      "no_bypass_of_worldguard"
+    ],
+    "behavior": "Egg spawns a temporary test instance; it must not create a production tame, ownership, breeding lineage or permanent progression unless explicitly enabled in a separate test profile."
+  },
+  "categories": [
+    {
+      "id": "terrestrial",
+      "label": "Terrestres",
+      "icon": "hoof"
+    },
+    {
+      "id": "aerial",
+      "label": "Aéreas",
+      "icon": "wing"
+    },
+    {
+      "id": "aquatic",
+      "label": "Acuáticas",
+      "icon": "wave"
+    },
+    {
+      "id": "spatial",
+      "label": "Espaciales / cósmicas",
+      "icon": "star"
+    },
+    {
+      "id": "amphibious",
+      "label": "Anfibias",
+      "icon": "water"
+    },
+    {
+      "id": "subterranean",
+      "label": "Subterráneas",
+      "icon": "mountain"
+    }
+  ],
+  "entities": [
+    {
+      "id": "aetherium:solaryn",
+      "name": "Solaryn, Corcel del Alba",
+      "kind": "mount",
+      "group": "mounts",
+      "level": 12,
+      "origin_world": "Elarion — Reino Celestial",
+      "habitat": "aerial",
+      "locomotion": "flight",
+      "bestiary_state": "pilot",
+      "paper_runtime": "spawn_identity_and_server_authoritative_dawn_step_mount_controller_pilot",
+      "visual_state": "texturing",
+      "client_renderer": "species_gated_geckolib_horse_renderer_registered_paper_behavior_synced_pending_game_validation",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:kirin_jade",
+      "name": "Kirin de Jade",
+      "kind": "mount",
+      "group": "mounts",
+      "level": 18,
+      "origin_world": "Shenzhōu — Dinastía Esmeralda",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "pilot",
+      "paper_runtime": "spawn_identity_pilot",
+      "visual_state": "integrating",
+      "client_renderer": "species_gated_geckolib_horse_renderer_registered_paper_identity_integrated_pending_game_validation",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:umbrafang",
+      "name": "Umbrafang, Lobo de Eclipse",
+      "kind": "mount",
+      "group": "mounts",
+      "level": 22,
+      "origin_world": "Nhal’Zur — Dominio Abisal",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "pilot",
+      "paper_runtime": "spawn_identity_and_mount_controller_pilot",
+      "visual_state": "integrating",
+      "client_renderer": "species_gated_geckolib_wolf_renderer_registered",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:skyray",
+      "name": "Skyray, Mantarraya Celeste",
+      "kind": "mount",
+      "group": "mounts",
+      "level": 26,
+      "origin_world": "Aeralith — Islas Suspendidas",
+      "habitat": "aerial",
+      "locomotion": "flight",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "modeling",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:drakeling_onyx",
+      "name": "Dracónido Ónice",
+      "kind": "mount",
+      "group": "mounts",
+      "level": 32,
+      "origin_world": "Vhar-Khaz — Yermo Dracónico",
+      "habitat": "aerial",
+      "locomotion": "flight",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:mossback",
+      "name": "Mossback, Coloso Musgoso",
+      "kind": "mount",
+      "group": "mounts",
+      "level": 15,
+      "origin_world": "Thal’Mora — Bosque Primordial",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:mirrordeer",
+      "name": "Ciervo Espejo",
+      "kind": "mount",
+      "group": "mounts",
+      "level": 20,
+      "origin_world": "Lunargenta — Bosque de los Reflejos",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:thunderstag",
+      "name": "Astado del Trueno",
+      "kind": "mount",
+      "group": "mounts",
+      "level": 29,
+      "origin_world": "Khar-Dûn — Estepas de Tormenta",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:abyssal_seahorse",
+      "name": "Hipocampo Abisal",
+      "kind": "mount",
+      "group": "mounts",
+      "level": 24,
+      "origin_world": "Nym’Raal — Océano Hundido",
+      "habitat": "aquatic",
+      "locomotion": "swim",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:clockwork_griffin",
+      "name": "Grifo de Bronce Astral",
+      "kind": "mount",
+      "group": "mounts",
+      "level": 35,
+      "origin_world": "Ordelia — Ciudad de los Engranajes",
+      "habitat": "aerial",
+      "locomotion": "flight",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:the_hollow_choir",
+      "name": "El Coro Hueco",
+      "kind": "hostile",
+      "group": "hostiles",
+      "level": 18,
+      "origin_world": "Vesper — Mundo del Eco",
+      "habitat": "spatial",
+      "locomotion": "cosmic",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:veil_stalker",
+      "name": "Acechante del Velo",
+      "kind": "hostile",
+      "group": "hostiles",
+      "level": 24,
+      "origin_world": "Nhal’Zur — Dominio Abisal",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:starved_oracle",
+      "name": "Oráculo Hambriento",
+      "kind": "hostile",
+      "group": "hostiles",
+      "level": 31,
+      "origin_world": "Xal’Thuun — Mar de las Estrellas Muertas",
+      "habitat": "spatial",
+      "locomotion": "cosmic",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:riftmaw",
+      "name": "Fauces de la Grieta",
+      "kind": "hostile",
+      "group": "hostiles",
+      "level": 27,
+      "origin_world": "Khar’Voth — Fractura Intermundos",
+      "habitat": "spatial",
+      "locomotion": "cosmic",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:ashen_colossus",
+      "name": "Coloso de Ceniza",
+      "kind": "hostile",
+      "group": "hostiles",
+      "level": 38,
+      "origin_world": "Pyrhoss — Mundo de Ceniza",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:moonless_matron",
+      "name": "Matriarca Sin Luna",
+      "kind": "hostile",
+      "group": "hostiles",
+      "level": 29,
+      "origin_world": "Umbrael — Jardín Nocturno",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:coral_wraith",
+      "name": "Espectro Coralino",
+      "kind": "hostile",
+      "group": "hostiles",
+      "level": 21,
+      "origin_world": "Nym’Raal — Océano Hundido",
+      "habitat": "aquatic",
+      "locomotion": "swim",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:iron_psalmist",
+      "name": "Salmista de Hierro",
+      "kind": "hostile",
+      "group": "hostiles",
+      "level": 33,
+      "origin_world": "Ordelia — Ciudad de los Engranajes",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:many_eyed_pilgrim",
+      "name": "Peregrino de los Mil Ojos",
+      "kind": "hostile",
+      "group": "hostiles",
+      "level": 42,
+      "origin_world": "Xal’Thuun — Mar de las Estrellas Muertas",
+      "habitat": "spatial",
+      "locomotion": "cosmic",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:worldscar_titan",
+      "name": "Titán de la Cicatriz",
+      "kind": "hostile",
+      "group": "hostiles",
+      "level": 55,
+      "origin_world": "Khar’Voth — Fractura Intermundos",
+      "habitat": "spatial",
+      "locomotion": "cosmic",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:jade_whisperfox",
+      "name": "Zorrito Susurrante de Jade",
+      "kind": "creature",
+      "group": "neutral_species",
+      "level": 4,
+      "origin_world": "Shenzhōu",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "pilot",
+      "paper_runtime": "pilot",
+      "visual_state": "texturing",
+      "client_renderer": "geckolib_pilot",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:glasswing_moth",
+      "name": "Polilla de Cristal Lunar",
+      "kind": "creature",
+      "group": "neutral_species",
+      "level": 2,
+      "origin_world": "Lunargenta",
+      "habitat": "aerial",
+      "locomotion": "flight",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:thunderburrower",
+      "name": "Topillo Tambor de Tormenta",
+      "kind": "creature",
+      "group": "neutral_species",
+      "level": 6,
+      "origin_world": "Khar-Dûn",
+      "habitat": "subterranean",
+      "locomotion": "burrow",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:coral_lantern_crab",
+      "name": "Cangrejo Farol de Coral",
+      "kind": "creature",
+      "group": "neutral_species",
+      "level": 5,
+      "origin_world": "Nym’Raal",
+      "habitat": "aquatic",
+      "locomotion": "swim",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:ember_marmot",
+      "name": "Marmota de Brasa Dormida",
+      "kind": "creature",
+      "group": "neutral_species",
+      "level": 7,
+      "origin_world": "Pyrhoss",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:starling_clockbird",
+      "name": "Estornino de Engranajes",
+      "kind": "creature",
+      "group": "small_creatures",
+      "level": 3,
+      "origin_world": "Ordelia",
+      "habitat": "aerial",
+      "locomotion": "flight",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:mistbell_salamander",
+      "name": "Salamandra Campana de Niebla",
+      "kind": "creature",
+      "group": "small_creatures",
+      "level": 4,
+      "origin_world": "Vesper",
+      "habitat": "amphibious",
+      "locomotion": "land_and_water",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:prism_pika",
+      "name": "Pika Prismático",
+      "kind": "creature",
+      "group": "small_creatures",
+      "level": 5,
+      "origin_world": "Aeralith",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:inkdrop_octlet",
+      "name": "Pulpo Tintero Menor",
+      "kind": "creature",
+      "group": "small_creatures",
+      "level": 6,
+      "origin_world": "Nym’Raal",
+      "habitat": "aquatic",
+      "locomotion": "swim",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:windtail_jerboa",
+      "name": "Jerbo Cola de Viento",
+      "kind": "creature",
+      "group": "small_creatures",
+      "level": 3,
+      "origin_world": "Elarion",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:onyx_drake_hatchling",
+      "name": "Cría de Dracónido Ónice",
+      "kind": "juvenile",
+      "group": "juveniles",
+      "level": 8,
+      "origin_world": "Vhar-Khaz",
+      "habitat": "aerial",
+      "locomotion": "flight",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:skyray_calf",
+      "name": "Cría de Skyray",
+      "kind": "juvenile",
+      "group": "juveniles",
+      "level": 5,
+      "origin_world": "Aeralith",
+      "habitat": "aerial",
+      "locomotion": "flight",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "modeling",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:mossback_sprout",
+      "name": "Brote de Mossback",
+      "kind": "juvenile",
+      "group": "juveniles",
+      "level": 4,
+      "origin_world": "Thal’Mora",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:moonmirror_fawn",
+      "name": "Cervatillo de Espejo",
+      "kind": "juvenile",
+      "group": "juveniles",
+      "level": 5,
+      "origin_world": "Lunargenta",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:abyssal_hippocamp_foal",
+      "name": "Potrillo de Hipocampo Abisal",
+      "kind": "juvenile",
+      "group": "juveniles",
+      "level": 6,
+      "origin_world": "Nym’Raal",
+      "habitat": "aquatic",
+      "locomotion": "swim",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:aurora_bison",
+      "name": "Bisonte de Aurora",
+      "kind": "creature",
+      "group": "extraordinary_animals",
+      "level": 16,
+      "origin_world": "Elarion",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:cloudback_tortoise",
+      "name": "Tortuga Nube-Isla",
+      "kind": "creature",
+      "group": "extraordinary_animals",
+      "level": 20,
+      "origin_world": "Aeralith",
+      "habitat": "aerial",
+      "locomotion": "flight",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:starwhale_calf",
+      "name": "Ballena Estelar Errante",
+      "kind": "creature",
+      "group": "extraordinary_animals",
+      "level": 28,
+      "origin_world": "Xal’Thuun",
+      "habitat": "spatial",
+      "locomotion": "cosmic",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:ironbloom_stag",
+      "name": "Ciervo Flor de Hierro",
+      "kind": "creature",
+      "group": "extraordinary_animals",
+      "level": 19,
+      "origin_world": "Ordelia",
+      "habitat": "terrestrial",
+      "locomotion": "ground",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    },
+    {
+      "id": "aetherium:riftback_whale",
+      "name": "Cetáceo de la Grieta",
+      "kind": "creature",
+      "group": "extraordinary_animals",
+      "level": 32,
+      "origin_world": "Khar’Voth",
+      "habitat": "spatial",
+      "locomotion": "cosmic",
+      "bestiary_state": "design",
+      "paper_runtime": "not_implemented",
+      "visual_state": "concept",
+      "client_renderer": "not_implemented",
+      "test_egg": {
+        "enabled": false,
+        "status": "catalog_only",
+        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+      }
+    }
+  ]
+}
