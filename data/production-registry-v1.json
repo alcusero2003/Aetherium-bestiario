@@ -23,8 +23,8 @@
       "origin_world": "Elarion — Reino Celestial",
       "bestiary_state": "pilot",
       "paper_runtime": "spawn_identity_pilot",
-      "visual_state": "modeling",
-      "client_renderer": "not_implemented"
+      "visual_state": "texturing",
+      "client_renderer": "species_gated_geckolib_horse_renderer_registered_pending_game_validation"
     },
     {
       "id": "aetherium:kirin_jade",
@@ -36,7 +36,7 @@
       "bestiary_state": "design",
       "paper_runtime": "not_implemented",
       "visual_state": "texturing",
-      "client_renderer": "prototype_assets_renderer_unverified"
+      "client_renderer": "prototype_assets_no_runtime_renderer_yet"
     },
     {
       "id": "aetherium:umbrafang",
@@ -46,7 +46,7 @@
       "level": 22,
       "origin_world": "Nhal’Zur — Dominio Abisal",
       "bestiary_state": "pilot",
-      "paper_runtime": "spawn_identity_pilot",
+      "paper_runtime": "spawn_identity_and_mount_controller_pilot",
       "visual_state": "integrating",
       "client_renderer": "species_gated_geckolib_wolf_renderer_registered"
     },
