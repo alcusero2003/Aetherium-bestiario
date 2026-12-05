@@ -73,18 +73,14 @@ public final class SolarynMountController implements Listener {
         event.setCancelled(true);
         register(horse);
         MountState state = states.get(horse.getUniqueId());
-        if (!isOwnerRiding(horse, player) || state.cooldown > 0 || !horse.isOnGround()
-                || state.stamina < COST) {
+        if (!canActivate(isOwnerRiding(horse, player), horse.isOnGround(),
+                state.cooldown, state.stamina)) {
             player.sendActionBar("§6Solaryn §8• §fPaso del Alba no disponible §7("
                     + Math.max(0, state.cooldown / 20) + "s · " + Math.round(state.stamina) + "%)");
             return;
         }
 
-        Vector forward = new Vector(-Math.sin(Math.toRadians(player.getLocation().getYaw())),
-                0.0, Math.cos(Math.toRadians(player.getLocation().getYaw())));
-        Vector velocity = horse.getVelocity();
-        Vector dash = forward.multiply(DASH_SPEED);
-        horse.setVelocity(new Vector(dash.getX(), Math.max(0.34, velocity.getY()), dash.getZ()));
+        horse.setVelocity(dashVelocity(player.getLocation().getYaw(), horse.getVelocity()));
         state.stamina -= COST;
         state.cooldown = COOLDOWN_TICKS;
         state.effectTicks = 18;
@@ -123,6 +119,18 @@ public final class SolarynMountController implements Listener {
                 state.stamina = Math.min(MAX_STAMINA, state.stamina + 0.35);
             }
         }
+    }
+
+    static boolean canActivate(boolean ownerRiding, boolean onGround, int cooldown, double stamina) {
+        return ownerRiding && onGround && cooldown <= 0
+                && Double.isFinite(stamina) && stamina >= COST;
+    }
+
+    static Vector dashVelocity(float yaw, Vector currentVelocity) {
+        double radians = Math.toRadians(yaw);
+        double x = -Math.sin(radians) * DASH_SPEED;
+        double z = Math.cos(radians) * DASH_SPEED;
+        return new Vector(x, Math.max(0.34, currentVelocity.getY()), z);
     }
 
     private boolean isOwnerRiding(Horse horse, Player player) {
