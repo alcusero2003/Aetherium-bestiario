@@ -344,6 +344,20 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         return "idle";
     }
 
+    private void broadcastUmbrafangAudio(Wolf wolf, String eventId) {
+        if (!umbrafang.isPilot(wolf) || !"umbrafang.howl".equals(eventId)) return;
+        byte[] uuidBytes = wolf.getUniqueId().toString().getBytes(StandardCharsets.UTF_8);
+        byte[] eventBytes = eventId.getBytes(StandardCharsets.UTF_8);
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        writeVarInt(bytes, uuidBytes.length);
+        bytes.writeBytes(uuidBytes);
+        writeVarInt(bytes, eventBytes.length);
+        bytes.writeBytes(eventBytes);
+        for (Player viewer : wolf.getTrackedBy()) {
+            if (viewer.isOnline()) viewer.sendPluginMessage(this, AUDIO_CHANNEL, bytes.toByteArray());
+        }
+    }
+
     private void broadcastUmbrafangBehavior(Wolf wolf, String state) {
         if (!wolf.isValid() || wolf.isDead()) return;
         for (Player viewer : wolf.getTrackedBy()) {
@@ -442,6 +456,17 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         writeVarInt(bytes, stateBytes.length);
         bytes.writeBytes(stateBytes);
         player.sendPluginMessage(this, BEHAVIOR_CHANNEL, bytes.toByteArray());
+    }
+
+    @EventHandler
+    public void onUmbrafangHowl(org.bukkit.event.player.PlayerSwapHandItemsEvent event) {
+        Player rider = event.getPlayer();
+        if (!(rider.getVehicle() instanceof Wolf wolf) || !umbrafang.isPilot(wolf)) return;
+        event.setCancelled(true);
+        if (umbrafangMounts.howl(wolf, rider)) {
+            broadcastUmbrafangAudio(wolf, "umbrafang.howl");
+            rider.sendMessage("§5Umbrafang §8» §fAullido del Eclipse.");
+        }
     }
 
     @EventHandler
