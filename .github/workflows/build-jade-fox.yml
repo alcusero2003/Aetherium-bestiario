@@ -11,6 +11,8 @@ on:
     branches: [main]
     paths:
       - "runtime/paper/**"
+      - "data/**"
+      - "tools/validate_production_registry.py"
       - ".github/workflows/build-jade-fox.yml"
   workflow_dispatch:
 jobs:
