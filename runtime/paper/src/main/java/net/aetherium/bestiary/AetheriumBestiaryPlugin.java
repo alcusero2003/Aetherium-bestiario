@@ -331,7 +331,12 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             sendEntityBehavior(event.getPlayer(), entity, behaviorState((Fox) entity));
             return;
         }
-        if (kirinJade.isPilot(entity)) {\n            sendEntitySpecies(event.getPlayer(), entity);\n            sendEntityBehavior(event.getPlayer(), entity, solarynBehaviorState((Horse) entity));\n            return;\n        }\n        if (solaryn.isPilot(entity)) {
+        if (kirinJade.isPilot(entity)) {
+            sendEntitySpecies(event.getPlayer(), entity);
+            sendEntityBehavior(event.getPlayer(), entity, solarynBehaviorState((Horse) entity));
+            return;
+        }
+        if (solaryn.isPilot(entity)) {
             sendEntitySpecies(event.getPlayer(), entity);
             sendEntityBehavior(event.getPlayer(), entity, solarynBehaviorState((Horse) entity));
             return;
@@ -401,7 +406,8 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
 
     private void sendEntitySpecies(Player player, org.bukkit.entity.Entity entity) {
         String speciesId = species.getSpeciesId(entity);
-        if (speciesId == null && solaryn.isPilot(entity)) speciesId = SolarynPilot.SPECIES_ID;\n        if (speciesId == null && kirinJade.isPilot(entity)) speciesId = KirinJadePilot.SPECIES_ID;
+        if (speciesId == null && solaryn.isPilot(entity)) speciesId = SolarynPilot.SPECIES_ID;
+        if (speciesId == null && kirinJade.isPilot(entity)) speciesId = KirinJadePilot.SPECIES_ID;
         if (speciesId == null && umbrafang.isPilot(entity)) speciesId = UmbrafangPilot.SPECIES_ID;
         if (speciesId == null || !player.isOnline() || !entity.isValid()) return;
         byte[] uuidBytes = entity.getUniqueId().toString().getBytes(StandardCharsets.UTF_8);
