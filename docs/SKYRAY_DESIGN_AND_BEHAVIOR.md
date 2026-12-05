@@ -47,3 +47,15 @@ Skyray debe leerse como una mantarraya aérea, no como un pez con alas pegadas. 
 - No añadir comando spawn ni controlador Paper hasta aprobar el diseño de movimiento y el contrato de red.
 - No marcar pilot/runtime/in_game_verified por la existencia de esta ficha.
 - La implementación futura requiere pruebas de energía, límites, colisiones, desconexión, late tracking, clientes Fabric y vanilla en Minecraft Java 1.21.4.
+
+
+## Adaptador visual cliente — 2026-12-05
+
+El primer adaptador Fabric del modelo usa entidades vanilla pacíficas como portadoras compatibles:
+- Adulto `aetherium:skyray`: `Allay` como entidad base de fallback vanilla.
+- Cría `aetherium:skyray_calf`: `Bat` como entidad base de fauna/compañía, nunca montura.
+- El cliente reemplaza la apariencia únicamente cuando Paper sincroniza el UUID con el species ID exacto; Allays y murciélagos normales conservan su renderer vanilla.
+- Paper deberá desactivar la IA autónoma de la entidad base y controlar movimiento, vuelo, colisiones, energía, dueño y persistencia. El fallback vanilla no debe atacar ni producir mecánicas exclusivas del mod.
+- Estados visuales previstos para el adulto: `idle_float`, `glide`, `flap_up`, `turn_left`, `turn_right`, `dive`, `land`, `alert`. La cría usa `juvenile_idle` y `juvenile_swim`.
+
+Este adaptador está en integración y sujeto a compilación CI. No equivale a un piloto Paper: aún no hay spawn, PDC, controlador de vuelo ni sincronización desde el servidor para Skyray. Si las pruebas revelan limitaciones de Allay/Bat como portadoras, se cambiará la entidad base antes de implementar el piloto, sin alterar los IDs de especie.
