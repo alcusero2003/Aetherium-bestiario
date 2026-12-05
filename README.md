@@ -78,7 +78,7 @@ Cada ficha guarda:
 
 El libro tendrá pestañas: **Monturas**, **Hostiles**, **Neutrales**, **Mundos**, **Descubrimientos** y **Leyendas**. Las fichas bloqueadas aparecen como siluetas con texto «Aún no has descubierto esta especie». El lore no se revela completo por matar una criatura: se recupera explorando, leyendo rastros y encontrando archivos del mundo.
 
-Los datos de descubrimiento se guardan por jugador en el servidor, sobreviven a reinicios y no pueden duplicarse mediante desconexión, intercambio o cambio de dimensión. El libro puede abrir una interfaz del mod cliente, pero el servidor valida todos los desbloqueos.
+Los datos de descubrimiento se guardan por jugador en el servidor, sobreviven a reinicios y no pueden duplicarse mediante desconexión, intercambio o cambio de dimensión. El libro abre una interfaz del mod cliente. Al abrirlo, Fabric solicita un snapshot individual a Paper; el servidor devuelve la observación y las evidencias persistidas para ese jugador. El servidor valida todos los desbloqueos.
 
 ## Mejoras de diseño para las 20 entidades
 
@@ -156,7 +156,7 @@ Se añadió una colección de 20 especies originales en `data/life-collection-v1
 - `docs/fabric-paper-runtime-bridge-v1.md`: contrato de protocolo, autoridad del servidor, sincronización del libro, HUD y etapas de implementación.
 - `docs/eonaris-expansion-ideas.md`: parentesco, calendario de vida, diario sonoro, rastros, santuarios, migraciones, museo y rescates.
 
-**Importante:** esta entrega amplía catálogo y contratos técnicos; no es todavía un plugin Paper ni un mod Fabric compilable. El siguiente hito de runtime es implementar el protocolo y completar una especie piloto de extremo a extremo.
+**Importante:** esta entrega amplía catálogo y contratos técnicos; no es todavía un plugin Paper ni un mod Fabric compilable. El protocolo de consulta individual de EÓNARIS y el primer lector Fabric ya están conectados en código. El siguiente hito es ampliar el snapshot a más especies/categorías y validar la comunicación real en Minecraft.
 
 
 ## Runtime y repositorios responsables
@@ -169,4 +169,4 @@ Se añadió una colección de 20 especies originales en `data/life-collection-v1
 
 ### Estado real del piloto
 
-El Zorrito Susurrante de Jade (`aetherium:jade_whisperfox`) es la primera integración vertical. El plugin Paper tiene spawn de prueba, conducta de descanso/alerta/olfateo/forrajeo, persistencia de descubrimientos y sincronización de estados. El mod cliente separado contiene el renderer GeckoLib y los recursos del piloto. La integración aún requiere pruebas reales dentro de Minecraft y multiplayer. El repositorio compañero `Aetherium-TEXTURAS-3D` ya genera cinco cues OGG originales de forma reproducible durante el build y los reproduce posicionalmente para clientes Fabric que siguen al zorrito; los clientes vanilla conservan el gameplay, pero no reciben esos efectos sonoros personalizados.
+El Zorrito Susurrante de Jade (`aetherium:jade_whisperfox`) es la primera integración vertical. El plugin Paper tiene spawn de prueba, conducta de descanso/alerta/olfateo/forrajeo, persistencia de descubrimientos y sincronización de estados. El mod cliente separado contiene el renderer GeckoLib y los recursos del piloto. La integración aún requiere pruebas reales dentro de Minecraft y multiplayer. El repositorio compañero `Aetherium-TEXTURAS-3D` genera cinco cues OGG originales durante el build y los reproduce posicionalmente para clientes Fabric que siguen al zorrito. El códice ahora solicita y muestra el progreso individual persistido por Paper. Los clientes vanilla conservan el gameplay, pero no reciben esos efectos sonoros personalizados. Falta validar todas estas funciones dentro de Minecraft y multiplayer.
