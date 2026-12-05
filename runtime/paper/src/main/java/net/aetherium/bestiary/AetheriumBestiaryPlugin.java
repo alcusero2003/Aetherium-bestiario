@@ -344,8 +344,11 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             return;
         }
         if (solaryn.isPilot(entity)) {
+            Horse horse = (Horse) entity;
             sendEntitySpecies(event.getPlayer(), entity);
-            sendEntityBehavior(event.getPlayer(), entity, solarynBehaviorState((Horse) entity));
+            String current = solarynMounts != null && "dawn_step".equals(solarynMounts.currentBehavior(horse))
+                    ? "dawn_step" : solarynBehaviorState(horse);
+            sendEntityBehavior(event.getPlayer(), entity, current);
             return;
         }
         if (umbrafang.isPilot(entity)) {
