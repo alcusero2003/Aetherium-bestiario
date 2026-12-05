@@ -26,3 +26,12 @@ El Bestiario es la fuente de identidad, lore y comportamiento de especies. El mo
 El registro de producción es `data/production-registry-v1.json` (40 especies únicas). El registro visual emparejado vive en el repositorio Aetherium-TEXTURAS-3D. La compilación del mod del 2026-12-05 pasó sus validadores de registro, UV, animaciones, empaquetado y subida de artefacto; eso no sustituye la validación visual dentro del juego.
 
 Plan técnico y estado visual detallado: [COORDINATED_PRODUCTION_STATUS_2026-12-05.md](https://github.com/alcusero2003/Aetherium-TEXTURAS-3D/blob/feature/fabric-visual-client-foundation/docs/COORDINATED_PRODUCTION_STATUS_2026-12-05.md).
+
+
+## Actualización: Kirin de Jade incorporado al pipeline (2026-12-05)
+
+- Paper: añadido `KirinJadePilot`, ID `aetherium:kirin_jade`, nivel 18, 160 HP y velocidad 0.33; spawn administrativo mediante `/eonariskirin spawn` y consulta `/eonariskirin info`. El ID se envía a clientes que empiezan a rastrear la montura.
+- Fabric: `KirinJadeModel` y `KirinJadeAnimatable` añadidos; la ruta compartida del renderer de caballo selecciona Solaryn o Kirin por UUID/species ID. Caballos normales conservan el renderer vanilla.
+- Animaciones conectadas: idle, walk, trot, look, snort, guard y rest. Los estados Paper alimentan walk/gallop/look; los estados más específicos quedan listos para ampliación de comportamiento.
+- Registro de producción actualizado: Kirin pasa a `pilot` en Paper y `integrating` en visual. No está verificado en juego; falta revisión Blockbench/UV y prueba Minecraft 1.21.4 con clientes Fabric y vanilla.
+- Validación automática del registro Bestiario aprobada. La compilación Paper falló inicialmente por escapes de salto de línea introducidos en el archivo principal; se corrigió el archivo y se inició un nuevo build para confirmar la corrección.
