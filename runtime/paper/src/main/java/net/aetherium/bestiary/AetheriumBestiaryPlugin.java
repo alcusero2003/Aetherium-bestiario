@@ -306,7 +306,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             Wolf wolf = (Wolf) entity;
             umbrafangMounts.register(wolf);
             sendEntitySpecies(event.getPlayer(), entity);
-            sendEntityBehavior(event.getPlayer(), entity, wolf.getPassengers().isEmpty() ? "idle" : "walk");
+            sendEntityBehavior(event.getPlayer(), entity, umbrafangMounts.currentBehavior(wolf));
         }
     }
 
