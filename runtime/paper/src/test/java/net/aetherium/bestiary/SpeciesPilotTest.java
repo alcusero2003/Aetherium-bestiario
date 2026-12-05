@@ -41,8 +41,8 @@ class SpeciesPilotTest {
     void foxBehaviorStateUsesServerPriority() {
         assertEquals("rest", AetheriumBestiaryPlugin.resolveBehaviorState(true, true, true));
         assertEquals("alert", AetheriumBestiaryPlugin.resolveBehaviorState(false, true, true));
-        assertEquals("sniff", AetheriumBestiaryPlugin.resolveBehaviorState(false, false, true));
-        assertEquals("idle", AetheriumBestiaryPlugin.resolveBehaviorState(false, false, false));
+        assertEquals("sniff", AetheriumBestiaryPlugin.resolveBehaviorState(false, false, true));\n        assertEquals("sniff", AetheriumBestiaryPlugin.resolveBehaviorState(false, false, true, true));
+        assertEquals("walk", AetheriumBestiaryPlugin.resolveBehaviorState(false, false, false, true));\n        assertEquals("idle", AetheriumBestiaryPlugin.resolveBehaviorState(false, false, false));
     }
 
     @Test
