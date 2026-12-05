@@ -25,7 +25,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listener {
     private static final String CHANNEL = "aetherium:codex_evidence";
     private static final String SPECIES_CHANNEL = "aetherium:entity_species";
-    private static final String BEHAVIOR_CHANNEL = "aetherium:entity_state";
+    private static final String BEHAVIOR_CHANNEL = "aetherium:entity_behavior";
     private final Map<UUID, BukkitTask> routines = new ConcurrentHashMap<>();
     private final Map<UUID, String> behaviorStates = new ConcurrentHashMap<>();
     private SpeciesPilot species;
