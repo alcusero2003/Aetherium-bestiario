@@ -120,8 +120,10 @@ public final class UmbrafangMountController implements Listener {
                 if (entry.getValue().riderId != null) inputs.remove(entry.getValue().riderId);
                 entry.getValue().riderId = null;
                 wolf.setAware(true);
-                wolf.setVelocity(wolf.getVelocity().multiply(new Vector(0.55, 1.0, 0.55)));
-                publishBehavior(wolf, entry.getValue(), "idle");
+                double autonomousSpeed = wolf.getVelocity().setY(0).lengthSquared();
+                String autonomousState = autonomousSpeed > 0.045 ? "gallop"
+                        : autonomousSpeed > 0.0025 ? "walk" : "idle";
+                publishBehavior(wolf, entry.getValue(), autonomousState);
                 continue;
             }
 
