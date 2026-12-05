@@ -26,7 +26,7 @@ El codec Fabric usa `PacketCodecs.STRING` para cada campo. El escritor Paper usa
 Los valores permitidos son `idle`, `walk`, `alert`, `rest` y `sniff`. Prioridad del servidor: descanso, alerta, olfateo, movimiento y reposo normal. El servidor emite cambios de estado a los jugadores que están siguiendo la entidad y envía el estado actual al comenzar el seguimiento.
 
 ## Eventos de audio
-Los IDs permitidos son `jade_whisperfox.breath`, `jade_whisperfox.sniff`, `jade_whisperfox.call`, `jade_whisperfox.forage` y `jade_whisperfox.alert`. Paper emite señales semánticas al comenzar una alerta y al recolectar una semilla; Fabric valida y conserva la señal por UUID. El receptor todavía no reproduce audio: `playback_enabled` permanece desactivado hasta que los cinco OGG originales estén presentes, licenciados y decodificados. Los sonidos vanilla actuales siguen siendo provisionales.
+Los IDs permitidos son `jade_whisperfox.breath`, `jade_whisperfox.sniff`, `jade_whisperfox.call`, `jade_whisperfox.forage` y `jade_whisperfox.alert`. Paper emite señales semánticas al comenzar una alerta y al recolectar una semilla; Fabric valida y conserva la señal por UUID durante un máximo de 100 ticks del mundo cliente para evitar cues obsoletos. La caché se limpia al descargar la entidad o salir del mundo. El receptor todavía no reproduce audio: `playback_enabled` permanece desactivado hasta que los cinco OGG originales estén presentes, licenciados y decodificados. Los sonidos vanilla actuales siguen siendo provisionales.
 
 ## Reglas de render
 - La sustitución se activa únicamente con UUID + ID de especie exacto.
