@@ -78,8 +78,7 @@ public final class BambooForaging {
             if (plugin instanceof AetheriumBestiaryPlugin bestiary) {
                 bestiary.broadcastAudioEvent(fox, "jade_whisperfox.forage");
             }
-            // Temporary vanilla cue. Replace only when the original AETHERIUM OGG is integrated.
-            world.playSound(seedLocation, org.bukkit.Sound.BLOCK_BAMBOO_HIT, 0.28f, 1.45f);
+            // The optional Fabric client plays the original positional OGG cue after receiving the event.
             return;
         }
 
