@@ -16,9 +16,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public final class JadeWhisperfoxAnimatable implements GeoReplacedEntity {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.jade_whisperfox.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.jade_whisperfox.walk");
-    private static final RawAnimation ALERT = RawAnimation.begin().thenPlay("animation.jade_whisperfox.alert");
+    private static final RawAnimation ALERT = RawAnimation.begin().thenPlayAndHold("animation.jade_whisperfox.alert");
     private static final RawAnimation SLEEP = RawAnimation.begin().thenLoop("animation.jade_whisperfox.sleep");
-    private static final RawAnimation SNIFF = RawAnimation.begin().thenPlay("animation.jade_whisperfox.sniff");
+    private static final RawAnimation SNIFF = RawAnimation.begin().thenPlayAndHold("animation.jade_whisperfox.sniff");
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
