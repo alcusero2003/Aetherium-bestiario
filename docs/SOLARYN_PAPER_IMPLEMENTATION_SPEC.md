@@ -47,3 +47,12 @@ Paper conserva la autoridad sobre species_id, dueño, vínculo, resistencia, mon
 8. Cliente Fabric y cliente vanilla simultáneos.
 
 **Implementado en el piloto:** comando `/eonarissolaryn spawn|info`, entidad caballo marcada con `aetherium:solaryn`, dueño, persistencia, silla y estadísticas iniciales. Paper envía identidad y estados semánticos de movimiento al cliente que rastrea la entidad: `idle`, `walk`, `gallop` y `look`; los cambios se publican solo al cambiar de estado y el ciclo se detiene al descargarse o morir la entidad. Fabric ya tiene controladores para `look` y `dawn_step`, además de los estados básicos.\n\n**Pendiente:** entidad/anatomía final en lugar del caballo vanilla, IA y ecología, domesticación por fruta solar, vínculo EÓNARIS, controles especiales, resistencia, activación autoritativa del Paso del Alba y validación real del renderer en juego. El cliente no puede activar por sí solo `dawn_step`; ese estado queda reservado para la futura habilidad validada por Paper.
+
+
+## Actualización de implementación — Paso del Alba (2026-12-05)
+
+El piloto ya ejecuta **Paso del Alba** desde Paper al pulsar **F** (intercambio de mano). La habilidad valida que el dueño esté montado, que Solaryn esté en el suelo, que el cooldown haya terminado y que haya al menos 28 puntos de energía. Consume 28/100, aplica un impulso direccional de 1.18 con elevación mínima de 0.34, establece 160 ticks de cooldown y regenera 0.35 por tick cuando el cooldown termina. Paper genera partículas y sonido, y publica el estado `dawn_step` a los clientes que rastrean la montura; Fabric reproduce el clip GeckoLib correspondiente. Los jugadores vanilla pueden activarla con F sin instalar el mod.
+
+Se aislaron las reglas de elegibilidad y el cálculo del impulso en funciones puras y se añadieron pruebas unitarias para propietario, suelo, cooldown, energía, dirección según yaw y velocidad vertical. Esto valida la lógica aislada, no sustituye la prueba dentro de Minecraft.
+
+**Pendiente:** reemplazar el caballo vanilla por la anatomía final, completar IA/ecología y domesticación por fruta solar, vínculo EÓNARIS, revisar equilibrio de energía/cooldown y validar con clientes Fabric y vanilla simultáneos en Minecraft 1.21.4.
