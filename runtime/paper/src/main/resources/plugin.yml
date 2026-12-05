@@ -14,7 +14,7 @@ commands:
     usage: /eonarissolaryn <spawn|info>
     permission: aetherium.bestiary.admin
   eonarisumbrafang:
-    description: Spawn or inspect the Umbrafang eclipse wolf pilot.
+    description: Spawn, ride, and inspect the Umbrafang eclipse wolf pilot.
     usage: /eonarisumbrafang <spawn|info>
     permission: aetherium.bestiary.admin
 permissions:
