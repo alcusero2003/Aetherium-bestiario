@@ -59,3 +59,22 @@ El primer adaptador Fabric del modelo usa entidades vanilla pacíficas como port
 - Estados visuales previstos para el adulto: `idle_float`, `glide`, `flap_up`, `turn_left`, `turn_right`, `dive`, `land`, `alert`. La cría usa `juvenile_idle` y `juvenile_swim`.
 
 Este adaptador está en integración y sujeto a compilación CI. No equivale a un piloto Paper: aún no hay spawn, PDC, controlador de vuelo ni sincronización desde el servidor para Skyray. Si las pruebas revelan limitaciones de Allay/Bat como portadoras, se cambiará la entidad base antes de implementar el piloto, sin alterar los IDs de especie.
+
+
+## Piloto de identidad Paper — 2026-12-05
+
+Se incorporó `SkyrayPilot` para las dos variantes:
+- Adulto: Allay portador, PDC `species_id=aetherium:skyray` y `skyray_version=1`.
+- Cría: Bat portador, PDC `species_id=aetherium:skyray_calf` y versión 1.
+- Ambos son persistentes, sin IA vanilla y sin gravedad autónoma; el cliente Fabric reemplaza su apariencia solo al recibir el ID exacto asociado al UUID.
+- Comando administrativo: `/eonarisskyray info`, `/eonarisskyray spawn [adult|calf] [jugador]`.
+- El comando es solo para pruebas de identidad y render. Todavía no habilita montar, volar ni invocar mediante huevo de Zoológico.
+
+### Límites expresos del piloto
+- Skyray adulto aún no es montura funcional: no hay controlador de vuelo, input de pasajero, energía, límites de altura, colisiones de vuelo ni persistencia de energía.
+- La cría es fauna/compañía y nunca se monta.
+- La sincronización de especie y estado inicial se envía al iniciar tracking; falta probar tracking tardío y reconexiones en servidor real.
+- El fallback Allay/Bat conserva el modelo vanilla para jugadores sin Fabric; no debe dependerse del mod para que la entidad exista.
+- El huevo del Zoológico sigue sin invocar: este comando es temporal y administrativo.
+
+El piloto de identidad queda registrado como `identity_pilot`, no como montura completa ni como entidad verificada en juego. La CI de Paper debe compilar y probar el JAR; la validación real exige Minecraft Java 1.21.4, clientes Fabric y vanilla, revisión de Blockbench y pruebas multijugador.
