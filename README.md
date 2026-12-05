@@ -170,3 +170,29 @@ Se añadió una colección de 20 especies originales en `data/life-collection-v1
 ### Estado real del piloto
 
 El Zorrito Susurrante de Jade (`aetherium:jade_whisperfox`) es la primera integración vertical. El plugin Paper tiene spawn de prueba, conducta de descanso/alerta/olfateo/forrajeo, persistencia de descubrimientos y sincronización de estados. El mod cliente separado contiene el renderer GeckoLib y los recursos del piloto. La integración aún requiere pruebas reales dentro de Minecraft y multiplayer. El repositorio compañero `Aetherium-TEXTURAS-3D` genera cinco cues OGG originales durante el build y los reproduce posicionalmente para clientes Fabric que siguen al zorrito. El códice ahora solicita y muestra el progreso individual persistido por Paper. Los clientes vanilla conservan el gameplay, pero no reciben esos efectos sonoros personalizados. Falta validar todas estas funciones dentro de Minecraft y multiplayer.
+
+## Producción coordinada Bestiario + Texturas 3D
+
+**Plan de producción vigente:** al comenzar la oleada de Solaryn, este repositorio y `Aetherium-TEXTURAS-3D` se desarrollarán juntos. El Bestiario no queda reducido a un listado de nombres ni espera a que el mod visual termine: ambos repositorios avanzan por entidad y por lote, con entregables sincronizados.
+
+### Responsabilidades de este repositorio
+
+- Mantener el catálogo maestro de especies y sus IDs estables.
+- Completar lore, origen, hábitat, ecología, relaciones entre especies, variantes y progresión de descubrimiento.
+- Implementar en Paper identidad, spawn, IA, atributos, combate, domesticación, drops y persistencia según el alcance de cada especie.
+- Ampliar EÓNARIS: fichas, evidencias, investigación, expediciones, atlas y progreso individual.
+- Definir y mantener el contrato de datos con el mod cliente, sin duplicar su implementación Fabric.
+
+### Entregables sincronizados con AETHERIUM-TEXTURAS-3D
+
+Para cada entidad de la oleada se enlazarán: `species_id`, ficha de Bestiario, estado de gameplay, geometría, atlas, animaciones, audio, renderer y estado de pruebas. Los IDs y contratos se acuerdan aquí y se consumen desde el mod cliente. Las criaturas ya avanzadas (incluido el Zorrito y el Kirin) se conservan y se completan; las nuevas se incorporan al mismo pipeline.
+
+### Orden y calidad
+
+1. Auditar y consolidar el estado real de todas las especies ya iniciadas.
+2. Completar los pilotos existentes sin borrar progreso.
+3. Abrir la oleada Solaryn y trabajar las entidades restantes por lotes coordinados.
+4. En cada lote, actualizar plugin/catálogo/EÓNARIS en este repositorio y modelos/texturas/animaciones/renderers en el mod cliente.
+5. Validar compatibilidad Paper 1.21.4 + Fabric 1.21.4, clientes con y sin mod, y sincronización multiplayer.
+
+No se considera una entidad terminada por aparecer en el JSON, tener lore o compilar su modelo. El estado de implementación y el de arte se registran por separado; `in_game_verified` exige pruebas reales en Minecraft. Esta planificación no declara implementadas las especies que aún son diseños.
