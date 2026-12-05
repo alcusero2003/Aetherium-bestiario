@@ -169,6 +169,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             updateBehaviorState(fox);
             long soundInterval = Math.max(80L, getConfig().getLong("pilot.ambient-sound-interval-ticks", 240L));
             if (ThreadLocalRandom.current().nextInt((int) Math.max(1L, soundInterval / interval)) == 0) {
+                broadcastAudioEvent(fox, "jade_whisperfox.call");
                 fox.getWorld().playSound(fox.getLocation(), org.bukkit.Sound.ENTITY_FOX_AMBIENT, 0.35f, 1.25f);
             }
         }, interval, interval);
@@ -241,9 +242,8 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         String next = behaviorState(fox);
         String previous = behaviorStates.put(uuid, next);
         if (next.equals(previous)) return;
-        if ("alert".equals(next) && !"alert".equals(previous)) {
-            broadcastAudioEvent(fox, "jade_whisperfox.alert");
-        }
+        String audioEvent = audioEventForBehaviorTransition(previous, next);
+        if (audioEvent != null) broadcastAudioEvent(fox, audioEvent);
         // Use Paper's authoritative tracker set instead of a guessed radius. This keeps
         // state packets aligned with the exact clients that currently have this fox spawned.
         for (Player viewer : fox.getTrackedBy()) {
@@ -273,6 +273,16 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                 || "jade_whisperfox.call".equals(eventId)
                 || "jade_whisperfox.forage".equals(eventId)
                 || "jade_whisperfox.alert".equals(eventId);
+    }
+
+    static String audioEventForBehaviorTransition(String previous, String next) {
+        if (next == null || next.equals(previous)) return null;
+        return switch (next) {
+            case "alert" -> "jade_whisperfox.alert";
+            case "sniff" -> "jade_whisperfox.sniff";
+            case "rest" -> "jade_whisperfox.breath";
+            default -> null;
+        };
     }
 
     private void sendEntityBehavior(Player player, org.bukkit.entity.Entity entity, String state) {
