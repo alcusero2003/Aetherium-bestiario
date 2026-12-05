@@ -71,7 +71,12 @@ public final class UmbrafangMountController implements Listener {
         wolf.setSitting(false);
         wolf.setAware(false);
         boolean added = wolf.addPassenger(rider);
-        if (added) behaviorSink.accept(wolf, "idle");
+        if (added) {
+            MountState state = mounts.get(wolf.getUniqueId());
+            state.riderId = rider.getUniqueId();
+            inputs.put(rider.getUniqueId(), snapshot(rider.getCurrentInput()));
+            behaviorSink.accept(wolf, "idle");
+        }
         return added;
     }
 
@@ -80,10 +85,7 @@ public final class UmbrafangMountController implements Listener {
         Player player = event.getPlayer();
         Entity vehicle = player.getVehicle();
         if (!(vehicle instanceof Wolf wolf) || !pilot.isPilot(wolf)) return;
-        Input input = event.getInput();
-        inputs.put(player.getUniqueId(), new RiderInput(
-                input.isForward(), input.isBackward(), input.isLeft(), input.isRight(),
-                input.isJump(), input.isSprint()));
+        inputs.put(player.getUniqueId(), snapshot(event.getInput()));
     }
 
     @EventHandler
@@ -101,6 +103,8 @@ public final class UmbrafangMountController implements Listener {
             Player rider = wolf.getPassengers().stream()
                     .filter(Player.class::isInstance).map(Player.class::cast).findFirst().orElse(null);
             if (rider == null || !rider.isOnline()) {
+                if (entry.getValue().riderId != null) inputs.remove(entry.getValue().riderId);
+                entry.getValue().riderId = null;
                 wolf.setAware(true);
                 wolf.setVelocity(wolf.getVelocity().multiply(new Vector(0.55, 1.0, 0.55)));
                 publishBehavior(wolf, entry.getValue(), "idle");
@@ -152,6 +156,11 @@ public final class UmbrafangMountController implements Listener {
         }
     }
 
+    private static RiderInput snapshot(Input input) {
+        return new RiderInput(input.isForward(), input.isBackward(), input.isLeft(), input.isRight(),
+                input.isJump(), input.isSprint());
+    }
+
     private void publishBehavior(Wolf wolf, MountState state, String next) {
         if (next.equals(state.behavior)) return;
         state.behavior = next;
@@ -190,6 +199,7 @@ public final class UmbrafangMountController implements Listener {
         double stamina = MAX_STAMINA;
         int jumpCooldown;
         boolean jumpWasDown;
+        UUID riderId;
         String behavior = "idle";
 
         MountState(Wolf wolf) {
