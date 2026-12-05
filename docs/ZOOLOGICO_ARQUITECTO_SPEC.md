@@ -37,5 +37,9 @@ El huevo no es un huevo vanilla ni un huevo de cría. Es una herramienta de invo
 ## Estado inicial
 El catálogo contiene 40 entradas distribuidas por hábitat. El Arquitecto puede obtener un huevo administrativo para cada entrada; el huevo identifica la especie y queda protegido contra drops, colocación y traslado a contenedores. Su invocación permanece deshabilitada (`spawn_enabled=false`) hasta que exista un adaptador Paper temporal y una política de limpieza segura. Así se puede preparar y clasificar cada huevo sin fingir que una entidad de diseño ya existe en runtime.
 
-## Integración pendiente
-El repositorio de Control Center no está disponible en la conexión GitHub actual, por lo que esta entrega añade el contrato de datos y la especificación del Zoológico al Bestiario. Para que aparezca y funcione dentro del menú `/arquitecto`, el módulo de Control GUI debe leer este catálogo, renderizar sus categorías y conectar las acciones de huevo a un endpoint Paper autorizado.
+## Integración con Control Center
+La primera integración está implementada en `yurizulag-pixel/Aetherium-Control-GUI`: `/arquitecto → Centro de operaciones → Zoológico` y `Entidades → Abrir Zoológico` muestran las categorías y permiten obtener huevos administrativos para las 40 especies. El huevo lleva PDC con ID de especie, versión y marca de prueba; no se puede soltar, colocar ni mover a contenedores.
+
+El workflow de Control GUI sincroniza el JSON canónico de este repositorio antes de compilar y vuelve a hacerlo cada seis horas. Las nuevas especies se incorporan al siguiente JAR sin editar manualmente el catálogo de Control GUI.
+
+**Pendiente de runtime:** el huevo todavía no invoca criaturas. Cada especie necesita un adaptador Paper temporal con limpieza segura. La navegación de monturas en `/aetherium` también está separada por hábitat, pero todavía necesita una API de propiedad/desbloqueos de `AetheriumLivingEntities` para listar monturas reales del jugador.
