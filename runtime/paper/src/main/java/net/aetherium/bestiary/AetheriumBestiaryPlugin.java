@@ -33,12 +33,14 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     private final Map<UUID, BukkitTask> routines = new ConcurrentHashMap<>();
     private final Map<UUID, String> behaviorStates = new ConcurrentHashMap<>();
     private SpeciesPilot species;
+    private SolarynPilot solaryn;
     private CodexDiscoveryStore discoveries;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
         species = new SpeciesPilot(this);
+        solaryn = new SolarynPilot(this);
         discoveries = new CodexDiscoveryStore(this);
         Bukkit.getPluginManager().registerEvents(this, this);
         Bukkit.getMessenger().registerOutgoingPluginChannel(this, CHANNEL);
@@ -81,6 +83,37 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                 return true;
             }
             sender.sendMessage("§eUso: /eonarisfox <spawn|info|reload>");
+            return true;
+        });
+        getCommand("eonarissolaryn").setExecutor((sender, command, label, args) -> {
+            if (!sender.hasPermission("aetherium.bestiary.admin")) {
+                sender.sendMessage("§cNo tienes permiso para administrar Solaryn.");
+                return true;
+            }
+            if (args.length == 0 || args[0].equalsIgnoreCase("info")) {
+                sender.sendMessage("§6EÓNARIS §8» §fSolaryn, Corcel del Alba");
+                sender.sendMessage("§7ID: §faetherium:solaryn");
+                sender.sendMessage("§7Estado: §eportador vanilla Paper de prueba; renderer Fabric pendiente.");
+                return true;
+            }
+            if (args[0].equalsIgnoreCase("spawn")) {
+                Player target = sender instanceof Player player ? player : null;
+                if (args.length > 1) target = Bukkit.getPlayerExact(args[1]);
+                if (target == null) {
+                    sender.sendMessage("§cUso: /eonarissolaryn spawn <jugador> (desde consola) o /eonarissolaryn spawn.");
+                    return true;
+                }
+                org.bukkit.entity.Horse horse = solaryn.spawn(target.getLocation().add(
+                        target.getLocation().getDirection().normalize().multiply(2)), target);
+                if (horse == null) {
+                    sender.sendMessage("§cNo se pudo crear Solaryn en esa ubicación.");
+                    return true;
+                }
+                sender.sendMessage("§aSolaryn creado como montura Paper de prueba. §7(UUID: " + horse.getUniqueId() + ")");
+                target.sendMessage("§6Has encontrado a Solaryn, Corcel del Alba.");
+                return true;
+            }
+            sender.sendMessage("§eUso: /eonarissolaryn <spawn|info>");
             return true;
         });
         // Reattach behavior routines to persisted pilot foxes after a server/plugin restart.
@@ -208,13 +241,17 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     @EventHandler
     public void onPlayerTrackEntity(PlayerTrackEntityEvent event) {
         org.bukkit.entity.Entity entity = event.getEntity();
-        if (!species.isPilot(entity)) return;
-        sendEntitySpecies(event.getPlayer(), entity);
-        sendEntityBehavior(event.getPlayer(), entity, behaviorState((Fox) entity));
+        if (species.isPilot(entity)) {
+            sendEntitySpecies(event.getPlayer(), entity);
+            sendEntityBehavior(event.getPlayer(), entity, behaviorState((Fox) entity));
+            return;
+        }
+        if (solaryn.isPilot(entity)) sendEntitySpecies(event.getPlayer(), entity);
     }
 
     private void sendEntitySpecies(Player player, org.bukkit.entity.Entity entity) {
         String speciesId = species.getSpeciesId(entity);
+        if (speciesId == null && solaryn.isPilot(entity)) speciesId = SolarynPilot.SPECIES_ID;
         if (speciesId == null || !player.isOnline() || !entity.isValid()) return;
         byte[] uuidBytes = entity.getUniqueId().toString().getBytes(StandardCharsets.UTF_8);
         byte[] speciesBytes = speciesId.getBytes(StandardCharsets.UTF_8);
