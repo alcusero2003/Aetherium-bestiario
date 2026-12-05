@@ -8,10 +8,10 @@
 ## Controles del piloto
 - Clic derecho: el propietario monta a Umbrafang.
 - WASD: dirección relativa al yaw del jinete.
-- Sprint: galope rápido con consumo de resistencia.
-- Espacio: salto/pounce con coste de resistencia y enfriamiento.
+- Sprint: galope rápido con consumo de resistencia; el action bar muestra el porcentaje de energía.
+- Espacio: salto/pounce con impulso hacia delante, coste de resistencia y enfriamiento.
 - Shift: desmontar.
-- F (intercambiar manos): aullido del Eclipse, solo mientras el propietario está montado.
+- F (intercambiar manos): aullido del Eclipse, solo mientras el propietario está montado; anima y reproduce audio posicional para los clientes que siguen a Umbrafang.
 
 ## Parámetros iniciales
 | Parámetro | Valor |
