@@ -1,0 +1,49 @@
+# Solaryn, Corcel del Alba — especificación de implementación Bestiario
+
+Estado: **piloto Paper de identidad/aparición compilado**. El piloto usa temporalmente un caballo vanilla domesticado, propietario persistente y silla; no equivale a la montura final ni al gameplay completo.
+
+## Identidad estable
+- ID: `aetherium:solaryn`
+- Nivel: 12
+- Mundo de origen: Elarion — Reino Celestial
+- Hábitat: praderas altas y santuarios solares
+- Rol: montura neutral de exploración y aceleración corta
+- Salud objetivo: 180
+- Movimiento objetivo: velocidad 0.34, salto 1.4, resistencia 120 (valores de diseño; calibrar con pruebas).
+
+## Ecología y aparición
+Solaryn vive en pequeños grupos cerca de santuarios solares y praderas altas. Actividad preferente durante el amanecer y con clima despejado. Evita regiones de ceniza. La población debe limitarse por mundo/bioma y región configurable; nunca realizar búsquedas globales por tick. El ejemplar dominante guía el grupo y las apariciones deben respetar presupuesto de entidades y distancia de jugadores.
+
+Su dieta es fruta solar y heno limpio. La recuperación de resistencia aumenta al descansar en praderas abiertas durante el amanecer. La variante de Mediodía se reserva para una fase posterior: crin marfil y mayor tolerancia al calor; no implementar como recolor simple si su anatomía/ornamentos requieren cambios.
+
+## Temperamento y vínculo
+Temperamento noble: no inicia agresión y rechaza a quien lo golpea. Para vincularlo, el jugador ofrece fruta solar durante el amanecer y completa una carrera de confianza sin golpearlo. El proceso debe ser validado en servidor, persistir por UUID y no duplicar recompensas al reconectar o cambiar de mundo.
+
+## Montura y controles
+- Montar solo después del vínculo; dueño guardado por UUID.
+- Movimiento terrestre con velocidad objetivo 0.34 y salto objetivo 1.4.
+- Resistencia máxima objetivo 120; el sprint consume resistencia y se recupera descansando/hábitat.
+- Sobrecarga: primero penalización de movimiento y luego negativa temporal a moverse; nunca expulsar al jinete de forma peligrosa.
+- Desmontar debe buscar una posición segura y libre; no colocar al jugador dentro de bloques, lava o vacío.
+- Caída: sin inmunidad universal. Aplicar reglas normales salvo una habilidad expresamente probada.
+- Paso del Alba: aceleración breve con estela cosmética, sin daño ni empuje a otras entidades. Cooldown y coste de resistencia autoritativos en Paper; Fabric solo representa animación/partículas.
+- Desconexión, muerte, chunk unload y reinicio deben conservar vínculo y estado de forma consistente.
+
+## EÓNARIS — evidencias
+Progresión individual: rumor → avistada → estudiada → comprendida → vinculada.
+Evidencias no letales: huellas doradas al amanecer, observación de conducta de manada, semillas dispersadas, hábitat de pradera y fragmento de lore. No revelar coordenadas exactas ni estadísticas no observadas. Vincularlo desbloquea sello de Elarion y arte cosmético de la ficha, no una ventaja de combate desbalanceada.
+
+## Contrato Paper → Fabric
+Paper conserva la autoridad sobre species_id, dueño, vínculo, resistencia, montura, cooldown, estado de movimiento y descubrimientos. El cliente Fabric recibe solo cambios significativos y presenta modelo, animación y efectos; nunca calcula velocidad, stamina ni éxito de domesticación. Clientes sin el mod deben poder montar y jugar con una representación vanilla funcional.
+
+## Pruebas obligatorias antes de activar
+1. Spawn por bioma/horario y límites de población.
+2. Domesticación válida/inválida, reconexión y prevención de duplicados.
+3. Montar, caminar, galopar, saltar, agotamiento y recuperación.
+4. Desmontar en terreno sólido, junto a paredes, agua y desniveles.
+5. Persistencia al descargar chunk, reiniciar servidor y cambiar dimensión.
+6. EÓNARIS con dos jugadores y progreso individual.
+7. 20–30 jugadores simulados/activos y medición de coste de IA.
+8. Cliente Fabric y cliente vanilla simultáneos.
+
+**Implementado en el piloto:** comando `/eonarissolaryn spawn|info`, entidad caballo marcada con `aetherium:solaryn`, dueño, persistencia, silla, estadísticas iniciales e identidad Paper → Fabric.\n\n**Pendiente:** entidad/anatomía final, IA y ecología, domesticación por fruta solar, vínculo EÓNARIS, controles especiales, resistencia, Paso del Alba, payload de comportamiento y validación real del renderer en juego.

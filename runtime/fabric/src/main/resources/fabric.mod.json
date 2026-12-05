@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "aetherium_bestiary",
+  "version": "${version}",
+  "name": "AETHERIUM Bestiario",
+  "description": "Modelos, animaciones y lector EÓNARIS para el bestiario AETHERIUM.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["net.aetherium.bestiary.client.AetheriumBestiaryClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*",
+    "geckolib": ">=4.8.4"
+  }
+}

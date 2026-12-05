@@ -1,7 +1,7 @@
 # AETHERIUM — Bestiario de los Mundos Colisionados
 
-**Repositorio de diseño de especies, monturas, criaturas hostiles, lore y registro de descubrimientos.**
-Objetivo inicial: Minecraft Java 1.21.4 · Paper + cliente Fabric oficial + resource pack AETHERIUM.
+**Repositorio del catálogo, lore, plugin Paper y registro de descubrimientos de EÓNARIS.**
+Objetivo: Minecraft Java 1.21.4 · Paper 1.21.4 / Java 21. El cliente Fabric visual se desarrolla y compila exclusivamente en `Aetherium-TEXTURAS-3D`.
 
 > «No todas las criaturas nacieron en este mundo. Algunas llegaron cuando los mundos chocaron. Otras estaban aquí antes de que existiera el cielo.»
 
@@ -78,7 +78,7 @@ Cada ficha guarda:
 
 El libro tendrá pestañas: **Monturas**, **Hostiles**, **Neutrales**, **Mundos**, **Descubrimientos** y **Leyendas**. Las fichas bloqueadas aparecen como siluetas con texto «Aún no has descubierto esta especie». El lore no se revela completo por matar una criatura: se recupera explorando, leyendo rastros y encontrando archivos del mundo.
 
-Los datos de descubrimiento se guardan por jugador en el servidor, sobreviven a reinicios y no pueden duplicarse mediante desconexión, intercambio o cambio de dimensión. El libro puede abrir una interfaz del mod cliente, pero el servidor valida todos los desbloqueos.
+Los datos de descubrimiento se guardan por jugador en el servidor, sobreviven a reinicios y no pueden duplicarse mediante desconexión, intercambio o cambio de dimensión. El libro abre una interfaz del mod cliente. Al abrirlo, Fabric solicita un snapshot individual a Paper; el servidor devuelve la observación y las evidencias persistidas para ese jugador. El servidor valida todos los desbloqueos.
 
 ## Mejoras de diseño para las 20 entidades
 
@@ -112,7 +112,7 @@ La colisión no fusionó los mundos de forma limpia. Sus fronteras dejaron cicat
 
 ## Estado
 
-**Fase actual: diseño de catálogo y lore.** Las 20 especies siguientes son la primera colección de diseño. No están todavía implementadas como entidades jugables ni sus barras/HUD/libro están conectados al servidor.
+**Fase actual: piloto de runtime + expansión del catálogo.** El Zorrito Susurrante de Jade es la primera especie conectada de extremo a extremo en código. Las otras 20 especies siguen siendo diseño/lore; no están todavía implementadas como entidades jugables.
 
 
 ## El libro único: EÓNARIS
@@ -140,7 +140,7 @@ Documentos:
 Texto de apertura:
 > «No busques aquí una lista de monstruos. Busca los nombres de aquello que sobrevivió al fin de su mundo. Cada huella es una historia. Cada colmillo, una guerra. Cada criatura recuerda un cielo que quizá ya no exista.»
 
-**Estado:** diseño funcional documentado; todavía no conectado al plugin Paper ni a la interfaz Fabric.
+**Estado:** el piloto ya registra descubrimientos por jugador en Paper y el lector Fabric consulta la observación y las evidencias del Zorrito Susurrante de Jade. La conexión de datos del códice está implementada para esta especie; el catálogo completo y las demás pestañas siguen pendientes.
 
 
 ## Nueva colección: la vida de AETHERIUM
@@ -156,4 +156,52 @@ Se añadió una colección de 20 especies originales en `data/life-collection-v1
 - `docs/fabric-paper-runtime-bridge-v1.md`: contrato de protocolo, autoridad del servidor, sincronización del libro, HUD y etapas de implementación.
 - `docs/eonaris-expansion-ideas.md`: parentesco, calendario de vida, diario sonoro, rastros, santuarios, migraciones, museo y rescates.
 
-**Importante:** esta entrega amplía catálogo y contratos técnicos; no es todavía un plugin Paper ni un mod Fabric compilable. El siguiente hito de runtime es implementar el protocolo y completar una especie piloto de extremo a extremo.
+**Importante:** esta entrega amplía catálogo y contratos técnicos; no es todavía un plugin Paper ni un mod Fabric compilable. El protocolo de consulta individual de EÓNARIS y el primer lector Fabric ya están conectados en código. El siguiente hito es ampliar el snapshot a más especies/categorías y validar la comunicación real en Minecraft.
+
+
+## Runtime y repositorios responsables
+
+- **Este repositorio (Aetherium-bestiario):** plugin Paper. Controla identidad de especie, IA, conducta, atributos, drops, persistencia y evidencias de EÓNARIS.
+- **Aetherium-TEXTURAS-3D:** único mod cliente Fabric oficial. Controla GeckoLib, geometría, texturas, animaciones y efectos visuales.
+- El cliente Fabric es opcional. El servidor Paper no exige instalarlo y mantiene la autoridad del gameplay.
+- El antiguo módulo `runtime/fabric` queda archivado como prototipo histórico; no es una segunda distribución ni debe publicarse. El contrato vigente está en `docs/PAPER_FABRIC_CONTRACT.md`.
+- La compilación y el artefacto Fabric se generan desde el repositorio Aetherium-TEXTURAS-3D; aquí las Actions deben validar el plugin Paper y el catálogo.
+
+### Estado real del piloto
+
+El Zorrito Susurrante de Jade (`aetherium:jade_whisperfox`) es la primera integración vertical. El plugin Paper tiene spawn de prueba, conducta de descanso/alerta/olfateo/forrajeo, persistencia de descubrimientos y sincronización de estados. El mod cliente separado contiene el renderer GeckoLib y los recursos del piloto. La integración aún requiere pruebas reales dentro de Minecraft y multiplayer. El repositorio compañero `Aetherium-TEXTURAS-3D` genera cinco cues OGG originales durante el build y los reproduce posicionalmente para clientes Fabric que siguen al zorrito. El códice ahora solicita y muestra el progreso individual persistido por Paper. Los clientes vanilla conservan el gameplay, pero no reciben esos efectos sonoros personalizados. Falta validar todas estas funciones dentro de Minecraft y multiplayer.
+
+## Producción coordinada Bestiario + Texturas 3D
+
+**Plan de producción vigente:** al comenzar la oleada de Solaryn, este repositorio y `Aetherium-TEXTURAS-3D` se desarrollarán juntos. El Bestiario no queda reducido a un listado de nombres ni espera a que el mod visual termine: ambos repositorios avanzan por entidad y por lote, con entregables sincronizados.
+
+### Responsabilidades de este repositorio
+
+- Mantener el catálogo maestro de especies y sus IDs estables.
+- Completar lore, origen, hábitat, ecología, relaciones entre especies, variantes y progresión de descubrimiento.
+- Implementar en Paper identidad, spawn, IA, atributos, combate, domesticación, drops y persistencia según el alcance de cada especie.
+- Ampliar EÓNARIS: fichas, evidencias, investigación, expediciones, atlas y progreso individual.
+- Definir y mantener el contrato de datos con el mod cliente, sin duplicar su implementación Fabric.
+
+### Entregables sincronizados con AETHERIUM-TEXTURAS-3D
+
+Para cada entidad de la oleada se enlazarán: `species_id`, ficha de Bestiario, estado de gameplay, geometría, atlas, animaciones, audio, renderer y estado de pruebas. Los IDs y contratos se acuerdan aquí y se consumen desde el mod cliente. Las criaturas ya avanzadas (incluido el Zorrito y el Kirin) se conservan y se completan; las nuevas se incorporan al mismo pipeline.
+
+### Orden y calidad
+
+1. Auditar y consolidar el estado real de todas las especies ya iniciadas.
+2. Completar los pilotos existentes sin borrar progreso.
+3. Abrir la oleada Solaryn y trabajar las entidades restantes por lotes coordinados.
+4. En cada lote, actualizar plugin/catálogo/EÓNARIS en este repositorio y modelos/texturas/animaciones/renderers en el mod cliente.
+5. Validar compatibilidad Paper 1.21.4 + Fabric 1.21.4, clientes con y sin mod, y sincronización multiplayer.
+
+No se considera una entidad terminada por aparecer en el JSON, tener lore o compilar su modelo. El estado de implementación y el de arte se registran por separado; `in_game_verified` exige pruebas reales en Minecraft. Esta planificación no declara implementadas las especies que aún son diseños.
+
+
+## Registro maestro de producción
+
+`data/production-registry-v1.json` reúne las **40 especies únicas** procedentes del catálogo de monturas/hostiles y de la colección de vida. Es el índice de seguimiento entre definición Bestiario, estado runtime Paper y estado visual del mod. El Zorrito conserva su condición de piloto Paper; el Kirin conserva su avance de modelado/textura; Solaryn abre la siguiente incorporación de montura. Los estados de diseño no equivalen a entidades jugables.
+
+### Validar el registro coordinado
+
+Desde la raíz del repositorio, ejecutar `python tools/validate_production_registry.py`. El validador compara los IDs, nombres y grupos del registro con `data/species-v1.json` y `data/life-collection-v1.json`, y detecta especies ausentes, extra o duplicadas. La integración de este comando como paso obligatorio de GitHub Actions queda pendiente de incorporarlo al workflow existente.
