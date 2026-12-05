@@ -38,7 +38,7 @@ No implementar vuelo, teletransporte, daño extra ni inmunidades hasta balancear
 ## Estado coordinado
 - Bestiario: ficha de producción y lore; Paper runtime aún no implementado.
 - Mod Texturas 3D: blockout de 27 huesos y 30 cubos, seis clips (idle, walk, gallop, look, howl, pounce), atlas procedural 128×128 en preparación de empaquetado.
-- Renderer Fabric: no registrado.
+- Renderer Fabric: registrado sobre `WolfEntity`, activado solo para UUIDs con identidad Paper `aetherium:umbrafang`; lobos vanilla conservan su renderer vanilla. Paper todavía no envía esa identidad.
 - EÓNARIS: campos de evidencias previstos (huellas nocturnas, aullido, refugio, alimentación y vínculo), no conectados a runtime.
 - Estado de producción: `texturing`; no equivale a entidad jugable ni a validación en Minecraft.
 
