@@ -8,7 +8,8 @@
 ## Controles del piloto
 - Clic derecho: el propietario monta a Umbrafang.
 - WASD: dirección relativa al yaw del jinete.
-- Sprint: galope rápido con consumo de resistencia; el action bar muestra el porcentaje de energía.
+- Sprint: galope rápido con consumo de resistencia; el action bar muestra la energía restante.
+- La resistencia se regenera al no esprintar y se guarda en PDC para sobrevivir reinicios.
 - Espacio: salto/pounce con impulso hacia delante, coste de resistencia y enfriamiento.
 - Shift: desmontar.
 - F (intercambiar manos): aullido del Eclipse, solo mientras el propietario está montado; anima y reproduce audio posicional para los clientes que siguen a Umbrafang.
@@ -38,5 +39,5 @@ Los valores son el primer balance de implementación y deben ajustarse después 
 ## Pendiente de validación
 - Prueba manual en Paper 1.21.4 con Fabric 1.21.4: montar, girar, sprint, saltar, desmontar y aullar.
 - Comprobar el comportamiento al cruzar chunks, dimensiones, desconectar y reconectar.
-- Ajustar la IA de Umbrafang cuando está desmontado y añadir progresión persistente de resistencia.
+- Ampliar la IA de Umbrafang más allá del seguimiento/defensa vanilla y equilibrar la resistencia tras pruebas de juego.
 - Revisar audio espacial y mezcla dentro del juego.
