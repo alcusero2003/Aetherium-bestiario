@@ -18,6 +18,17 @@ class SpeciesPilotTest {
         assertEquals("Zorrito Susurrante de Jade", SpeciesPilot.DISPLAY_NAME);
     }
 
+
+    @Test
+    void solarynPilotIdentityAndMountStatsAreStable() {
+        assertEquals("aetherium:solaryn", SolarynPilot.SPECIES_ID);
+        assertTrue(SolarynPilot.SPECIES_ID.matches("[a-z0-9_.-]+:[a-z0-9_./-]+"));
+        assertEquals("Solaryn, Corcel del Alba", SolarynPilot.DISPLAY_NAME);
+        assertEquals(12, SolarynPilot.LEVEL);
+        assertEquals(180.0, SolarynPilot.MAX_HEALTH);
+        assertEquals(0.34, SolarynPilot.MOVEMENT_SPEED);
+    }
+
     @Test
     void forageCooldownWorksWhenWorldTimeStartsAtZero() {
         assertFalse(BambooForaging.isCooldownActive(0L, 0L, 1_200L));
