@@ -5,6 +5,7 @@ import io.papermc.paper.event.player.PlayerTrackEntityEvent;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Fox;
+import org.bukkit.entity.Horse;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -32,6 +33,8 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     private static final String CODEX_DATA_CHANNEL = "aetherium:codex_data";
     private final Map<UUID, BukkitTask> routines = new ConcurrentHashMap<>();
     private final Map<UUID, String> behaviorStates = new ConcurrentHashMap<>();
+    private final Map<UUID, BukkitTask> solarynRoutines = new ConcurrentHashMap<>();
+    private final Map<UUID, String> solarynBehaviorStates = new ConcurrentHashMap<>();
     private SpeciesPilot species;
     private SolarynPilot solaryn;
     private CodexDiscoveryStore discoveries;
@@ -111,6 +114,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                 }
                 sender.sendMessage("§aSolaryn creado como montura Paper de prueba. §7(UUID: " + horse.getUniqueId() + ")");
                 target.sendMessage("§6Has encontrado a Solaryn, Corcel del Alba.");
+                startSolarynRoutine(horse);
                 return true;
             }
             sender.sendMessage("§eUso: /eonarissolaryn <spawn|info>");
@@ -122,6 +126,8 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             for (org.bukkit.entity.Entity entity : world.getEntities()) {
                 if (entity instanceof Fox fox && species.isPilot(fox)) {
                     startRoutine(fox);
+                } else if (entity instanceof Horse horse && solaryn.isPilot(horse)) {
+                    startSolarynRoutine(horse);
                 }
             }
         }
@@ -133,6 +139,9 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         routines.values().forEach(BukkitTask::cancel);
         routines.clear();
         behaviorStates.clear();
+        solarynRoutines.values().forEach(BukkitTask::cancel);
+        solarynRoutines.clear();
+        solarynBehaviorStates.clear();
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, CHANNEL);
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, SPECIES_CHANNEL);
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, BEHAVIOR_CHANNEL);
@@ -246,7 +255,44 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             sendEntityBehavior(event.getPlayer(), entity, behaviorState((Fox) entity));
             return;
         }
-        if (solaryn.isPilot(entity)) sendEntitySpecies(event.getPlayer(), entity);
+        if (solaryn.isPilot(entity)) {
+            sendEntitySpecies(event.getPlayer(), entity);
+            sendEntityBehavior(event.getPlayer(), entity, solarynBehaviorState((Horse) entity));
+        }
+    }
+
+    /**
+     * Solaryn behavior is resolved by Paper and sent only to clients tracking the mount.
+     * The visual client never decides mount mechanics or activation conditions.
+     */
+    private void startSolarynRoutine(Horse horse) {
+        UUID uuid = horse.getUniqueId();
+        if (solarynRoutines.containsKey(uuid)) return;
+        BukkitTask task = Bukkit.getScheduler().runTaskTimer(this, () -> {
+            if (!horse.isValid() || horse.isDead()) {
+                BukkitTask old = solarynRoutines.remove(uuid);
+                if (old != null) old.cancel();
+                solarynBehaviorStates.remove(uuid);
+                return;
+            }
+            String next = solarynBehaviorState(horse);
+            String previous = solarynBehaviorStates.put(uuid, next);
+            if (next.equals(previous)) return;
+            for (Player viewer : horse.getTrackedBy()) {
+                sendEntityBehavior(viewer, horse, next);
+            }
+        }, 1L, 10L);
+        solarynRoutines.put(uuid, task);
+    }
+
+    private String solarynBehaviorState(Horse horse) {
+        if (!horse.isOnGround()) return "gallop";
+        double horizontalSpeedSquared = horse.getVelocity().setY(0).lengthSquared();
+        if (horizontalSpeedSquared > 0.045) return "gallop";
+        if (horizontalSpeedSquared > 0.0025) return "walk";
+        if (horse.getPassengers().isEmpty()
+                && !horse.getWorld().getNearbyPlayers(horse.getLocation(), 5.0).isEmpty()) return "look";
+        return "idle";
     }
 
     private void sendEntitySpecies(Player player, org.bukkit.entity.Entity entity) {
