@@ -53,6 +53,11 @@ public final class SolarynMountController implements Listener {
         states.clear();
     }
 
+    public String currentBehavior(Horse horse) {
+        MountState state = states.get(horse.getUniqueId());
+        return state == null ? "idle" : state.behavior;
+    }
+
     public void register(Horse horse) {
         if (!pilot.isPilot(horse)) return;
         double saved = horse.getPersistentDataContainer().getOrDefault(
