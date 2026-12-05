@@ -40,6 +40,36 @@ class SpeciesPilotTest {
     }
 
     @Test
+    void umbrafangMountHasBalancedMovementAndStaminaValues() {
+        assertEquals(100.0, UmbrafangMountController.MAX_STAMINA);
+        assertTrue(UmbrafangMountController.SPRINT_SPEED > UmbrafangMountController.WALK_SPEED);
+        assertTrue(UmbrafangMountController.WALK_SPEED > UmbrafangMountController.BACKWARD_SPEED);
+        assertTrue(UmbrafangMountController.JUMP_STAMINA_COST > 0.0);
+        assertTrue(UmbrafangMountController.JUMP_COOLDOWN_TICKS > 0);
+    }
+
+    @Test
+    void umbrafangForwardInputFollowsRiderYaw() {
+        var forwardSouth = UmbrafangMountController.movementDirection(0.0f,
+                new UmbrafangMountController.RiderInput(true, false, false, false, false, false));
+        assertEquals(0.0, forwardSouth.getX(), 1.0E-9);
+        assertEquals(1.0, forwardSouth.getZ(), 1.0E-9);
+
+        var forwardWest = UmbrafangMountController.movementDirection(90.0f,
+                new UmbrafangMountController.RiderInput(true, false, false, false, false, false));
+        assertEquals(-1.0, forwardWest.getX(), 1.0E-9);
+        assertEquals(0.0, forwardWest.getZ(), 1.0E-9);
+    }
+
+    @Test
+    void umbrafangDiagonalInputCombinesForwardAndStrafe() {
+        var diagonal = UmbrafangMountController.movementDirection(0.0f,
+                new UmbrafangMountController.RiderInput(true, false, false, true, false, false));
+        assertEquals(-1.0, diagonal.getX(), 1.0E-9);
+        assertEquals(1.0, diagonal.getZ(), 1.0E-9);
+    }
+
+    @Test
     void forageCooldownWorksWhenWorldTimeStartsAtZero() {
         assertFalse(BambooForaging.isCooldownActive(0L, 0L, 1_200L));
         assertTrue(BambooForaging.isCooldownActive(40L, 1L, 1_200L));
