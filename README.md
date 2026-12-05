@@ -112,7 +112,7 @@ La colisión no fusionó los mundos de forma limpia. Sus fronteras dejaron cicat
 
 ## Estado
 
-**Fase actual: diseño de catálogo y lore.** Las 20 especies siguientes son la primera colección de diseño. No están todavía implementadas como entidades jugables ni sus barras/HUD/libro están conectados al servidor.
+**Fase actual: piloto de runtime + expansión del catálogo.** El Zorrito Susurrante de Jade es la primera especie conectada de extremo a extremo en código. Las otras 20 especies siguen siendo diseño/lore; no están todavía implementadas como entidades jugables.
 
 
 ## El libro único: EÓNARIS
@@ -140,7 +140,7 @@ Documentos:
 Texto de apertura:
 > «No busques aquí una lista de monstruos. Busca los nombres de aquello que sobrevivió al fin de su mundo. Cada huella es una historia. Cada colmillo, una guerra. Cada criatura recuerda un cielo que quizá ya no exista.»
 
-**Estado:** diseño funcional documentado; todavía no conectado al plugin Paper ni a la interfaz Fabric.
+**Estado:** el piloto ya registra descubrimientos por jugador en Paper y el lector Fabric consulta la observación y las evidencias del Zorrito Susurrante de Jade. La conexión de datos del códice está implementada para esta especie; el catálogo completo y las demás pestañas siguen pendientes.
 
 
 ## Nueva colección: la vida de AETHERIUM
