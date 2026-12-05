@@ -76,7 +76,9 @@ public final class UmbrafangMountController implements Listener {
         if (added) {
             MountState state = mounts.get(wolf.getUniqueId());
             state.riderId = rider.getUniqueId();
-            inputs.put(rider.getUniqueId(), snapshot(rider.getCurrentInput()));
+            RiderInput currentInput = snapshot(rider.getCurrentInput());
+            state.jumpWasDown = currentInput.jump;
+            inputs.put(rider.getUniqueId(), currentInput);
             behaviorSink.accept(wolf, "idle");
         }
         return added;
