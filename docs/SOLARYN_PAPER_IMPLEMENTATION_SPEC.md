@@ -56,3 +56,8 @@ El piloto ya ejecuta **Paso del Alba** desde Paper al pulsar **F** (intercambio 
 Se aislaron las reglas de elegibilidad y el cálculo del impulso en funciones puras y se añadieron pruebas unitarias para propietario, suelo, cooldown, energía, dirección según yaw y velocidad vertical. Esto valida la lógica aislada, no sustituye la prueba dentro de Minecraft.
 
 **Pendiente:** reemplazar el caballo vanilla por la anatomía final, completar IA/ecología y domesticación por fruta solar, vínculo EÓNARIS, revisar equilibrio de energía/cooldown y validar con clientes Fabric y vanilla simultáneos en Minecraft 1.21.4.
+
+
+### Hardening adicional del Paso del Alba
+- El coste de energía se persiste inmediatamente al activar la habilidad, además del guardado periódico, para evitar recuperar energía gastada tras un cierre inesperado.
+- Los jugadores que empiezan a rastrear a Solaryn durante la ventana de efecto reciben el estado `dawn_step` actual en vez de un estado de movimiento genérico; la animación se sincroniza también para observadores que llegan tarde.
