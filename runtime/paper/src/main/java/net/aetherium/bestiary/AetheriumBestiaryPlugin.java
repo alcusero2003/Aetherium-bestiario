@@ -5,6 +5,8 @@ import io.papermc.paper.event.player.PlayerTrackEntityEvent;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Fox;
+import org.bukkit.entity.Allay;
+import org.bukkit.entity.Bat;
 import org.bukkit.entity.Horse;
 import org.bukkit.entity.Wolf;
 import org.bukkit.entity.Player;
@@ -41,6 +43,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     private KirinJadePilot kirinJade;
     private UmbrafangPilot umbrafang;
     private UmbrafangMountController umbrafangMounts;
+    private SkyrayPilot skyray;
     private SolarynMountController solarynMounts;
     private CodexDiscoveryStore discoveries;
 
@@ -51,6 +54,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         solaryn = new SolarynPilot(this);
         kirinJade = new KirinJadePilot(this);
         umbrafang = new UmbrafangPilot(this);
+        skyray = new SkyrayPilot(this);
         solarynMounts = new SolarynMountController(this, solaryn, this::broadcastSolarynBehavior);
         Bukkit.getPluginManager().registerEvents(solarynMounts, this);
         solarynMounts.start();
@@ -95,6 +99,49 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                 return true;
             }
             sender.sendMessage("§eUso: /eonarisumbrafang <spawn|info>");
+            return true;
+        });
+        getCommand("eonarisskyray").setExecutor((sender, command, label, args) -> {
+            if (!sender.hasPermission("aetherium.bestiary.admin")) {
+                sender.sendMessage("§cNo tienes permiso para administrar Skyray.");
+                return true;
+            }
+            if (args.length == 0 || args[0].equalsIgnoreCase("info")) {
+                sender.sendMessage("§bEÓNARIS §8» §fSkyray, Mantarraya Celeste");
+                sender.sendMessage("§7Adulto: §faetherium:skyray §8• §7Cría: §faetherium:skyray_calf");
+                sender.sendMessage("§7Estado: §eidentidad Paper de prueba; vuelo y montura aún desactivados.");
+                return true;
+            }
+            if (args[0].equalsIgnoreCase("spawn")) {
+                String kind = "adult";
+                Player target = sender instanceof Player player ? player : null;
+                if (args.length > 1) {
+                    if (args[1].equalsIgnoreCase("adult") || args[1].equalsIgnoreCase("calf")) {
+                        kind = args[1].toLowerCase(java.util.Locale.ROOT);
+                        if (args.length > 2) target = Bukkit.getPlayerExact(args[2]);
+                    } else {
+                        target = Bukkit.getPlayerExact(args[1]);
+                    }
+                }
+                if (target == null) {
+                    sender.sendMessage("§cUso: /eonarisskyray spawn [adult|calf] [jugador].");
+                    return true;
+                }
+                Location spawn = target.getLocation().add(target.getLocation().getDirection().normalize().multiply(2)).add(0, 2, 0);
+                org.bukkit.entity.Entity created = "calf".equals(kind)
+                        ? skyray.spawnCalf(spawn) : skyray.spawnAdult(spawn);
+                if (created == null) {
+                    sender.sendMessage("§cNo se pudo crear Skyray en esa ubicación.");
+                    return true;
+                }
+                String speciesId = skyray.getSpeciesId(created);
+                sender.sendMessage("§aEntidad de prueba creada: §f" + speciesId
+                        + " §7(UUID: " + created.getUniqueId() + ")");
+                target.sendMessage("§bHas encontrado " + ("calf".equals(kind) ? "una Cría de Skyray." : "a Skyray, Mantarraya Celeste."));
+                sender.sendMessage("§7Prueba de identidad únicamente: no se puede montar ni volar todavía.");
+                return true;
+            }
+            sender.sendMessage("§eUso: /eonarisskyray <spawn|info>");
             return true;
         });
         getCommand("eonarisfox").setExecutor((sender, command, label, args) -> {
@@ -351,6 +398,12 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             sendEntityBehavior(event.getPlayer(), entity, current);
             return;
         }
+        if (skyray != null && skyray.isPilot(entity)) {
+            sendEntitySpecies(event.getPlayer(), entity);
+            sendEntityBehavior(event.getPlayer(), entity,
+                    skyray.isAdult(entity) ? "idle_float" : "juvenile_idle");
+            return;
+        }
         if (umbrafang.isPilot(entity)) {
             Wolf wolf = (Wolf) entity;
             umbrafangMounts.register(wolf);
@@ -428,6 +481,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         if (speciesId == null && solaryn.isPilot(entity)) speciesId = SolarynPilot.SPECIES_ID;
         if (speciesId == null && kirinJade.isPilot(entity)) speciesId = KirinJadePilot.SPECIES_ID;
         if (speciesId == null && umbrafang.isPilot(entity)) speciesId = UmbrafangPilot.SPECIES_ID;
+        if (speciesId == null && skyray != null) speciesId = skyray.getSpeciesId(entity);
         if (speciesId == null || !player.isOnline() || !entity.isValid()) return;
         byte[] uuidBytes = entity.getUniqueId().toString().getBytes(StandardCharsets.UTF_8);
         byte[] speciesBytes = speciesId.getBytes(StandardCharsets.UTF_8);
