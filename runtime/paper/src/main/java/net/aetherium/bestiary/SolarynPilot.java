@@ -1,6 +1,7 @@
 package net.aetherium.bestiary;
 
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.Entity;
@@ -8,6 +9,7 @@ import org.bukkit.entity.Horse;
 import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.inventory.ItemStack;
 
 public final class SolarynPilot {
     public static final String SPECIES_ID = "aetherium:solaryn";
@@ -39,6 +41,7 @@ public final class SolarynPilot {
             entity.getAttribute(Attribute.MAX_HEALTH).setBaseValue(MAX_HEALTH);
             entity.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(MOVEMENT_SPEED);
             entity.setHealth(MAX_HEALTH);
+            entity.getInventory().setSaddle(new ItemStack(Material.SADDLE));
             entity.getPersistentDataContainer().set(speciesKey, PersistentDataType.STRING, SPECIES_ID);
             entity.getPersistentDataContainer().set(versionKey, PersistentDataType.INTEGER, 1);
         });
