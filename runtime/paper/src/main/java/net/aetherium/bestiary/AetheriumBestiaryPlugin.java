@@ -38,6 +38,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     private final Map<UUID, String> solarynBehaviorStates = new ConcurrentHashMap<>();
     private SpeciesPilot species;
     private SolarynPilot solaryn;
+    private KirinJadePilot kirinJade;
     private UmbrafangPilot umbrafang;
     private UmbrafangMountController umbrafangMounts;
     private CodexDiscoveryStore discoveries;
@@ -47,6 +48,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         saveDefaultConfig();
         species = new SpeciesPilot(this);
         solaryn = new SolarynPilot(this);
+        kirinJade = new KirinJadePilot(this);
         umbrafang = new UmbrafangPilot(this);
         umbrafangMounts = new UmbrafangMountController(this, umbrafang, this::broadcastUmbrafangBehavior);
         Bukkit.getPluginManager().registerEvents(umbrafangMounts, this);
@@ -127,6 +129,38 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             sender.sendMessage("§eUso: /eonarisfox <spawn|info|reload>");
             return true;
         });
+        getCommand("eonariskirin").setExecutor((sender, command, label, args) -> {
+            if (!sender.hasPermission("aetherium.bestiary.admin")) {
+                sender.sendMessage("§cNo tienes permiso para administrar el Kirin de Jade.");
+                return true;
+            }
+            if (args.length == 0 || args[0].equalsIgnoreCase("info")) {
+                sender.sendMessage("§6EÓNARIS §8» §fKirin de Jade");
+                sender.sendMessage("§7ID: §faetherium:kirin_jade");
+                sender.sendMessage("§7Estado: §apiloto Paper de identidad; renderer GeckoLib condicionado por species_id.");
+                return true;
+            }
+            if (args[0].equalsIgnoreCase("spawn")) {
+                Player target = sender instanceof Player player ? player : null;
+                if (args.length > 1) target = Bukkit.getPlayerExact(args[1]);
+                if (target == null) {
+                    sender.sendMessage("§cUso: /eonariskirin spawn <jugador> (desde consola) o /eonariskirin spawn.");
+                    return true;
+                }
+                Horse horse = kirinJade.spawn(target.getLocation().add(
+                        target.getLocation().getDirection().normalize().multiply(2)), target);
+                if (horse == null) {
+                    sender.sendMessage("§cNo se pudo crear el Kirin de Jade en esa ubicación.");
+                    return true;
+                }
+                sender.sendMessage("§aKirin de Jade creado como montura Paper de prueba. §7(UUID: " + horse.getUniqueId() + ")");
+                target.sendMessage("§aHas encontrado al Kirin de Jade.");
+                startSolarynRoutine(horse);
+                return true;
+            }
+            sender.sendMessage("§eUso: /eonariskirin <spawn|info>");
+            return true;
+        });
         getCommand("eonarissolaryn").setExecutor((sender, command, label, args) -> {
             if (!sender.hasPermission("aetherium.bestiary.admin")) {
                 sender.sendMessage("§cNo tienes permiso para administrar Solaryn.");
@@ -165,7 +199,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             for (org.bukkit.entity.Entity entity : world.getEntities()) {
                 if (entity instanceof Fox fox && species.isPilot(fox)) {
                     startRoutine(fox);
-                } else if (entity instanceof Horse horse && solaryn.isPilot(horse)) {
+                } else if (entity instanceof Horse horse && (solaryn.isPilot(horse) || kirinJade.isPilot(horse))) {
                     startSolarynRoutine(horse);
                 } else if (entity instanceof Wolf wolf && umbrafang.isPilot(wolf)) {
                     umbrafangMounts.register(wolf);
@@ -297,7 +331,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             sendEntityBehavior(event.getPlayer(), entity, behaviorState((Fox) entity));
             return;
         }
-        if (solaryn.isPilot(entity)) {
+        if (kirinJade.isPilot(entity)) {\n            sendEntitySpecies(event.getPlayer(), entity);\n            sendEntityBehavior(event.getPlayer(), entity, solarynBehaviorState((Horse) entity));\n            return;\n        }\n        if (solaryn.isPilot(entity)) {
             sendEntitySpecies(event.getPlayer(), entity);
             sendEntityBehavior(event.getPlayer(), entity, solarynBehaviorState((Horse) entity));
             return;
@@ -367,7 +401,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
 
     private void sendEntitySpecies(Player player, org.bukkit.entity.Entity entity) {
         String speciesId = species.getSpeciesId(entity);
-        if (speciesId == null && solaryn.isPilot(entity)) speciesId = SolarynPilot.SPECIES_ID;
+        if (speciesId == null && solaryn.isPilot(entity)) speciesId = SolarynPilot.SPECIES_ID;\n        if (speciesId == null && kirinJade.isPilot(entity)) speciesId = KirinJadePilot.SPECIES_ID;
         if (speciesId == null && umbrafang.isPilot(entity)) speciesId = UmbrafangPilot.SPECIES_ID;
         if (speciesId == null || !player.isOnline() || !entity.isValid()) return;
         byte[] uuidBytes = entity.getUniqueId().toString().getBytes(StandardCharsets.UTF_8);
