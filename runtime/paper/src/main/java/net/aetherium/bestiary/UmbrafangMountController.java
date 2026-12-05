@@ -133,7 +133,9 @@ public final class UmbrafangMountController implements Listener {
                 state.stamina = Math.min(MAX_STAMINA, state.stamina + REGEN_PER_TICK);
             }
 
-            if (input.jump && wolf.isOnGround() && state.jumpCooldown == 0
+            boolean jumpPressed = input.jump && !state.jumpWasDown;
+            state.jumpWasDown = input.jump;
+            if (jumpPressed && wolf.isOnGround() && state.jumpCooldown == 0
                     && state.stamina >= JUMP_STAMINA_COST) {
                 wolf.setVelocity(wolf.getVelocity().setY(JUMP_VELOCITY));
                 state.stamina -= JUMP_STAMINA_COST;
@@ -187,6 +189,7 @@ public final class UmbrafangMountController implements Listener {
         final Wolf wolf;
         double stamina = MAX_STAMINA;
         int jumpCooldown;
+        boolean jumpWasDown;
         String behavior = "idle";
 
         MountState(Wolf wolf) {
