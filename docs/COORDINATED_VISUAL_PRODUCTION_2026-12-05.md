@@ -35,3 +35,11 @@ Plan técnico y estado visual detallado: [COORDINATED_PRODUCTION_STATUS_2026-12-
 - Animaciones conectadas: idle, walk, trot, look, snort, guard y rest. Los estados Paper alimentan walk/gallop/look; los estados más específicos quedan listos para ampliación de comportamiento.
 - Registro de producción actualizado: Kirin pasa a `pilot` en Paper y `integrating` en visual. No está verificado en juego; falta revisión Blockbench/UV y prueba Minecraft 1.21.4 con clientes Fabric y vanilla.
 - Validación automática del registro Bestiario aprobada. La compilación Paper falló inicialmente por escapes de salto de línea introducidos en el archivo principal; se corrigió el archivo y se inició un nuevo build para confirmar la corrección.
+
+## Actualización: Skyray y su cría pasan a blockout visual (2026-12-05)
+
+- Identidades conservadas: `aetherium:skyray` (adulto) y `aetherium:skyray_calf` (cría), origen Aeralith — Islas Suspendidas.
+- El repositorio Texturas 3D ya contiene blockout geométrico, rigs, clips prototipo y generador de atlas para ambas especies.
+- Adulto: mantarraya aérea de disco romboidal, aletas pectorales articuladas y cola estabilizadora. Cría: silueta más compacta y animaciones juveniles propias.
+- Paper sigue sin runtime para estas especies; no hay comando spawn, vuelo ni controlador de montura implementados. Fabric todavía no tiene renderer.
+- Estado sincronizado: `modeling` en el registro visual; `design` para comportamiento/runtime del Bestiario. Pendiente revisión Blockbench, integración renderer/protocolo y pruebas Minecraft 1.21.4 Fabric + vanilla.
