@@ -46,6 +46,9 @@ class SpeciesPilotTest {
         assertTrue(UmbrafangMountController.WALK_SPEED > UmbrafangMountController.BACKWARD_SPEED);
         assertTrue(UmbrafangMountController.JUMP_STAMINA_COST > 0.0);
         assertTrue(UmbrafangMountController.JUMP_COOLDOWN_TICKS > 0);
+        assertTrue(UmbrafangMountController.HOWL_DURATION_TICKS > 0);
+        assertTrue(UmbrafangMountController.HOWL_COOLDOWN_TICKS
+                > UmbrafangMountController.HOWL_DURATION_TICKS);
     }
 
     @Test
