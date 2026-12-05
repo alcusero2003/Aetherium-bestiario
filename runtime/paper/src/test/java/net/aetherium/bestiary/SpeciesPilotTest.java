@@ -30,6 +30,29 @@ class SpeciesPilotTest {
     }
 
     @Test
+    void solarynDawnStepRequiresOwnerGroundCooldownAndEnoughStamina() {
+        assertTrue(SolarynMountController.canActivate(true, true, 0, 28.0));
+        assertFalse(SolarynMountController.canActivate(false, true, 0, 100.0));
+        assertFalse(SolarynMountController.canActivate(true, false, 0, 100.0));
+        assertFalse(SolarynMountController.canActivate(true, true, 1, 100.0));
+        assertFalse(SolarynMountController.canActivate(true, true, 0, 27.99));
+        assertFalse(SolarynMountController.canActivate(true, true, 0, Double.NaN));
+    }
+
+    @Test
+    void solarynDawnStepDashFollowsRiderYawAndPreservesSafeVerticalVelocity() {
+        var south = SolarynMountController.dashVelocity(0.0f, new org.bukkit.util.Vector(0, -0.2, 0));
+        assertEquals(0.0, south.getX(), 1.0E-9);
+        assertEquals(1.18, south.getZ(), 1.0E-9);
+        assertEquals(0.34, south.getY(), 1.0E-9);
+
+        var west = SolarynMountController.dashVelocity(90.0f, new org.bukkit.util.Vector(0, 0.8, 0));
+        assertEquals(-1.18, west.getX(), 1.0E-9);
+        assertEquals(0.0, west.getZ(), 1.0E-9);
+        assertEquals(0.8, west.getY(), 1.0E-9);
+    }
+
+    @Test
     void umbrafangPilotIdentityAndMountStatsAreStable() {
         assertEquals("aetherium:umbrafang", UmbrafangPilot.SPECIES_ID);
         assertTrue(UmbrafangPilot.SPECIES_ID.matches("[a-z0-9_.-]+:[a-z0-9_./-]+"));
