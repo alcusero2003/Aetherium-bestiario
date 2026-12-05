@@ -59,7 +59,7 @@
       "origin_world": "Aeralith — Islas Suspendidas",
       "bestiary_state": "design",
       "paper_runtime": "not_implemented",
-      "visual_state": "concept",
+      "visual_state": "modeling",
       "client_renderer": "not_implemented"
     },
     {
@@ -395,7 +395,7 @@
       "origin_world": "Aeralith",
       "bestiary_state": "design",
       "paper_runtime": "not_implemented",
-      "visual_state": "concept",
+      "visual_state": "modeling",
       "client_renderer": "not_implemented"
     },
     {
