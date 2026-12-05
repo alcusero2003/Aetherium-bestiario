@@ -19,7 +19,7 @@ Cada categoría muestra tarjetas o filas con nombre, ID estable, nivel, mundo de
 
 ## Acciones por entidad
 - **Ver ficha:** muestra identidad, comportamiento esperado, mundo, requisitos y estado de implementación.
-- **Obtener huevo de prueba:** entrega el objeto administrativo `aetherium:zoologico_test_egg` con metadatos `species_id`, `catalog_version` y `test_only=true`.
+- **Obtener huevo de prueba:** entrega el objeto administrativo `aetherium:zoologico_test_egg` con metadatos `species_id`, `catalog_version` y `test_only=true`. Está disponible para todas las especies registradas; el clic no invoca mientras `spawn_enabled=false`.
 - **Invocar / retirar prueba:** acción administrativa para crear y limpiar la instancia de prueba.
 - **Actualizar catálogo:** recarga la fuente de datos sin reiniciar el servidor.
 
@@ -35,7 +35,7 @@ El huevo no es un huevo vanilla ni un huevo de cría. Es una herramienta de invo
 - No habilitar el huevo de una especie hasta que exista un adaptador Paper real y una política de limpieza segura.
 
 ## Estado inicial
-El catálogo contiene 40 entradas distribuidas por hábitat. Los huevos están registrados como `catalog_only` y deshabilitados hasta conectar los adaptadores Paper. Esto evita entregar huevos que no puedan invocar una especie real o que creen una falsa impresión de que un diseño ya está implementado.
+El catálogo contiene 40 entradas distribuidas por hábitat. El Arquitecto puede obtener un huevo administrativo para cada entrada; el huevo identifica la especie y queda protegido contra drops, colocación y traslado a contenedores. Su invocación permanece deshabilitada (`spawn_enabled=false`) hasta que exista un adaptador Paper temporal y una política de limpieza segura. Así se puede preparar y clasificar cada huevo sin fingir que una entidad de diseño ya existe en runtime.
 
 ## Integración pendiente
 El repositorio de Control Center no está disponible en la conexión GitHub actual, por lo que esta entrega añade el contrato de datos y la especificación del Zoológico al Bestiario. Para que aparezca y funcione dentro del menú `/arquitecto`, el módulo de Control GUI debe leer este catálogo, renderizar sus categorías y conectar las acciones de huevo a un endpoint Paper autorizado.

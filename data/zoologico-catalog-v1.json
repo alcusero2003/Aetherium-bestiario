@@ -36,7 +36,9 @@
       "no_hatching_into_baby_by_default",
       "no_bypass_of_worldguard"
     ],
-    "behavior": "Egg spawns a temporary test instance; it must not create a production tame, ownership, breeding lineage or permanent progression unless explicitly enabled in a separate test profile."
+    "behavior": "Egg spawns a temporary test instance; it must not create a production tame, ownership, breeding lineage or permanent progression unless explicitly enabled in a separate test profile.",
+    "spawn_enabled": false,
+    "issuance_enabled": true
   },
   "categories": [
     {
@@ -85,9 +87,11 @@
       "visual_state": "texturing",
       "client_renderer": "species_gated_geckolib_horse_renderer_registered_paper_behavior_synced_pending_game_validation",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -104,9 +108,11 @@
       "visual_state": "integrating",
       "client_renderer": "species_gated_geckolib_horse_renderer_registered_paper_identity_integrated_pending_game_validation",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -123,9 +129,11 @@
       "visual_state": "integrating",
       "client_renderer": "species_gated_geckolib_wolf_renderer_registered",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -142,9 +150,11 @@
       "visual_state": "modeling",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -161,9 +171,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -180,9 +192,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -199,9 +213,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -218,9 +234,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -237,9 +255,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -256,9 +276,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -275,9 +297,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -294,9 +318,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -313,9 +339,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -332,9 +360,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -351,9 +381,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -370,9 +402,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -389,9 +423,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -408,9 +444,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -427,9 +465,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -446,9 +486,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -465,9 +507,11 @@
       "visual_state": "texturing",
       "client_renderer": "geckolib_pilot",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -484,9 +528,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -503,9 +549,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -522,9 +570,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -541,9 +591,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -560,9 +612,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -579,9 +633,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -598,9 +654,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -617,9 +675,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -636,9 +696,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -655,9 +717,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -674,9 +738,11 @@
       "visual_state": "modeling",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -693,9 +759,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -712,9 +780,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -731,9 +801,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -750,9 +822,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -769,9 +843,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -788,9 +864,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -807,9 +885,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     },
     {
@@ -826,9 +906,11 @@
       "visual_state": "concept",
       "client_renderer": "not_implemented",
       "test_egg": {
-        "enabled": false,
-        "status": "catalog_only",
-        "reason": "Enable only after a Paper spawn adapter and safe cleanup policy are implemented."
+        "enabled": true,
+        "status": "issued_pending_spawn_adapter",
+        "item_id": "aetherium:zoologico_test_egg",
+        "spawn_enabled": false,
+        "reason": "El Arquitecto puede obtener el huevo de catálogo; el clic no invoca hasta que exista un adaptador Paper temporal con limpieza segura."
       }
     }
   ]
