@@ -39,6 +39,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     private SpeciesPilot species;
     private SolarynPilot solaryn;
     private UmbrafangPilot umbrafang;
+    private UmbrafangMountController umbrafangMounts;
     private CodexDiscoveryStore discoveries;
 
     @Override
@@ -47,6 +48,9 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         species = new SpeciesPilot(this);
         solaryn = new SolarynPilot(this);
         umbrafang = new UmbrafangPilot(this);
+        umbrafangMounts = new UmbrafangMountController(this, umbrafang, this::broadcastUmbrafangBehavior);
+        Bukkit.getPluginManager().registerEvents(umbrafangMounts, this);
+        umbrafangMounts.startTicker();
         discoveries = new CodexDiscoveryStore(this);
         Bukkit.getPluginManager().registerEvents(this, this);
         Bukkit.getMessenger().registerOutgoingPluginChannel(this, CHANNEL);
@@ -63,7 +67,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             if (args.length == 0 || args[0].equalsIgnoreCase("info")) {
                 sender.sendMessage("§6EÓNARIS §8» §fUmbrafang, Lobo de Eclipse");
                 sender.sendMessage("§7ID: §faetherium:umbrafang");
-                sender.sendMessage("§7Estado: §aidentidad Paper activa; montura avanzada en desarrollo.");
+                sender.sendMessage("§7Estado: §amontura Paper; clic derecho para montar, Shift para bajar.");
                 return true;
             }
             if (args[0].equalsIgnoreCase("spawn")) {
@@ -79,7 +83,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                     sender.sendMessage("§cNo se pudo crear Umbrafang en esa ubicación.");
                     return true;
                 }
-                sender.sendMessage("§aUmbrafang creado para pruebas. §7(UUID: " + wolf.getUniqueId() + ")");
+                umbrafangMounts.register(wolf);\n                sender.sendMessage("§aUmbrafang creado. Clic derecho para montar; Shift para desmontar. §7(UUID: " + wolf.getUniqueId() + ")");
                 target.sendMessage("§5Has encontrado a Umbrafang, Lobo de Eclipse.");
                 return true;
             }
@@ -332,6 +336,13 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         if (horse.getPassengers().isEmpty()
                 && !horse.getWorld().getNearbyPlayers(horse.getLocation(), 5.0).isEmpty()) return "look";
         return "idle";
+    }
+
+    private void broadcastUmbrafangBehavior(Wolf wolf, String state) {
+        if (!wolf.isValid() || wolf.isDead()) return;
+        for (Player viewer : wolf.getTrackedBy()) {
+            sendEntityBehavior(viewer, wolf, state);
+        }
     }
 
     private void sendEntitySpecies(Player player, org.bukkit.entity.Entity entity) {
