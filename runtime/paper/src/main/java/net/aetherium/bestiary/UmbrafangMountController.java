@@ -151,12 +151,20 @@ public final class UmbrafangMountController implements Listener {
             } else {
                 state.stamina = Math.min(MAX_STAMINA, state.stamina + REGEN_PER_TICK);
             }
+            if (state.actionbarTicks <= 0) {
+                rider.sendActionBar("§5Umbrafang §8• §fEnergía: §d" + Math.round(state.stamina) + "%");
+                state.actionbarTicks = 10;
+            } else {
+                state.actionbarTicks--;
+            }
 
             boolean jumpPressed = input.jump && !state.jumpWasDown;
             state.jumpWasDown = input.jump;
             if (jumpPressed && wolf.isOnGround() && state.jumpCooldown == 0
                     && state.stamina >= JUMP_STAMINA_COST) {
-                wolf.setVelocity(wolf.getVelocity().setY(JUMP_VELOCITY));
+                Vector leap = wolf.getVelocity();
+                if (moving) leap.add(direction.clone().normalize().multiply(0.18));
+                wolf.setVelocity(leap.setY(JUMP_VELOCITY));
                 state.stamina -= JUMP_STAMINA_COST;
                 state.jumpCooldown = JUMP_COOLDOWN_TICKS;
                 publishBehavior(wolf, state, "pounce");
@@ -218,6 +226,7 @@ public final class UmbrafangMountController implements Listener {
         int jumpCooldown;
         int howlTicks;
         int howlCooldown;
+        int actionbarTicks;
         boolean jumpWasDown;
         UUID riderId;
         String behavior = "idle";
