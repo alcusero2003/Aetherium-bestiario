@@ -21,8 +21,8 @@
       "kind": "mount",
       "level": 12,
       "origin_world": "Elarion — Reino Celestial",
-      "bestiary_state": "design",
-      "paper_runtime": "not_implemented",
+      "bestiary_state": "pilot",
+      "paper_runtime": "spawn_identity_pilot",
       "visual_state": "modeling",
       "client_renderer": "not_implemented"
     },
