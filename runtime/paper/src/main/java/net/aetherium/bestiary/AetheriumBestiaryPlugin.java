@@ -26,6 +26,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     private static final String CHANNEL = "aetherium:codex_evidence";
     private static final String SPECIES_CHANNEL = "aetherium:entity_species";
     private static final String BEHAVIOR_CHANNEL = "aetherium:entity_behavior";
+    private static final String AUDIO_CHANNEL = "aetherium:entity_audio";
     private final Map<UUID, BukkitTask> routines = new ConcurrentHashMap<>();
     private final Map<UUID, String> behaviorStates = new ConcurrentHashMap<>();
     private SpeciesPilot species;
@@ -40,6 +41,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         Bukkit.getMessenger().registerOutgoingPluginChannel(this, CHANNEL);
         Bukkit.getMessenger().registerOutgoingPluginChannel(this, SPECIES_CHANNEL);
         Bukkit.getMessenger().registerOutgoingPluginChannel(this, BEHAVIOR_CHANNEL);
+        Bukkit.getMessenger().registerOutgoingPluginChannel(this, AUDIO_CHANNEL);
         getCommand("eonarisfox").setExecutor((sender, command, label, args) -> {
             if (!sender.hasPermission("aetherium.bestiary.admin")) {
                 sender.sendMessage("§cNo tienes permiso para administrar el piloto de EÓNARIS.");
@@ -96,6 +98,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, CHANNEL);
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, SPECIES_CHANNEL);
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, BEHAVIOR_CHANNEL);
+        Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, AUDIO_CHANNEL);
     }
 
     private Fox spawnPilot(Location requested) {
@@ -238,11 +241,38 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         String next = behaviorState(fox);
         String previous = behaviorStates.put(uuid, next);
         if (next.equals(previous)) return;
+        if ("alert".equals(next) && !"alert".equals(previous)) {
+            broadcastAudioEvent(fox, "jade_whisperfox.alert");
+        }
         // Use Paper's authoritative tracker set instead of a guessed radius. This keeps
         // state packets aligned with the exact clients that currently have this fox spawned.
         for (Player viewer : fox.getTrackedBy()) {
             sendEntityBehavior(viewer, fox, next);
         }
+    }
+
+    /** Sends a semantic audio cue only to clients currently tracking this creature. */
+    void broadcastAudioEvent(Fox fox, String eventId) {
+        if (!species.isPilot(fox) || !isSafeAudioEvent(eventId)) return;
+        for (Player viewer : fox.getTrackedBy()) {
+            if (!viewer.isOnline()) continue;
+            byte[] uuidBytes = fox.getUniqueId().toString().getBytes(StandardCharsets.UTF_8);
+            byte[] eventBytes = eventId.getBytes(StandardCharsets.UTF_8);
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            writeVarInt(bytes, uuidBytes.length);
+            bytes.writeBytes(uuidBytes);
+            writeVarInt(bytes, eventBytes.length);
+            bytes.writeBytes(eventBytes);
+            viewer.sendPluginMessage(this, AUDIO_CHANNEL, bytes.toByteArray());
+        }
+    }
+
+    private static boolean isSafeAudioEvent(String eventId) {
+        return "jade_whisperfox.breath".equals(eventId)
+                || "jade_whisperfox.sniff".equals(eventId)
+                || "jade_whisperfox.call".equals(eventId)
+                || "jade_whisperfox.forage".equals(eventId)
+                || "jade_whisperfox.alert".equals(eventId);
     }
 
     private void sendEntityBehavior(Player player, org.bukkit.entity.Entity entity, String state) {
