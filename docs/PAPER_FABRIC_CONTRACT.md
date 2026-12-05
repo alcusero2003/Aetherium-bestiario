@@ -19,8 +19,14 @@ Todos los mensajes son plugin messages de Minecraft con strings UTF-8 precedidos
 | `aetherium:entity_behavior` | UUID de entidad, estado de conducta |
 | `aetherium:codex_evidence` | ID de especie, ID de evidencia |
 | `aetherium:entity_audio` | UUID de entidad, ID de evento de audio |
+| `aetherium:codex_data` | ID de especie, boolean descubierto, IDs de evidencias separados por coma |
 
 El codec Fabric usa `PacketCodecs.STRING` para cada campo. El escritor Paper usa prefijo VarInt UTF-8 compatible con el formato de string de Minecraft. El canal de audio solo se envía a los jugadores que están siguiendo a la criatura.
+
+## Consulta del códice C2S → S2C
+- Fabric envía `aetherium:codex_request` con el string `open` al abrir EÓNARIS o recibir una evidencia.
+- Paper responde por `aetherium:codex_data` con el ID de especie, un booleano de descubrimiento y la lista de evidencias persistidas para ese UUID de jugador.
+- El cliente solo presenta el snapshot recibido; Paper sigue siendo la única autoridad. El formato de evidencia usa IDs seguros separados por coma.
 
 ## Estados de conducta
 Los valores permitidos son `idle`, `walk`, `alert`, `rest` y `sniff`. Prioridad del servidor: descanso, alerta, olfateo, movimiento y reposo normal. El servidor emite cambios de estado a los jugadores que están siguiendo la entidad y envía el estado actual al comenzar el seguimiento.
@@ -42,5 +48,5 @@ El Zorrito Susurrante de Jade es la primera integración vertical. La conducta d
 - Confirmar orden de llegada entre spawn de entidad y mensajes de identidad en conexión real.
 - Verificar animaciones GeckoLib, UV, escala, sombras y orientación en Minecraft 1.21.4.
 - Probar varios jugadores, entrada tardía al rango, descarga/recarga de chunks y reconexión.
-- Integrar los cinco OGG originales y habilitar reproducción posicional con cooldown por entidad.
+- Verificar en juego la reproducción de los cinco OGG originales y sus cooldowns.
 - Verificar que cada evento se reproduzca una sola vez por disparador y solo para clientes dentro del seguimiento de la entidad.
