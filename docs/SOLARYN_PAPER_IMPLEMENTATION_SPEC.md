@@ -1,6 +1,6 @@
 # Solaryn, Corcel del Alba — especificación de implementación Bestiario
 
-Estado: **diseño de gameplay definido; runtime Paper todavía no implementado**. Este documento convierte la entrada de especie existente en un contrato de trabajo para la siguiente fase.
+Estado: **piloto Paper de identidad/aparición compilado**. El piloto usa temporalmente un caballo vanilla domesticado, propietario persistente y silla; no equivale a la montura final ni al gameplay completo.
 
 ## Identidad estable
 - ID: `aetherium:solaryn`
@@ -46,4 +46,4 @@ Paper conserva la autoridad sobre species_id, dueño, vínculo, resistencia, mon
 7. 20–30 jugadores simulados/activos y medición de coste de IA.
 8. Cliente Fabric y cliente vanilla simultáneos.
 
-**No está implementado aún:** entidad Paper, IA, ítem fruta solar, controles de montura, resistencia, habilidad Paso del Alba, payload específico de Solaryn ni renderer Fabric.
+**Implementado en el piloto:** comando `/eonarissolaryn spawn|info`, entidad caballo marcada con `aetherium:solaryn`, dueño, persistencia, silla, estadísticas iniciales e identidad Paper → Fabric.\n\n**Pendiente:** entidad/anatomía final, IA y ecología, domesticación por fruta solar, vínculo EÓNARIS, controles especiales, resistencia, Paso del Alba, payload de comportamiento y validación real del renderer en juego.
