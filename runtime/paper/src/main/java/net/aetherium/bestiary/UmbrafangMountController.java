@@ -2,6 +2,8 @@ package net.aetherium.bestiary;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Input;
+import org.bukkit.NamespacedKey;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Wolf;
@@ -37,6 +39,7 @@ public final class UmbrafangMountController implements Listener {
 
     private final Plugin plugin;
     private final UmbrafangPilot pilot;
+    private final NamespacedKey staminaKey;
     private final BiConsumer<Wolf, String> behaviorSink;
     private final Map<UUID, RiderInput> inputs = new ConcurrentHashMap<>();
     private final Map<UUID, MountState> mounts = new ConcurrentHashMap<>();
@@ -46,6 +49,7 @@ public final class UmbrafangMountController implements Listener {
                                     BiConsumer<Wolf, String> behaviorSink) {
         this.plugin = plugin;
         this.pilot = pilot;
+        this.staminaKey = new NamespacedKey(plugin, "umbrafang_stamina");
         this.behaviorSink = behaviorSink;
     }
 
@@ -57,12 +61,17 @@ public final class UmbrafangMountController implements Listener {
     public void stop() {
         if (ticker != null) ticker.cancel();
         ticker = null;
+        mounts.values().forEach(this::persist);
         mounts.clear();
         inputs.clear();
     }
 
     public void register(Wolf wolf) {
-        if (pilot.isPilot(wolf)) mounts.putIfAbsent(wolf.getUniqueId(), new MountState(wolf));
+        if (!pilot.isPilot(wolf)) return;
+        double stored = wolf.getPersistentDataContainer().getOrDefault(
+                staminaKey, PersistentDataType.DOUBLE, MAX_STAMINA);
+        double stamina = Double.isFinite(stored) ? Math.max(0.0, Math.min(MAX_STAMINA, stored)) : MAX_STAMINA;
+        mounts.putIfAbsent(wolf.getUniqueId(), new MountState(wolf, stamina));
     }
 
     public String currentBehavior(Wolf wolf) {
@@ -118,8 +127,14 @@ public final class UmbrafangMountController implements Listener {
         for (Map.Entry<UUID, MountState> entry : mounts.entrySet()) {
             Wolf wolf = entry.getValue().wolf;
             if (!wolf.isValid() || wolf.isDead() || !pilot.isPilot(wolf)) {
+                persist(entry.getValue());
                 mounts.remove(entry.getKey());
                 continue;
+            }
+            MountState state = entry.getValue();
+            if (--state.persistTicks <= 0) {
+                persist(state);
+                state.persistTicks = 20;
             }
             Player rider = wolf.getPassengers().stream()
                     .filter(Player.class::isInstance).map(Player.class::cast).findFirst().orElse(null);
@@ -136,7 +151,6 @@ public final class UmbrafangMountController implements Listener {
 
             wolf.setAware(false);
             wolf.setSitting(false);
-            MountState state = entry.getValue();
             if (state.howlCooldown > 0) state.howlCooldown--;
             RiderInput input = inputs.getOrDefault(rider.getUniqueId(), RiderInput.NONE);
             wolf.setRotation(rider.getLocation().getYaw(), 0.0f);
@@ -196,6 +210,11 @@ public final class UmbrafangMountController implements Listener {
                 input.isJump(), input.isSprint());
     }
 
+    private void persist(MountState state) {
+        state.wolf.getPersistentDataContainer().set(
+                staminaKey, PersistentDataType.DOUBLE, Math.max(0.0, Math.min(MAX_STAMINA, state.stamina)));
+    }
+
     private void publishBehavior(Wolf wolf, MountState state, String next) {
         if (next.equals(state.behavior)) return;
         state.behavior = next;
@@ -240,8 +259,11 @@ public final class UmbrafangMountController implements Listener {
         UUID riderId;
         String behavior = "idle";
 
-        MountState(Wolf wolf) {
+        int persistTicks = 20;
+
+        MountState(Wolf wolf, double stamina) {
             this.wolf = wolf;
+            this.stamina = stamina;
         }
     }
 }
