@@ -9,6 +9,10 @@ commands:
     description: Manage the Zorrito Susurrante de Jade pilot.
     usage: /eonarisfox <spawn|info|reload>
     permission: aetherium.bestiary.admin
+  eonarissolaryn:
+    description: Spawn or inspect the Solaryn mount pilot.
+    usage: /eonarissolaryn <spawn|info>
+    permission: aetherium.bestiary.admin
 permissions:
   aetherium.bestiary.admin:
     description: Allows managing the EONARIS pilot species.
