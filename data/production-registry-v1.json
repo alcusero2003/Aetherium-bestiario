@@ -35,7 +35,7 @@
       "origin_world": "Shenzhōu — Dinastía Esmeralda",
       "bestiary_state": "pilot",
       "paper_runtime": "spawn_identity_pilot",
-      "visual_state": "texturing",
+      "visual_state": "integrating",
       "client_renderer": "species_gated_geckolib_horse_renderer_registered_paper_identity_integrated_pending_game_validation"
     },
     {
