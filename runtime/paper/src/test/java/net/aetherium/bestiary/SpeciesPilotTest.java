@@ -30,6 +30,16 @@ class SpeciesPilotTest {
     }
 
     @Test
+    void umbrafangPilotIdentityAndMountStatsAreStable() {
+        assertEquals("aetherium:umbrafang", UmbrafangPilot.SPECIES_ID);
+        assertTrue(UmbrafangPilot.SPECIES_ID.matches("[a-z0-9_.-]+:[a-z0-9_./-]+"));
+        assertEquals("Umbrafang, Lobo de Eclipse", UmbrafangPilot.DISPLAY_NAME);
+        assertEquals(16, UmbrafangPilot.LEVEL);
+        assertEquals(120.0, UmbrafangPilot.MAX_HEALTH);
+        assertEquals(0.36, UmbrafangPilot.MOVEMENT_SPEED);
+    }
+
+    @Test
     void forageCooldownWorksWhenWorldTimeStartsAtZero() {
         assertFalse(BambooForaging.isCooldownActive(0L, 0L, 1_200L));
         assertTrue(BambooForaging.isCooldownActive(40L, 1L, 1_200L));
