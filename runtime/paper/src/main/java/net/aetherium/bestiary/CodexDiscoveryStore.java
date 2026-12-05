@@ -48,6 +48,20 @@ public final class CodexDiscoveryStore {
         return saveOrRollback(path);
     }
 
+    public boolean hasObservation(UUID playerId, String speciesId) {
+        String path = speciesPath(playerId, speciesId);
+        return path != null && data.getBoolean(path + ".discovered", false);
+    }
+
+    public java.util.Set<String> evidenceIds(UUID playerId, String speciesId) {
+        String path = speciesPath(playerId, speciesId);
+        if (path == null) return java.util.Set.of();
+        return java.util.Collections.unmodifiableSet(
+                new java.util.TreeSet<>(data.getConfigurationSection(path + ".evidence") == null
+                        ? java.util.Set.of()
+                        : data.getConfigurationSection(path + ".evidence").getKeys(false)));
+    }
+
     private String speciesPath(UUID playerId, String speciesId) {
         if (playerId == null || speciesId == null
                 || !speciesId.matches("[a-z0-9_.-]+:[a-z0-9_./-]+")) return null;
