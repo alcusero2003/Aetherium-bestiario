@@ -33,10 +33,10 @@
       "kind": "mount",
       "level": 18,
       "origin_world": "Shenzhōu — Dinastía Esmeralda",
-      "bestiary_state": "design",
-      "paper_runtime": "not_implemented",
+      "bestiary_state": "pilot",
+      "paper_runtime": "spawn_identity_pilot",
       "visual_state": "texturing",
-      "client_renderer": "prototype_assets_no_runtime_renderer_yet"
+      "client_renderer": "species_gated_geckolib_horse_renderer_registered_pending_game_validation"
     },
     {
       "id": "aetherium:umbrafang",
