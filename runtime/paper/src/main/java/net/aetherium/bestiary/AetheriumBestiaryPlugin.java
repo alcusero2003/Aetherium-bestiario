@@ -44,6 +44,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     private UmbrafangPilot umbrafang;
     private UmbrafangMountController umbrafangMounts;
     private SkyrayPilot skyray;
+    private SkyrayFlightController skyrayFlight;
     private SolarynMountController solarynMounts;
     private CodexDiscoveryStore discoveries;
 
@@ -55,6 +56,9 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         kirinJade = new KirinJadePilot(this);
         umbrafang = new UmbrafangPilot(this);
         skyray = new SkyrayPilot(this);
+        skyrayFlight = new SkyrayFlightController(this, skyray, this::broadcastSkyrayBehavior);
+        Bukkit.getPluginManager().registerEvents(skyrayFlight, this);
+        skyrayFlight.start();
         solarynMounts = new SolarynMountController(this, solaryn, this::broadcastSolarynBehavior);
         Bukkit.getPluginManager().registerEvents(solarynMounts, this);
         solarynMounts.start();
@@ -109,7 +113,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
             if (args.length == 0 || args[0].equalsIgnoreCase("info")) {
                 sender.sendMessage("§bEÓNARIS §8» §fSkyray, Mantarraya Celeste");
                 sender.sendMessage("§7Adulto: §faetherium:skyray §8• §7Cría: §faetherium:skyray_calf");
-                sender.sendMessage("§7Estado: §eidentidad Paper de prueba; vuelo y montura aún desactivados.");
+                sender.sendMessage("§7Estado: §aidentidad Paper y vuelo server-authoritative; clic derecho para montar.");
                 return true;
             }
             if (args[0].equalsIgnoreCase("spawn")) {
@@ -129,16 +133,19 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                 }
                 Location spawn = target.getLocation().add(target.getLocation().getDirection().normalize().multiply(2)).add(0, 2, 0);
                 org.bukkit.entity.Entity created = "calf".equals(kind)
-                        ? skyray.spawnCalf(spawn) : skyray.spawnAdult(spawn);
+                        ? skyray.spawnCalf(spawn) : skyray.spawnAdult(spawn, target);
                 if (created == null) {
                     sender.sendMessage("§cNo se pudo crear Skyray en esa ubicación.");
                     return true;
                 }
+                if (created instanceof Allay adult && skyray.isAdult(adult)) skyrayFlight.register(adult);
                 String speciesId = skyray.getSpeciesId(created);
                 sender.sendMessage("§aEntidad de prueba creada: §f" + speciesId
                         + " §7(UUID: " + created.getUniqueId() + ")");
                 target.sendMessage("§bHas encontrado " + ("calf".equals(kind) ? "una Cría de Skyray." : "a Skyray, Mantarraya Celeste."));
-                sender.sendMessage("§7Prueba de identidad únicamente: no se puede montar ni volar todavía.");
+                sender.sendMessage("§7".concat("adult".equals(kind)
+                        ? "Montura: clic derecho para montar; WASD dirige, Espacio asciende y Shift desciende o desmonta."
+                        : "La cría es fauna/compañía y no se puede montar."));
                 return true;
             }
             sender.sendMessage("§eUso: /eonarisskyray <spawn|info>");
@@ -256,6 +263,8 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                     startSolarynRoutine(horse);
                 } else if (entity instanceof Wolf wolf && umbrafang.isPilot(wolf)) {
                     umbrafangMounts.register(wolf);
+                } else if (entity instanceof Allay ray && skyray.isAdult(ray)) {
+                    skyrayFlight.register(ray);
                 }
             }
         }
@@ -272,6 +281,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         solarynBehaviorStates.clear();
         if (solarynMounts != null) solarynMounts.stop();
         if (umbrafangMounts != null) umbrafangMounts.stop();
+        if (skyrayFlight != null) skyrayFlight.stop();
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, CHANNEL);
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, SPECIES_CHANNEL);
         Bukkit.getMessenger().unregisterOutgoingPluginChannel(this, BEHAVIOR_CHANNEL);
@@ -400,8 +410,9 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         }
         if (skyray != null && skyray.isPilot(entity)) {
             sendEntitySpecies(event.getPlayer(), entity);
-            sendEntityBehavior(event.getPlayer(), entity,
-                    skyray.isAdult(entity) ? "idle_float" : "juvenile_idle");
+            String state = skyray.isAdult(entity)
+                    ? skyrayFlight.currentBehavior((Allay) entity) : "juvenile_idle";
+            sendEntityBehavior(event.getPlayer(), entity, state);
             return;
         }
         if (umbrafang.isPilot(entity)) {
@@ -453,6 +464,11 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
         for (Player viewer : horse.getTrackedBy()) {
             sendEntityBehavior(viewer, horse, state);
         }
+    }
+
+    private void broadcastSkyrayBehavior(Allay ray, String state) {
+        if (!ray.isValid() || ray.isDead()) return;
+        for (Player viewer : ray.getTrackedBy()) sendEntityBehavior(viewer, ray, state);
     }
 
     private void broadcastUmbrafangAudio(Wolf wolf, String eventId) {
@@ -590,6 +606,21 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
     @EventHandler
     public void onPlayerInteract(PlayerInteractEntityEvent event) {
         if (event.getHand() != org.bukkit.inventory.EquipmentSlot.HAND) return;
+        if (skyray != null && skyray.isAdult(event.getRightClicked())) {
+            event.setCancelled(true);
+            Allay ray = (Allay) event.getRightClicked();
+            Player rider = event.getPlayer();
+            if (!skyray.isOwner(ray, rider)) {
+                rider.sendMessage("§cSkyray aún no reconoce tu vínculo.");
+                return;
+            }
+            if (skyrayFlight.mount(ray, rider)) {
+                rider.sendMessage("§bSkyray §8» §fVínculo establecido. WASD vuela, Espacio asciende, Shift desciende y acelera con sprint.");
+            } else if (rider.getVehicle() != ray) {
+                rider.sendMessage("§cNo puedes montar a Skyray en este momento.");
+            }
+            return;
+        }
         if (umbrafang.isPilot(event.getRightClicked())) {
             event.setCancelled(true);
             Player rider = event.getPlayer();
