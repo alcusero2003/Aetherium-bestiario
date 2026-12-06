@@ -69,7 +69,7 @@ public final class AetheriumBestiaryRuntimePlugin extends JavaPlugin {
 
     /** Public bridge entry point for other AETHERIUM Paper plugins. */
     public void tagVisualEntity(Entity entity, String speciesId, String behaviorState) {
-        if (entity == null || !validSpecies(speciesId) || !validBehavior(behaviorState)) {
+        if (entity == null || !validSpecies(speciesId) || !validCarrier(entity, speciesId) || !validBehavior(behaviorState)) {
             throw new IllegalArgumentException("Unsupported AETHERIUM visual identity or behavior.");
         }
         PersistentDataContainer pdc = entity.getPersistentDataContainer();
@@ -152,6 +152,18 @@ public final class AetheriumBestiaryRuntimePlugin extends JavaPlugin {
 
     private static boolean validSpecies(String value) {
         return Set.of(JADE_WHISPERFOX, SOLARYN, KIRIN_JADE, UMBRAFANG, SKYRAY, SKYRAY_CALF).contains(value);
+    }
+
+
+    private static boolean validCarrier(Entity entity, String species) {
+        return switch (species) {
+            case JADE_WHISPERFOX -> entity.getType() == EntityType.FOX;
+            case SOLARYN, KIRIN_JADE -> entity.getType() == EntityType.HORSE;
+            case UMBRAFANG -> entity.getType() == EntityType.WOLF;
+            case SKYRAY -> entity.getType() == EntityType.ALLAY;
+            case SKYRAY_CALF -> entity.getType() == EntityType.BAT;
+            default -> false;
+        };
     }
 
     private static boolean validBehavior(String value) {
