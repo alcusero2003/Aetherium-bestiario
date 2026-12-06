@@ -13,9 +13,14 @@ Este módulo conecta la autoridad Paper con el mod opcional `Aetherium Texturas 
 
 Ambos campos son `PacketCodecs.STRING`: longitud VarInt seguida de bytes UTF-8. El plugin Paper codifica exactamente ese formato antes de llamar `Player.sendPluginMessage`.
 
-IDs piloto admitidos por este runtime:
-- `aetherium:skyray` — portador Allay; comportamiento inicial `idle_float`.
-- `aetherium:skyray_calf` — portador Bat; comportamiento inicial `juvenile_idle`.
+IDs visuales admitidos por la API Paper (con portador obligatorio):
+- `aetherium:jade_whisperfox` — Fox.
+- `aetherium:solaryn` y `aetherium:kirin_jade` — Horse.
+- `aetherium:umbrafang` — Wolf.
+- `aetherium:skyray` — Allay; comportamiento inicial `idle_float`.
+- `aetherium:skyray_calf` — Bat; comportamiento inicial `juvenile_idle`.
+
+Los comandos de spawn de prueba de este primer módulo crean únicamente Skyray adulto y cría. Otros plugins pueden etiquetar entidades de los tipos indicados mediante la API pública, y el puente rechaza combinaciones de especie/portador incorrectas.
 
 Estados permitidos: `idle_float`, `glide`, `flap_up`, `turn_left`, `turn_right`, `dive`, `land`, `alert`, `juvenile_idle`, `juvenile_swim`.
 
