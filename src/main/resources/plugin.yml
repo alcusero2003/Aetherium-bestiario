@@ -1,0 +1,12 @@
+name: AetheriumBestiaryRuntime
+version: 0.1.0
+main: com.aetherium.bestiary.runtime.AetheriumBestiaryRuntimePlugin
+api-version: '1.21.4'
+description: Paper identity bridge and safe visual pilots for the AETHERIUM Fabric creature client
+commands:
+  abestiary:
+    description: AETHERIUM bestiary visual bridge administration
+    usage: /abestiary <spawn|info>
+permissions:
+  aetherium.bestiary.admin:
+    default: op
