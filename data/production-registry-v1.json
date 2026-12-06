@@ -394,9 +394,9 @@
       "level": 5,
       "origin_world": "Aeralith",
       "bestiary_state": "identity_pilot",
-      "paper_runtime": "spawn_identity_pilot_test_command_fauna_only_no_mount",
-      "visual_state": "modeling",
-      "client_renderer": "species_gated_geckolib_bat_renderer_registered_pending_paper_identity_and_game_validation"
+      "paper_runtime": "spawn_identity_pilot_test_command_fauna_only_no_mount_pending_game_validation",
+      "visual_state": "integrating",
+      "client_renderer": "species_gated_geckolib_bat_renderer_registered_paper_identity_and_behavior_sync_pending_game_validation"
     },
     {
       "id": "aetherium:mossback_sprout",
