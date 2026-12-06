@@ -1,0 +1,14 @@
+pilot:
+  natural-spawn-enabled: false
+  species-id: "aetherium:jade_whisperfox"
+  display-name: "Zorrito Susurrante de Jade"
+  level: 4
+  max-health: 28.0
+  movement-speed: 0.30
+  flee-radius: 5.0
+  flee-strength: 0.28
+  routine-interval-ticks: 40
+  ambient-sound-interval-ticks: 240
+codex:
+  observe-radius: 4.0
+  evidence-id: "jade_whisperfox_first_observation"

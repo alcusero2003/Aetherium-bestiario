@@ -1,0 +1,27 @@
+name: AetheriumBestiary
+version: 0.1.0
+main: net.aetherium.bestiary.AetheriumBestiaryPlugin
+api-version: '1.21'
+description: Runtime pilot for EONARIS and the Jade Whisperfox.
+author: AETHERIUM
+commands:
+  eonarisfox:
+    description: Manage the Zorrito Susurrante de Jade pilot.
+    usage: /eonarisfox <spawn|info|reload>
+    permission: aetherium.bestiary.admin
+  eonarissolaryn:
+    description: Spawn or inspect the Solaryn mount pilot.
+    usage: /eonarissolaryn <spawn|info>
+    permission: aetherium.bestiary.admin
+  eonarisskyray:
+    description: Spawn or inspect the Skyray adult and juvenile identity pilots.
+    usage: /eonarisskyray <spawn|info>
+    permission: aetherium.bestiary.admin
+  eonarisumbrafang:
+    description: Spawn, ride, and inspect the Umbrafang eclipse wolf pilot.
+    usage: /eonarisumbrafang <spawn|info>
+    permission: aetherium.bestiary.admin
+permissions:
+  aetherium.bestiary.admin:
+    description: Allows managing the EONARIS pilot species.
+    default: op
