@@ -1,0 +1,40 @@
+name: AETHERIUM Bestiary Paper Runtime
+on:
+  push:
+    branches: [main, "feature/**"]
+    paths:
+      - "runtime/paper/**"
+      - ".github/workflows/paper-runtime.yml"
+  pull_request:
+    paths:
+      - "runtime/paper/**"
+      - ".github/workflows/paper-runtime.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: paper-runtime-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: runtime/paper
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.12.1"
+      - name: Compile, test, and package Paper plugin
+        run: gradle --no-daemon clean test build
+      - name: Upload Paper plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aetherium-Bestiary-Paper
+          path: runtime/paper/build/libs/*.jar
+          if-no-files-found: error
