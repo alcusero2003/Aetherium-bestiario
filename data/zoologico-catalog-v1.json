@@ -147,7 +147,7 @@
       "locomotion": "flight",
       "bestiary_state": "pilot",
       "paper_runtime": "spawn_identity_and_server_authoritative_flight_mount_controller_pilot_pending_game_validation",
-      "visual_state": "integrating",,
+      "visual_state": "integrating",
       "client_renderer": "species_gated_geckolib_allay_renderer_registered_paper_identity_and_flight_state_sync_pending_game_validation",
       "test_egg": {
         "enabled": true,
@@ -733,10 +733,10 @@
       "origin_world": "Aeralith",
       "habitat": "aerial",
       "locomotion": "flight",
-      "bestiary_state": "design",
-      "paper_runtime": "not_implemented",
-      "visual_state": "modeling",
-      "client_renderer": "species_gated_geckolib_bat_renderer_registered_paper_identity_pending_game_validation",
+      "bestiary_state": "identity_pilot",
+      "paper_runtime": "spawn_identity_pilot_test_command_fauna_only_no_mount_pending_game_validation",
+      "visual_state": "integrating",
+      "client_renderer": "species_gated_geckolib_bat_renderer_registered_paper_identity_and_behavior_sync_pending_game_validation",
       "test_egg": {
         "enabled": true,
         "status": "issued_pending_spawn_adapter",
