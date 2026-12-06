@@ -157,3 +157,17 @@ Se añadió una colección de 20 especies originales en `data/life-collection-v1
 - `docs/eonaris-expansion-ideas.md`: parentesco, calendario de vida, diario sonoro, rastros, santuarios, migraciones, museo y rescates.
 
 **Importante:** esta entrega amplía catálogo y contratos técnicos; no es todavía un plugin Paper ni un mod Fabric compilable. El siguiente hito de runtime es implementar el protocolo y completar una especie piloto de extremo a extremo.
+
+## Runtime Paper + Fabric: puente visual inicial
+
+Se incorporó un módulo compilable **AetheriumBestiaryRuntime** para Paper 1.21.4 / Java 21, separado del catálogo de diseño.
+
+- Emite `aetherium:entity_species` y `aetherium:entity_behavior` con el mismo formato UTF-8 + VarInt que usa `PacketCodecs.STRING` en el mod Fabric.
+- Persiste especie y estado visual en PDC; reenvía identidad a jugadores que entran en el radio de seguimiento.
+- Incluye pilotos de prueba: `/abestiary spawn skyray [jugador]` y `/abestiary spawn calf [jugador]`.
+- Las cinco remasterizaciones vanilla se activan por tipo de entidad en el cliente; no necesitan cambiar IA ni recibir identidad custom desde Paper.
+- El cliente sin Fabric sigue viendo Allay/Bat vanilla y los cinco hostiles originales.
+
+**Límite de esta primera integración:** el módulo crea portadores visuales de prueba y sincroniza identidad/animación; no implementa todavía montura, vuelo, energía, IA, drops, bestiario EÓNARIS ni comportamiento ecológico. No instalar en producción hasta completar pruebas multicliente en Paper 1.21.4.
+
+Consulta `docs/PAPER_FABRIC_VISUAL_BRIDGE.md` para el contrato y los pasos de prueba.

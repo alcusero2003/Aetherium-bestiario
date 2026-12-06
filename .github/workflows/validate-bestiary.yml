@@ -18,3 +18,39 @@ jobs:
         run: python tools/validate_catalog.py
       - name: Validate EONARIS living-fauna collection
         run: python tools/validate_life_collection.py
+
+  build-paper-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+      - name: Compile Paper 1.21.4 runtime
+        run: gradle --no-daemon clean build
+      - name: Verify plugin metadata and protocol channels
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path("src/main/java/com/aetherium/bestiary/runtime/AetheriumBestiaryRuntimePlugin.java").read_text()
+          plugin = Path("src/main/resources/plugin.yml").read_text()
+          assert 'aetherium:entity_species' in source
+          assert 'aetherium:entity_behavior' in source
+          assert "api-version: '1.21.4'" in plugin
+          for species in ('jade_whisperfox', 'solaryn', 'kirin_jade', 'umbrafang', 'skyray', 'skyray_calf'):
+              assert f'aetherium:{species}' in source
+          assert 'EntityType.ALLAY' in source and 'EntityType.BAT' in source
+          assert 'setAI(false)' in source
+          print("Paper runtime protocol checks passed.")
+          PY
+      - name: Upload Paper runtime JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aetherium-BestiaryRuntime-Paper-1.21.4
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
