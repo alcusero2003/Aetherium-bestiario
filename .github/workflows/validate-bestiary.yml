@@ -41,6 +41,8 @@ jobs:
           assert 'aetherium:entity_species' in source
           assert 'aetherium:entity_behavior' in source
           assert "api-version: '1.21.4'" in plugin
+          for species in ('jade_whisperfox', 'solaryn', 'kirin_jade', 'umbrafang', 'skyray', 'skyray_calf'):
+              assert f'aetherium:{species}' in source
           assert 'EntityType.ALLAY' in source and 'EntityType.BAT' in source
           assert 'setAI(false)' in source
           print("Paper runtime protocol checks passed.")
