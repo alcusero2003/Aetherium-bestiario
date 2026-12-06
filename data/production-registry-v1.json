@@ -57,10 +57,10 @@
       "kind": "mount",
       "level": 26,
       "origin_world": "Aeralith — Islas Suspendidas",
-      "bestiary_state": "identity_pilot",
-      "paper_runtime": "spawn_identity_pilot_test_command_no_flight_or_mount",
+      "bestiary_state": "pilot",
+      "paper_runtime": "spawn_identity_and_server_authoritative_flight_mount_controller_pilot_pending_game_validation",
       "visual_state": "modeling",
-      "client_renderer": "species_gated_geckolib_allay_renderer_registered_pending_paper_identity_and_game_validation"
+      "client_renderer": "species_gated_geckolib_allay_renderer_registered_paper_identity_and_flight_state_sync_pending_game_validation"
     },
     {
       "id": "aetherium:drakeling_onyx",
