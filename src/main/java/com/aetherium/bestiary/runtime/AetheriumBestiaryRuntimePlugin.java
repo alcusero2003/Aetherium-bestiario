@@ -37,6 +37,10 @@ public final class AetheriumBestiaryRuntimePlugin extends JavaPlugin {
     public static final String SPECIES_CHANNEL = "aetherium:entity_species";
     public static final String BEHAVIOR_CHANNEL = "aetherium:entity_behavior";
     private static final double TRACK_RADIUS = 128.0;
+    private static final String JADE_WHISPERFOX = "aetherium:jade_whisperfox";
+    private static final String SOLARYN = "aetherium:solaryn";
+    private static final String KIRIN_JADE = "aetherium:kirin_jade";
+    private static final String UMBRAFANG = "aetherium:umbrafang";
     private static final String SKYRAY = "aetherium:skyray";
     private static final String SKYRAY_CALF = "aetherium:skyray_calf";
 
@@ -147,16 +151,19 @@ public final class AetheriumBestiaryRuntimePlugin extends JavaPlugin {
     }
 
     private static boolean validSpecies(String value) {
-        return SKYRAY.equals(value) || SKYRAY_CALF.equals(value);
+        return Set.of(JADE_WHISPERFOX, SOLARYN, KIRIN_JADE, UMBRAFANG, SKYRAY, SKYRAY_CALF).contains(value);
     }
 
     private static boolean validBehavior(String value) {
-        return Set.of("idle_float", "glide", "flap_up", "turn_left", "turn_right",
-                "dive", "land", "alert", "juvenile_idle", "juvenile_swim").contains(value);
+        return Set.of("idle", "walk", "gallop", "alert", "rest", "sniff", "look", "dawn_step",
+                "howl", "pounce", "idle_float", "glide", "flap_up", "turn_left", "turn_right",
+                "dive", "land", "juvenile_idle", "juvenile_swim").contains(value);
     }
 
     private static String defaultBehavior(String species) {
-        return SKYRAY_CALF.equals(species) ? "juvenile_idle" : "idle_float";
+        if (SKYRAY_CALF.equals(species)) return "juvenile_idle";
+        if (SKYRAY.equals(species)) return "idle_float";
+        return "idle";
     }
 
     @Override
