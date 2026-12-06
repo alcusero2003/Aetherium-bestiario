@@ -105,7 +105,14 @@ public final class SkyrayFlightController implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        inputs.remove(event.getPlayer().getUniqueId());
+        UUID riderId = event.getPlayer().getUniqueId();
+        inputs.remove(riderId);
+        for (FlightState state : states.values()) {
+            if (riderId.equals(state.riderId)) {
+                persist(state);
+                state.riderId = null;
+            }
+        }
     }
 
     private void tick() {
