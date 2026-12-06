@@ -78,3 +78,19 @@ Se incorporó `SkyrayPilot` para las dos variantes:
 - El huevo del Zoológico sigue sin invocar: este comando es temporal y administrativo.
 
 El piloto de identidad queda registrado como `identity_pilot`, no como montura completa ni como entidad verificada en juego. La CI de Paper debe compilar y probar el JAR; la validación real exige Minecraft Java 1.21.4, clientes Fabric y vanilla, revisión de Blockbench y pruebas multijugador.
+
+
+## Controlador de vuelo Paper — 2026-12-06
+
+Se añadió `SkyrayFlightController` para la variante adulta:
+- El dueño se guarda en PDC como UUID; solo ese jugador puede montar la mantarraya adulta.
+- Paper recibe `PlayerInputEvent` y calcula el vector de movimiento en el servidor; Fabric solo recibe estados visuales.
+- Controles actuales: WASD para dirección horizontal, Espacio para ascender, S para descender, sprint para acelerar y Shift para desmontar.
+- Energía de vuelo de 0 a 100, persistida en PDC; el ascenso, desplazamiento y aceleración consumen energía. El descenso/planeo y el reposo permiten recuperarla.
+- Al agotarse la energía, el servidor fuerza un descenso suave y bloquea la propulsión hasta recuperar una reserva mínima.
+- La cría sigue siendo fauna/compañía: no se registra en el controlador y no puede montarse.
+- El controlador restaura el registro de adultos persistentes al reiniciar el plugin y sincroniza cambios de animación con los jugadores que siguen a la entidad.
+
+### Validación pendiente antes de producción
+
+La implementación ya está en el repositorio, pero aún no debe considerarse vuelo certificado. La CI debe compilar y ejecutar pruebas de vectores; después hace falta probar en Paper 1.21.4: colisión con paredes/techos, límites del mundo, desconexión del jinete, desmontaje, recarga de chunks, persistencia de energía, late tracking y clientes Fabric/vanilla. El movimiento actual usa la física de velocidad de la entidad portadora Allay; si la prueba revela clipping o colisión inadecuada, habrá que sustituir el carrier antes de habilitar el huevo del Zoológico.
