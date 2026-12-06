@@ -9,11 +9,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
-/**
- * Safe Paper identity pilot for the Skyray adult and juvenile.
- * This class deliberately does not expose riding or flight until the
- * server-authoritative flight controller is implemented and tested.
- */
+/** Paper identity and ownership factory for adult Skyray and its non-mountable calf. */
 public final class SkyrayPilot {
     public static final String ADULT_ID = "aetherium:skyray";
     public static final String CALF_ID = "aetherium:skyray_calf";
