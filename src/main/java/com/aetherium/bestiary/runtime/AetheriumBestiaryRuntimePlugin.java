@@ -36,7 +36,8 @@ import java.util.UUID;
 public final class AetheriumBestiaryRuntimePlugin extends JavaPlugin {
     public static final String SPECIES_CHANNEL = "aetherium:entity_species";
     public static final String BEHAVIOR_CHANNEL = "aetherium:entity_behavior";
-    private static final double TRACK_RADIUS = 128.0;
+    // Stay inside the usual Paper entity tracking range so identity arrives with the carrier.
+    private static final double TRACK_RADIUS = 32.0;
     private static final String JADE_WHISPERFOX = "aetherium:jade_whisperfox";
     private static final String SOLARYN = "aetherium:solaryn";
     private static final String KIRIN_JADE = "aetherium:kirin_jade";
