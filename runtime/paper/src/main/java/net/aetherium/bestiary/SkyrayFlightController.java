@@ -4,7 +4,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.Input;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Allay;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -91,7 +90,6 @@ public final class SkyrayFlightController implements Listener {
             inputs.put(rider.getUniqueId(), input);
             FlightState state = states.get(ray.getUniqueId());
             state.riderId = rider.getUniqueId();
-            state.sneakWasDown = input.sneak;
             publish(ray, state, "idle_float");
         }
         return added;
@@ -144,8 +142,9 @@ public final class SkyrayFlightController implements Listener {
             boolean horizontal = input.forward || input.backward || input.left || input.right;
             boolean boosting = input.sprint && input.forward && state.energy > 1.0;
             boolean ascending = input.jump && state.energy > 0.5;
-            boolean descending = input.sneak;
-            double speed = boosting ? BOOST_SPEED : CRUISE_SPEED;
+            // S descends; Shift remains Minecraft's normal dismount key.
+            boolean descending = input.backward && !input.forward;
+            double speed = state.energy <= 0.0 ? 0.18 : boosting ? BOOST_SPEED : CRUISE_SPEED;
             Vector velocity = flightVelocity(rider.getLocation().getYaw(), input.forward,
                     input.backward, input.left, input.right, ascending, descending, speed,
                     ray.getVelocity());
@@ -199,7 +198,7 @@ public final class SkyrayFlightController implements Listener {
 
     private static RiderInput snapshot(Input input) {
         return new RiderInput(input.isForward(), input.isBackward(), input.isLeft(),
-                input.isRight(), input.isJump(), input.isSneak(), input.isSprint());
+                input.isRight(), input.isJump(), input.isSprint());
     }
 
     private void persist(FlightState state) {
@@ -214,17 +213,16 @@ public final class SkyrayFlightController implements Listener {
     }
 
     private static final class RiderInput {
-        static final RiderInput NONE = new RiderInput(false, false, false, false, false, false, false);
-        final boolean forward, backward, left, right, jump, sneak, sprint;
+        static final RiderInput NONE = new RiderInput(false, false, false, false, false, false);
+        final boolean forward, backward, left, right, jump, sprint;
 
         RiderInput(boolean forward, boolean backward, boolean left, boolean right,
-                   boolean jump, boolean sneak, boolean sprint) {
+                   boolean jump, boolean sprint) {
             this.forward = forward;
             this.backward = backward;
             this.left = left;
             this.right = right;
             this.jump = jump;
-            this.sneak = sneak;
             this.sprint = sprint;
         }
     }
@@ -234,7 +232,6 @@ public final class SkyrayFlightController implements Listener {
         double energy;
         int persistTicks = 20;
         int actionbarTicks;
-        boolean sneakWasDown;
         boolean emptyNoticeSent;
         UUID riderId;
         String behavior = "idle_float";
