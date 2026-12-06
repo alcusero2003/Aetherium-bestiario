@@ -139,24 +139,27 @@ public final class SkyrayFlightController implements Listener {
             RiderInput input = inputs.getOrDefault(rider.getUniqueId(), RiderInput.NONE);
             ray.setRotation(rider.getLocation().getYaw(), 0.0f);
 
-            boolean horizontal = input.forward || input.backward || input.left || input.right;
-            boolean boosting = input.sprint && input.forward && state.energy > 1.0;
+            boolean propulsionAvailable = state.energy > 0.0;
+            boolean horizontal = propulsionAvailable && (input.forward || input.left || input.right);
+            boolean boosting = propulsionAvailable && input.sprint && input.forward && state.energy > 1.0;
             boolean ascending = input.jump && state.energy > 0.5;
             // S descends; Shift remains Minecraft's normal dismount key.
-            boolean descending = (input.backward && !input.forward) || state.energy <= 0.0;
-            double speed = state.energy <= 0.0 ? 0.18 : boosting ? BOOST_SPEED : CRUISE_SPEED;
-            Vector velocity = flightVelocity(rider.getLocation().getYaw(), input.forward,
-                    input.backward, input.left, input.right, ascending, descending, speed,
-                    ray.getVelocity());
+            boolean descending = input.backward || state.energy <= 0.5;
+            double speed = boosting ? BOOST_SPEED : CRUISE_SPEED;
+            Vector velocity = flightVelocity(rider.getLocation().getYaw(),
+                    propulsionAvailable && input.forward, false,
+                    propulsionAvailable && input.left, propulsionAvailable && input.right,
+                    ascending, descending, propulsionAvailable ? speed : 0.0, ray.getVelocity());
             ray.setVelocity(velocity);
 
-            if (horizontal || ascending || descending) {
+            if (horizontal || ascending || boosting) {
                 double drain = (horizontal ? MOVE_DRAIN : 0.0)
                         + (ascending ? ASCEND_DRAIN : 0.0)
                         + (boosting ? BOOST_DRAIN : 0.0);
                 state.energy = Math.max(0.0, state.energy - drain);
             } else {
-                state.energy = Math.min(MAX_ENERGY, state.energy + IDLE_REGEN);
+                double regeneration = descending ? 0.12 : IDLE_REGEN;
+                state.energy = Math.min(MAX_ENERGY, state.energy + regeneration);
             }
 
             if (state.actionbarTicks-- <= 0) {
@@ -168,7 +171,7 @@ public final class SkyrayFlightController implements Listener {
                     : horizontal ? (input.left ? "turn_left" : input.right ? "turn_right" : "glide")
                     : "idle_float";
             publish(ray, state, next);
-            if (state.energy <= 0.0 && !state.emptyNoticeSent) {
+            if (state.energy <= 0.5 && !state.emptyNoticeSent) {
                 rider.sendMessage("§bSkyray §8» §fEnergía agotada: planea o desciende para recuperarla.");
                 state.emptyNoticeSent = true;
             } else if (state.energy > 20.0) {
