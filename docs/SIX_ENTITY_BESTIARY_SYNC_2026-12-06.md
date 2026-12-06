@@ -20,6 +20,12 @@ El lote visual coordinado contiene cinco familias vanilla y una especie AETHERIU
 
 Los registros de producción y Zoológico ahora muestran Skyray como integrating, no modeling, porque la identidad Paper, el controlador de vuelo y la ruta del renderer ya existen. Esto no significa in_game_verified.
 
+## Refinamiento visual Skyray — 2026-12-06
+
+El mod cliente amplió los ciclos del adulto y la cría: movimiento secundario de cabeza, segmentos distales de las aletas y dos secciones de cola con seguimiento. El aleteo del adulto se ajustó a la duración real del clip (0,9 s); la cría conserva clips propios de reposo y nado. Los cambios están en validación CI y no se consideran aprobados visualmente hasta revisar Blockbench y Minecraft 1.21.4.
+
+El catálogo del Zoológico y el registro de producción sincronizan ahora la cría como `identity_pilot` / `integrating`, fauna no montable. El huevo de prueba sigue con `spawn_enabled=false`.
+
 ## Gates aún abiertos
 
 - Probar vuelo con colisiones reales, energía agotada, aterrizaje y desmontaje seguro.
