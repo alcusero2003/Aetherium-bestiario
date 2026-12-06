@@ -143,7 +143,7 @@ public final class SkyrayFlightController implements Listener {
             boolean boosting = input.sprint && input.forward && state.energy > 1.0;
             boolean ascending = input.jump && state.energy > 0.5;
             // S descends; Shift remains Minecraft's normal dismount key.
-            boolean descending = input.backward && !input.forward;
+            boolean descending = (input.backward && !input.forward) || state.energy <= 0.0;
             double speed = state.energy <= 0.0 ? 0.18 : boosting ? BOOST_SPEED : CRUISE_SPEED;
             Vector velocity = flightVelocity(rider.getLocation().getYaw(), input.forward,
                     input.backward, input.left, input.right, ascending, descending, speed,
