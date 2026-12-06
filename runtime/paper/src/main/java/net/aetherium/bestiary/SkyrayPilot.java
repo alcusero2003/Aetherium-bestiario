@@ -5,6 +5,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Allay;
 import org.bukkit.entity.Bat;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
@@ -21,13 +22,19 @@ public final class SkyrayPilot {
 
     private final NamespacedKey speciesKey;
     private final NamespacedKey versionKey;
+    private final NamespacedKey ownerKey;
 
     public SkyrayPilot(Plugin plugin) {
         speciesKey = new NamespacedKey(plugin, "species_id");
         versionKey = new NamespacedKey(plugin, "skyray_version");
+        ownerKey = new NamespacedKey(plugin, "skyray_owner");
     }
 
     public Allay spawnAdult(Location requested) {
+        return spawnAdult(requested, null);
+    }
+
+    public Allay spawnAdult(Location requested, Player owner) {
         if (requested == null || requested.getWorld() == null) return null;
         Location spawn = requested.clone();
         return spawn.getWorld().spawn(spawn, Allay.class, entity -> {
@@ -40,6 +47,8 @@ public final class SkyrayPilot {
             entity.setAI(false);
             entity.setGravity(false);
             mark(entity, ADULT_ID);
+            if (owner != null) entity.getPersistentDataContainer().set(
+                    ownerKey, PersistentDataType.STRING, owner.getUniqueId().toString());
         });
     }
 
@@ -68,6 +77,12 @@ public final class SkyrayPilot {
 
     public boolean isCalf(Entity entity) {
         return entity instanceof Bat && CALF_ID.equals(getSpeciesId(entity));
+    }
+
+    public boolean isOwner(Entity entity, Player player) {
+        if (!isAdult(entity) || player == null) return false;
+        String owner = entity.getPersistentDataContainer().get(ownerKey, PersistentDataType.STRING);
+        return player.getUniqueId().toString().equals(owner);
     }
 
     public boolean isPilot(Entity entity) {
