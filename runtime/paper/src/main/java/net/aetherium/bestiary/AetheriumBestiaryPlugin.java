@@ -144,7 +144,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                         + " §7(UUID: " + created.getUniqueId() + ")");
                 target.sendMessage("§bHas encontrado " + ("calf".equals(kind) ? "una Cría de Skyray." : "a Skyray, Mantarraya Celeste."));
                 sender.sendMessage("§7".concat("adult".equals(kind)
-                        ? "Montura: clic derecho para montar; WASD dirige, Espacio asciende y Shift desciende o desmonta."
+                        ? "Montura: clic derecho para montar; WASD vuela, Espacio asciende, S desciende, sprint acelera y Shift desmonta."
                         : "La cría es fauna/compañía y no se puede montar."));
                 return true;
             }
@@ -615,7 +615,7 @@ public final class AetheriumBestiaryPlugin extends JavaPlugin implements Listene
                 return;
             }
             if (skyrayFlight.mount(ray, rider)) {
-                rider.sendMessage("§bSkyray §8» §fVínculo establecido. WASD vuela, Espacio asciende, Shift desciende y acelera con sprint.");
+                rider.sendMessage("§bSkyray §8» §fVínculo establecido. WASD vuela, Espacio asciende, S desciende, sprint acelera y Shift desmonta.");
             } else if (rider.getVehicle() != ray) {
                 rider.sendMessage("§cNo puedes montar a Skyray en este momento.");
             }
